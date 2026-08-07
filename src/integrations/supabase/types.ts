@@ -155,7 +155,7 @@ export type Database = {
           is_demo: boolean
           local_authority: string | null
           outward_postcode: string
-          owner_id: string
+          owner_id: string | null
           parking: boolean
           planning_docs_available: boolean
           planning_reference: string | null
@@ -192,7 +192,7 @@ export type Database = {
           is_demo?: boolean
           local_authority?: string | null
           outward_postcode: string
-          owner_id: string
+          owner_id?: string | null
           parking?: boolean
           planning_docs_available?: boolean
           planning_reference?: string | null
@@ -229,7 +229,7 @@ export type Database = {
           is_demo?: boolean
           local_authority?: string | null
           outward_postcode?: string
-          owner_id?: string
+          owner_id?: string | null
           parking?: boolean
           planning_docs_available?: boolean
           planning_reference?: string | null
