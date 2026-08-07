@@ -1,6 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Building2, Heart, Inbox, LogOut, Plus, ShieldCheck, UserCog } from "lucide-react";
+import {
+  Building2,
+  Heart,
+  Inbox,
+  LogOut,
+  MessageSquare,
+  Plus,
+  ShieldCheck,
+  UserCog,
+} from "lucide-react";
 import { EmptyState } from "@/components/site/empty-state";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
@@ -91,6 +100,19 @@ function Dashboard() {
     },
   });
 
+  const unread = useQuery({
+    queryKey: ["unread-messages", user.id],
+    queryFn: async () => {
+      const { count, error } = await supabase
+        .from("messages")
+        .select("id", { count: "exact", head: true })
+        .is("read_at", null)
+        .neq("sender_id", user.id);
+      if (error) throw error;
+      return count ?? 0;
+    },
+  });
+
   const accountType = profile.data?.account_type ?? "operator";
 
   return (
@@ -118,6 +140,16 @@ function Dashboard() {
               </Link>
             </Button>
           ) : null}
+          <Button asChild size="sm" variant="outline">
+            <Link to="/messages">
+              <MessageSquare className="size-4" /> Messages
+              {unread.data ? (
+                <span className="ml-1 rounded-full bg-primary px-1.5 py-0.5 text-[11px] font-semibold text-primary-foreground">
+                  {unread.data}
+                </span>
+              ) : null}
+            </Link>
+          </Button>
           <Button asChild size="sm">
             <Link to="/list-your-property">
               <Plus className="size-4" /> Add property
@@ -129,9 +161,10 @@ function Dashboard() {
         </div>
       </div>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Kpi icon={Building2} label="My listings" value={listings.data?.length ?? 0} />
         <Kpi icon={Inbox} label="Enquiries" value={enquiries.data?.length ?? 0} />
+        <Kpi icon={MessageSquare} label="Unread messages" value={unread.data ?? 0} />
         <Kpi icon={Heart} label="Favourites" value={favourites.data?.length ?? 0} />
       </div>
 
@@ -171,7 +204,12 @@ function Dashboard() {
       </section>
 
       <section className="mt-10">
-        <h2 className="font-display text-lg font-semibold">Enquiries</h2>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="font-display text-lg font-semibold">Enquiries</h2>
+          <Button asChild variant="outline" size="sm">
+            <Link to="/messages">Open messages</Link>
+          </Button>
+        </div>
         <div className="mt-4">
           {enquiries.data && enquiries.data.length > 0 ? (
             <ul className="space-y-3">
@@ -179,6 +217,9 @@ function Dashboard() {
                 <li key={e.id} className="panel p-4">
                   <p className="text-sm font-semibold">{e.name}</p>
                   <p className="mt-1 text-sm text-muted-foreground">{e.message}</p>
+                  <Link to="/messages" className="mt-2 inline-block text-xs font-semibold underline">
+                    Reply in messages
+                  </Link>
                 </li>
               ))}
             </ul>
