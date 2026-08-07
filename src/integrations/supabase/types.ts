@@ -96,6 +96,44 @@ export type Database = {
           },
         ]
       }
+      messages: {
+        Row: {
+          body: string
+          created_at: string
+          enquiry_id: string
+          id: string
+          read_at: string | null
+          sender_id: string | null
+          sender_name: string | null
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          enquiry_id: string
+          id?: string
+          read_at?: string | null
+          sender_id?: string | null
+          sender_name?: string | null
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          enquiry_id?: string
+          id?: string
+          read_at?: string | null
+          sender_id?: string | null
+          sender_name?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_enquiry_id_fkey"
+            columns: ["enquiry_id"]
+            isOneToOne: false
+            referencedRelation: "enquiries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           account_type: Database["public"]["Enums"]["account_type"]
@@ -264,6 +302,44 @@ export type Database = {
         }
         Relationships: []
       }
+      property_images: {
+        Row: {
+          alt: string | null
+          created_at: string
+          id: string
+          property_id: string
+          public_url: string | null
+          sort_order: number
+          storage_path: string
+        }
+        Insert: {
+          alt?: string | null
+          created_at?: string
+          id?: string
+          property_id: string
+          public_url?: string | null
+          sort_order?: number
+          storage_path: string
+        }
+        Update: {
+          alt?: string | null
+          created_at?: string
+          id?: string
+          property_id?: string
+          public_url?: string | null
+          sort_order?: number
+          storage_path?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "property_images_property_id_fkey"
+            columns: ["property_id"]
+            isOneToOne: false
+            referencedRelation: "properties"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
@@ -306,6 +382,10 @@ export type Database = {
           phone: string
           verified: boolean
         }[]
+      }
+      can_access_enquiry: {
+        Args: { _enquiry_id: string; _user_id: string }
+        Returns: boolean
       }
       has_role: {
         Args: {

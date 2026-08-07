@@ -1,9 +1,15 @@
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Bath, BedDouble, ImageOff, MapPin, Users } from "lucide-react";
 import { StatusBadge } from "@/components/site/status-badge";
 import { priceLabel, type PropertyRow } from "@/lib/properties";
+import { propertyImagesQuery } from "@/lib/property-images";
 
 export function ListingCard({ property }: { property: PropertyRow }) {
+  const images = useQuery(propertyImagesQuery(property.id));
+  const cover = property.cover_image_url ?? images.data?.[0]?.url ?? null;
+  const photoCount = images.data?.length ?? 0;
+
   return (
     <article className="panel group overflow-hidden transition-shadow hover:shadow-md">
       <Link
@@ -12,9 +18,9 @@ export function ListingCard({ property }: { property: PropertyRow }) {
         className="block focus-visible:outline-2 focus-visible:outline-ring"
       >
         <div className="relative aspect-[4/3] bg-secondary">
-          {property.cover_image_url ? (
+          {cover ? (
             <img
-              src={property.cover_image_url}
+              src={cover}
               alt={`${property.title}, ${property.town}`}
               loading="lazy"
               className="size-full object-cover"
@@ -25,6 +31,11 @@ export function ListingCard({ property }: { property: PropertyRow }) {
               <span className="text-xs">No photo added yet</span>
             </div>
           )}
+          {photoCount > 1 ? (
+            <span className="absolute bottom-3 right-3 rounded-md bg-foreground/80 px-2 py-1 text-[11px] font-semibold text-background">
+              {photoCount} photos
+            </span>
+          ) : null}
           <div className="absolute left-3 top-3 flex gap-2">
             <StatusBadge status={property.c2_status} className="bg-background/95" />
             {property.featured ? (

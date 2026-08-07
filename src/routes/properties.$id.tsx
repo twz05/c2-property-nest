@@ -1,9 +1,10 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Bath, BedDouble, ImageOff, MapPin, Ruler, Users } from "lucide-react";
+import { Bath, BedDouble, MapPin, Ruler, Users } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { EmptyState } from "@/components/site/empty-state";
+import { PropertyGallery } from "@/components/site/property-gallery";
 import { StatusBadge } from "@/components/site/status-badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,6 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { site } from "@/config/site";
 import { supabase } from "@/integrations/supabase/client";
 import { gbp, priceLabel, propertyBySlugQuery } from "@/lib/properties";
+import { propertyImagesQuery } from "@/lib/property-images";
 
 export const Route = createFileRoute("/properties/$id")({
   head: ({ params }) => {
@@ -27,6 +29,11 @@ export const Route = createFileRoute("/properties/$id")({
   },
   component: PropertyDetail,
 });
+
+function Gallery({ propertyId, title }: { propertyId: string; title: string }) {
+  const images = useQuery(propertyImagesQuery(propertyId));
+  return <PropertyGallery images={images.data ?? []} title={title} isLoading={images.isLoading} />;
+}
 
 function PropertyDetail() {
   const { id } = Route.useParams();
@@ -71,20 +78,7 @@ function PropertyDetail() {
 
       <div className="mt-4 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
         <div>
-          <div className="panel aspect-[16/10] overflow-hidden bg-secondary">
-            {property.cover_image_url ? (
-              <img
-                src={property.cover_image_url}
-                alt={`${property.title}, ${property.town}`}
-                className="size-full object-cover"
-              />
-            ) : (
-              <div className="flex size-full flex-col items-center justify-center gap-2 text-muted-foreground">
-                <ImageOff className="size-7" />
-                <span className="text-sm">No photos added yet</span>
-              </div>
-            )}
-          </div>
+          <Gallery propertyId={property.id} title={property.title} />
 
           <div className="mt-6 flex flex-wrap items-center gap-2">
             <StatusBadge status={property.c2_status} />
@@ -215,15 +209,19 @@ function EnquiryForm({ propertyId }: { propertyId: string }) {
 
   const mutation = useMutation({
     mutationFn: async () => {
+      const { data: auth } = await supabase.auth.getUser();
       const { error } = await supabase.from("enquiries").insert({
         property_id: propertyId,
+        sender_id: auth.user?.id ?? null,
         ...form,
         preferred_contact: "email",
       });
       if (error) throw error;
     },
     onSuccess: () => {
-      toast.success("Enquiry sent. The advertiser will be in touch.");
+      toast.success("Enquiry sent", {
+        description: "The advertiser will reply in your Messages inbox.",
+      });
       setForm({ name: "", organisation: "", role: "", email: "", phone: "", message: "" });
       setConsent(false);
     },
