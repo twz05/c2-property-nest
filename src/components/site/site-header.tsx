@@ -1,77 +1,126 @@
-import { Link } from "@tanstack/react-router";
-import { Building2, Menu } from "lucide-react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { DoorOpen, LogOut, Menu, Plus, User, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { site } from "@/config/site";
+import { useAuth } from "@/hooks/use-auth";
+import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 
 const nav = [
-  { to: "/properties", label: "Properties" },
-  { to: "/operators", label: "For operators" },
-  { to: "/list-your-property", label: "List a property" },
+  { to: "/properties", label: "Buy", search: { transaction: "sale" } },
+  { to: "/properties", label: "Lease", search: { transaction: "lease" } },
+  { to: "/list-your-property", label: "List Property" },
+  { to: "/operators", label: "For Operators" },
+  { to: "/guides", label: "Resources" },
   { to: "/pricing", label: "Pricing" },
-  { to: "/guides", label: "C2 guides" },
-];
+] as const;
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  const signOut = async () => {
+    await supabase.auth.signOut();
+    navigate({ to: "/", replace: true });
+  };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4">
-        <Link to="/" className="flex items-center gap-2">
-          <span className="flex size-8 items-center justify-center rounded-md surface-navy">
-            <Building2 className="size-4" />
+    <header className="sticky top-0 z-50 border-b border-border bg-background">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4">
+        <Link to="/" className="flex items-center gap-2.5">
+          <span className="flex size-9 items-center justify-center rounded-lg border border-primary/25 bg-accent text-primary">
+            <DoorOpen className="size-5" strokeWidth={1.75} />
           </span>
-          <span className="font-display text-sm font-bold leading-tight">
-            C2 Property Exchange
-            <span className="block text-[10px] font-medium tracking-widest text-muted-foreground">
-              UK
+          <span className="leading-tight">
+            <span className="block font-display text-[15px] font-bold text-foreground">
+              {site.brand.name}
+            </span>
+            <span className="hidden text-[10.5px] text-muted-foreground sm:block">
+              {site.brand.subtitle}
             </span>
           </span>
         </Link>
 
-        <nav className="ml-auto hidden items-center gap-1 md:flex">
+        <nav className="mx-auto hidden items-center gap-0.5 lg:flex">
           {nav.map((item) => (
             <Link
-              key={item.to}
+              key={item.label}
               to={item.to}
+              search={"search" in item ? (item.search as never) : undefined}
               className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-              activeProps={{ className: "text-foreground bg-secondary" }}
+              activeProps={{ className: "text-foreground" }}
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 md:ml-0">
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <Link to="/list-your-property">Advertise a property</Link>
+            <Link to="/list-your-property">
+              <Plus className="size-4" /> Add Property
+            </Link>
           </Button>
+          {user ? (
+            <>
+              <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
+                <Link to="/dashboard">
+                  <User className="size-4" /> Dashboard
+                </Link>
+              </Button>
+              <Button
+                variant="outline"
+                size="icon"
+                aria-label="Sign out"
+                onClick={signOut}
+                className="hidden sm:inline-flex"
+              >
+                <LogOut className="size-4" />
+              </Button>
+            </>
+          ) : (
+            <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
+              <Link to="/auth">
+                <User className="size-4" /> Login / Register
+              </Link>
+            </Button>
+          )}
           <Button
             variant="outline"
             size="icon"
-            className="md:hidden"
-            aria-label="Open menu"
+            className="lg:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
           >
-            <Menu className="size-4" />
+            {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </Button>
         </div>
       </div>
 
-      <div className={cn("border-t border-border md:hidden", open ? "block" : "hidden")}>
-        <nav className="mx-auto flex max-w-6xl flex-col p-2">
+      <div className={cn("border-t border-border lg:hidden", open ? "block" : "hidden")}>
+        <nav className="mx-auto flex max-w-7xl flex-col p-2">
           {nav.map((item) => (
             <Link
-              key={item.to}
+              key={item.label}
               to={item.to}
+              search={"search" in item ? (item.search as never) : undefined}
               onClick={() => setOpen(false)}
-              className="rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground"
+              className="rounded-md px-3 py-3 text-sm font-medium text-muted-foreground"
               activeProps={{ className: "text-foreground bg-secondary" }}
             >
               {item.label}
             </Link>
           ))}
+          <Link
+            to={user ? "/dashboard" : "/auth"}
+            onClick={() => setOpen(false)}
+            className="rounded-md px-3 py-3 text-sm font-semibold text-primary"
+          >
+            {user ? "My dashboard" : "Login / Register"}
+          </Link>
         </nav>
       </div>
     </header>
