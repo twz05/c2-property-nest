@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ClipboardCheck, ExternalLink, Star } from "lucide-react";
+import { ClipboardCheck, ExternalLink, Star, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { PropertyGallery } from "@/components/site/property-gallery";
