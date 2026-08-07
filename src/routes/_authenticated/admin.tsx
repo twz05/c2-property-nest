@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ShieldCheck } from "lucide-react";
+import { ClipboardCheck, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -136,9 +136,16 @@ function AdminPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <div className="flex items-center gap-2">
-        <ShieldCheck className="size-5 text-primary" />
-        <h1 className="font-display text-2xl font-bold">Member admin</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <ShieldCheck className="size-5 text-primary" />
+          <h1 className="font-display text-2xl font-bold">Member admin</h1>
+        </div>
+        <Button asChild variant="outline" size="sm">
+          <Link to="/admin-listings">
+            <ClipboardCheck className="size-4" /> Listing review
+          </Link>
+        </Button>
       </div>
       <p className="mt-2 text-sm text-muted-foreground">
         {rows.length} registered {rows.length === 1 ? "account" : "accounts"}. Grant complimentary
