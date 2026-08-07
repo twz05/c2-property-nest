@@ -3,7 +3,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -224,6 +223,3 @@ function SearchNote() {
     </p>
   );
 }
-
-// Placeholder to keep unused imports meaningful in future filtering work.
-export const _Input = Input;
