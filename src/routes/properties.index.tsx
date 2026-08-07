@@ -28,42 +28,31 @@ const title = `Search C2 properties for sale and to lease — ${site.brand.name}
 const description =
   "Filter C2-approved and C2-potential children's home properties across the UK by location, transaction, status, bedrooms and budget.";
 
-type Search = {
-  q?: string;
-  transaction?: TransactionType;
-  status?: C2Status;
-  region?: string;
-  propertyType?: string;
-  beds?: number;
-  maxPrice?: number;
-  maxRent?: number;
-  sort?: PropertyFilters["sort"];
-};
+type Search = PropertyFilters;
 
 export const Route = createFileRoute("/properties/")({
-  validateSearch: (search: Record<string, unknown>): Search => ({
-    q: typeof search.q === "string" ? search.q : undefined,
-    transaction:
-      search.transaction === "sale" || search.transaction === "lease"
-        ? search.transaction
-        : undefined,
-    status:
-      typeof search.status === "string" && search.status in c2StatusLabels
-        ? (search.status as C2Status)
-        : undefined,
-    region: typeof search.region === "string" ? search.region : undefined,
-    propertyType: typeof search.propertyType === "string" ? search.propertyType : undefined,
-    beds: Number(search.beds) > 0 ? Number(search.beds) : undefined,
-    maxPrice: Number(search.maxPrice) > 0 ? Number(search.maxPrice) : undefined,
-    maxRent: Number(search.maxRent) > 0 ? Number(search.maxRent) : undefined,
-    sort:
-      search.sort === "price_asc" ||
-      search.sort === "price_desc" ||
-      search.sort === "featured" ||
-      search.sort === "newest"
-        ? search.sort
-        : undefined,
-  }),
+  validateSearch: (raw: Record<string, unknown>): Search => {
+    const sort = raw["sort"];
+    const transaction = raw["transaction"];
+    const status = raw["status"];
+    const num = (v: unknown) => (Number(v) > 0 ? Number(v) : undefined);
+    const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
+    return {
+      q: str(raw["q"]),
+      transaction: transaction === "sale" || transaction === "lease" ? transaction : undefined,
+      status:
+        typeof status === "string" && status in c2StatusLabels ? (status as C2Status) : undefined,
+      region: str(raw["region"]),
+      propertyType: str(raw["propertyType"]),
+      beds: num(raw["beds"]),
+      maxPrice: num(raw["maxPrice"]),
+      maxRent: num(raw["maxRent"]),
+      sort:
+        sort === "price_asc" || sort === "price_desc" || sort === "featured" || sort === "newest"
+          ? sort
+          : undefined,
+    };
+  },
   head: () => ({
     meta: [
       { title },
@@ -81,7 +70,7 @@ function PropertiesPage() {
   const { data, isLoading, isError, refetch } = useQuery(propertiesQuery(search));
 
   const set = (patch: Partial<Search>) =>
-    navigate({ search: (prev) => ({ ...prev, ...patch }) as never });
+    navigate({ search: ((prev: Search) => ({ ...prev, ...patch })) as never });
 
   const activeChips = Object.entries(search).filter(([, v]) => v !== undefined && v !== "");
 

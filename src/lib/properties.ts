@@ -41,15 +41,15 @@ export const ukRegions = [
 ] as const;
 
 export interface PropertyFilters {
-  q?: string;
-  transaction?: TransactionType;
-  status?: C2Status;
-  region?: string;
-  propertyType?: string;
-  beds?: number;
-  maxPrice?: number;
-  maxRent?: number;
-  sort?: "newest" | "price_asc" | "price_desc" | "featured";
+  q?: string | undefined;
+  transaction?: TransactionType | undefined;
+  status?: C2Status | undefined;
+  region?: string | undefined;
+  propertyType?: string | undefined;
+  beds?: number | undefined;
+  maxPrice?: number | undefined;
+  maxRent?: number | undefined;
+  sort?: "newest" | "price_asc" | "price_desc" | "featured" | undefined;
 }
 
 export const gbp = (n: number) =>
