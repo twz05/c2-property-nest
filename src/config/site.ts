@@ -4,14 +4,14 @@
  */
 export const site = {
   brand: {
-    name: "C2 Property Hub",
+    name: "C2 Property Connect",
     subtitle: "Specialist C2 Children's Home Properties",
     tagline: "The UK's Specialist Marketplace for Children's Home Properties",
     proposition:
       "Find C2-approved and C2-suitable properties for sale or lease. Connecting landlords, investors and children's-home operators.",
   },
   contact: {
-    email: "hello@c2propertyhub.co.uk",
+    email: "hello@c2propertyconnect.co.uk",
     phone: "",
     address: "United Kingdom",
   },
