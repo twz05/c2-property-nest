@@ -308,12 +308,35 @@ function ListingReviewPage() {
                                 className={cn("size-4", l.featured && "fill-primary text-primary")}
                               />
                             </Button>
+                            {l.status === "published" ? (
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                disabled={setStatus.isPending}
+                                onClick={() => setStatus.mutate({ id: l.id, status: "paused" })}
+                              >
+                                Unpublish
+                              </Button>
+                            ) : (
+                              <Button
+                                size="sm"
+                                disabled={setStatus.isPending}
+                                onClick={() => setStatus.mutate({ id: l.id, status: "published" })}
+                              >
+                                Approve &amp; publish
+                              </Button>
+                            )}
                             <Button
                               size="sm"
-                              disabled={setStatus.isPending}
-                              onClick={() => setStatus.mutate({ id: l.id, status: "published" })}
+                              variant="destructive"
+                              disabled={removeListing.isPending}
+                              onClick={() => {
+                                if (window.confirm(`Delete "${l.title}" permanently?`)) {
+                                  removeListing.mutate(l.id);
+                                }
+                              }}
                             >
-                              Approve &amp; publish
+                              <Trash2 className="size-4" />
                             </Button>
                           </div>
                         </div>
