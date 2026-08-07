@@ -216,6 +216,9 @@ export type Database = {
           property_type: string
           region: string
           rent_pcm: number | null
+          review_note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
           slug: string
           staff_accommodation: boolean
           status: Database["public"]["Enums"]["listing_status"]
@@ -253,6 +256,9 @@ export type Database = {
           property_type?: string
           region: string
           rent_pcm?: number | null
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           slug: string
           staff_accommodation?: boolean
           status?: Database["public"]["Enums"]["listing_status"]
@@ -290,6 +296,9 @@ export type Database = {
           property_type?: string
           region?: string
           rent_pcm?: number | null
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           slug?: string
           staff_accommodation?: boolean
           status?: Database["public"]["Enums"]["listing_status"]
