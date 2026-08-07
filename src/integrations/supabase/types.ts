@@ -392,6 +392,13 @@ export type Database = {
           verified: boolean
         }[]
       }
+      admin_listing_owners: {
+        Args: never
+        Returns: {
+          email: string
+          id: string
+        }[]
+      }
       can_access_enquiry: {
         Args: { _enquiry_id: string; _user_id: string }
         Returns: boolean
