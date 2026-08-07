@@ -263,8 +263,22 @@ function ListingReviewPage() {
                               {l.bedrooms} bed · {l.bathrooms} bath
                               {l.capacity ? ` · capacity ${l.capacity}` : ""} · submitted{" "}
                               {when(l.created_at)}
-                              {ownerName ? ` by ${ownerName}` : " (demo listing)"}
+                            </p>
+                            <p className="mt-1 text-xs">
+                              <span className="text-muted-foreground">Listed by: </span>
+                              <span className="font-medium">
+                                {ownerName || (l.owner_id ? "Unnamed member" : "Demo listing")}
+                              </span>
+                              {owner?.email ? (
+                                <>
+                                  {" · "}
+                                  <a className="underline" href={`mailto:${owner.email}`}>
+                                    {owner.email}
+                                  </a>
+                                </>
+                              ) : null}
                               {owner?.organisation ? ` · ${owner.organisation}` : ""}
+                              {owner?.phone ? ` · ${owner.phone}` : ""}
                             </p>
                             {l.review_note ? (
                               <p className="mt-2 rounded-md bg-secondary p-2 text-xs">
