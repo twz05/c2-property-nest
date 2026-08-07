@@ -114,7 +114,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="mx-auto -mt-20 max-w-7xl px-4">
+      <section className="relative z-10 mx-auto -mt-20 max-w-7xl px-4">
         <form onSubmit={runSearch} className="panel p-4 shadow-sm sm:p-6" aria-label="Property search">
           <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-5">
             <div className="lg:col-span-2">
