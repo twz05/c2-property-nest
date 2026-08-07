@@ -1,71 +1,69 @@
 import { Link } from "@tanstack/react-router";
-import { BedDouble, MapPin, Users } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { gbp, type Listing } from "@/data/listings";
+import { Bath, BedDouble, ImageOff, MapPin, Users } from "lucide-react";
+import { StatusBadge } from "@/components/site/status-badge";
+import { priceLabel, type PropertyRow } from "@/lib/properties";
 
-export function ListingCard({ listing }: { listing: Listing }) {
-  const yieldPct =
-    listing.price && listing.rentPcm ? ((listing.rentPcm * 12) / listing.price) * 100 : null;
-
+export function ListingCard({ property }: { property: PropertyRow }) {
   return (
-    <Link
-      to="/properties/$id"
-      params={{ id: listing.id }}
-      className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-lg"
-    >
-      <div className="relative aspect-[3/2] overflow-hidden bg-muted">
-        <img
-          src={listing.image}
-          alt={`${listing.title} in ${listing.town}`}
-          loading="lazy"
-          width={1200}
-          height={800}
-          className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-        />
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-          <Badge className="bg-navy text-navy-foreground hover:bg-navy">{listing.planning}</Badge>
-          {listing.featured && (
-            <Badge className="bg-yield text-yield-foreground hover:bg-yield">Featured</Badge>
+    <article className="panel group overflow-hidden transition-shadow hover:shadow-md">
+      <Link
+        to="/properties/$id"
+        params={{ id: property.slug }}
+        className="block focus-visible:outline-2 focus-visible:outline-ring"
+      >
+        <div className="relative aspect-[4/3] bg-secondary">
+          {property.cover_image_url ? (
+            <img
+              src={property.cover_image_url}
+              alt={`${property.title}, ${property.town}`}
+              loading="lazy"
+              className="size-full object-cover"
+            />
+          ) : (
+            <div className="flex size-full flex-col items-center justify-center gap-2 text-muted-foreground">
+              <ImageOff className="size-6" />
+              <span className="text-xs">No photo added yet</span>
+            </div>
           )}
+          <div className="absolute left-3 top-3 flex gap-2">
+            <StatusBadge status={property.c2_status} className="bg-background/95" />
+            {property.featured ? (
+              <span className="inline-flex items-center rounded-md border border-primary/25 bg-primary px-2 py-1 text-[11px] font-semibold text-primary-foreground">
+                Featured
+              </span>
+            ) : null}
+          </div>
         </div>
-      </div>
 
-      <div className="flex flex-1 flex-col p-4">
-        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <MapPin className="size-3.5" />
-          {listing.town}, {listing.postcodeArea} · {listing.region}
-        </p>
-        <h3 className="mt-1.5 text-base font-semibold leading-snug">{listing.title}</h3>
-
-        <div className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          {listing.price && (
-            <span className="font-display text-lg font-bold">{gbp(listing.price)}</span>
-          )}
-          {listing.rentPcm && (
-            <span className="text-sm font-semibold text-primary">
-              {gbp(listing.rentPcm)} pcm lease
+        <div className="p-4">
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="font-display text-lg font-bold">{priceLabel(property)}</p>
+            <span className="text-xs font-medium text-muted-foreground">
+              {property.transaction === "lease" ? "To lease" : "For sale"}
             </span>
-          )}
-        </div>
-
-        <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-border pt-3 text-xs text-muted-foreground">
-          <span className="flex items-center gap-1">
-            <BedDouble className="size-3.5" /> {listing.bedrooms} beds
-          </span>
-          <span className="flex items-center gap-1">
-            <Users className="size-3.5" /> {listing.capacity} child capacity
-          </span>
-          <span className="ml-auto rounded-md bg-secondary px-2 py-1 font-medium text-secondary-foreground">
-            {listing.tenure}
-          </span>
-        </div>
-
-        {yieldPct && (
-          <p className="mt-3 text-xs font-semibold text-yield">
-            Indicative gross yield {yieldPct.toFixed(1)}%
+          </div>
+          <h3 className="mt-1 line-clamp-1 text-sm font-semibold">{property.title}</h3>
+          <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
+            <MapPin className="size-3.5" /> {property.town}, {property.outward_postcode}
           </p>
-        )}
-      </div>
-    </Link>
+          {property.summary ? (
+            <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{property.summary}</p>
+          ) : null}
+          <dl className="mt-4 flex flex-wrap gap-4 border-t border-border pt-3 text-xs text-muted-foreground">
+            <span className="flex items-center gap-1.5">
+              <BedDouble className="size-3.5" /> {property.bedrooms} beds
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Bath className="size-3.5" /> {property.bathrooms} baths
+            </span>
+            {property.capacity ? (
+              <span className="flex items-center gap-1.5">
+                <Users className="size-3.5" /> up to {property.capacity} children
+              </span>
+            ) : null}
+          </dl>
+        </div>
+      </Link>
+    </article>
   );
 }
