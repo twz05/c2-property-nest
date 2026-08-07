@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/site/brand-logo";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -18,7 +19,7 @@ import { lovable } from "@/integrations/lovable/index";
 
 const title = `Login or register — ${site.brand.name}`;
 const description =
-  "Sign in to the C2 Property Hub membership area to manage listings, favourites and enquiries.";
+  "Sign in to the C2 Property Connect membership area to manage listings, favourites and enquiries.";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -44,6 +45,7 @@ function AuthPage() {
 
   return (
     <div className="mx-auto flex max-w-md flex-col px-4 py-14">
+      <BrandLogo className="mb-4 size-12" />
       <h1 className="font-display text-2xl font-bold">Membership area</h1>
       <p className="mt-2 text-sm text-muted-foreground">
         Advertisers and operators sign in here to manage listings, favourites and enquiries.

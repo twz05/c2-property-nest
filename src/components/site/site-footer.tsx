@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/site/brand-logo";
 import { Link } from "@tanstack/react-router";
 import { site } from "@/config/site";
 
@@ -32,7 +33,12 @@ export function SiteFooter() {
     <footer className="mt-20 surface-brand">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="font-display text-base font-bold">{site.brand.name}</p>
+          <div className="flex items-center gap-2.5">
+            <span className="flex size-10 items-center justify-center rounded-xl bg-background">
+              <BrandLogo className="size-7" />
+            </span>
+            <p className="font-display text-base font-bold">{site.brand.name}</p>
+          </div>
           <p className="mt-3 max-w-xs text-sm text-navy-foreground/70">{site.brand.tagline}</p>
           {site.contact.email ? (
             <a

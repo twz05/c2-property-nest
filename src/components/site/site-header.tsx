@@ -1,5 +1,6 @@
+import { BrandLogo } from "@/components/site/brand-logo";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { DoorOpen, LogOut, Menu, Plus, User, X } from "lucide-react";
+import { LogOut, Menu, Plus, User, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
@@ -30,9 +31,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-border bg-background">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4">
         <Link to="/" className="flex items-center gap-2.5">
-          <span className="flex size-9 items-center justify-center rounded-lg border border-primary/25 bg-accent text-primary">
-            <DoorOpen className="size-5" strokeWidth={1.75} />
-          </span>
+          <BrandLogo className="size-9" />
           <span className="leading-tight">
             <span className="block font-display text-[15px] font-bold text-foreground">
               {site.brand.name}
