@@ -20,5 +20,6 @@ export default defineMcp({
     issuer: `https://${projectRef}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated",
   }),
-  tools: [searchProperties, getProperty, myListings, myEnquiries, myFavourites, sendEnquiry],
+  // Cast: the SDK's tool type requires `outputSchema` under exactOptionalPropertyTypes.
+  tools: [searchProperties, getProperty, myListings, myEnquiries, myFavourites, sendEnquiry] as never,
 });
