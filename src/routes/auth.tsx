@@ -182,7 +182,8 @@ function RegisterForm({ next }: { next?: string | undefined }) {
   const [form, setForm] = useState({
     email: "",
     password: "",
-    full_name: "",
+    first_name: "",
+    last_name: "",
     organisation: "",
     phone: "",
     account_type: "operator",
@@ -208,11 +209,17 @@ function RegisterForm({ next }: { next?: string | undefined }) {
       className="panel mt-4 space-y-4 p-5"
       onSubmit={async (e) => {
         e.preventDefault();
-        const fullName = form.full_name.trim();
-        if (fullName.length < 2) {
-          toast.error("Please enter your full name.");
+        const firstName = form.first_name.trim();
+        const lastName = form.last_name.trim();
+        if (firstName.length < 2) {
+          toast.error("Please enter your first name.");
           return;
         }
+        if (lastName.length < 2) {
+          toast.error("Please enter your last name.");
+          return;
+        }
+        const fullName = `${firstName} ${lastName}`;
         setLoading(true);
         const { error } = await supabase.auth.signUp({
           email: form.email,
@@ -220,6 +227,8 @@ function RegisterForm({ next }: { next?: string | undefined }) {
           options: {
             emailRedirectTo: next ? window.location.origin + next : window.location.origin,
             data: {
+              first_name: firstName,
+              last_name: lastName,
               full_name: fullName,
               organisation: form.organisation,
               phone: form.phone,
@@ -252,10 +261,11 @@ function RegisterForm({ next }: { next?: string | undefined }) {
       </div>
       {(
         [
-          ["full_name", "Full name (required)", "text", true],
+          ["first_name", "First name (required)", "text", true],
+          ["last_name", "Last name (required)", "text", true],
           ["organisation", "Organisation", "text", false],
           ["phone", "Phone", "tel", false],
-          ["email", "Email", "email", true],
+          ["email", "Email (required)", "email", true],
           ["password", "Password", "password", true],
         ] as [keyof typeof form, string, string, boolean][]
       ).map(([key, label, type, required]) => (
