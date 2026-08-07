@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "sdk_version": "0.26.1",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://vaevayepacqntxracdsx.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "c2-property-connect",
+      "version": "0.1.0",
+      "title": "C2 Property Connect"
+    },
+    "tools": [
+      {
+        "name": "search_properties",
+        "title": "Search C2 properties",
+        "description": "Search published C2 children's-home property listings on C2 Property Connect by keyword, town, region, transaction type, C2 planning status, bedrooms and budget.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "query": {
+              "description": "Free text matched against title, town and summary.",
+              "type": "string"
+            },
+            "transaction": {
+              "description": "Buy (sale) or lease listings.",
+              "type": "string",
+              "enum": [
+                "sale",
+                "lease"
+              ]
+            },
+            "c2_status": {
+              "type": "string",
+              "enum": [
+                "c2_approved",
+                "c2_potential",
+                "planning_submitted",
+                "former_childrens_home",
+                "former_care_home",
+                "existing_operational"
+              ]
+            },
+            "region": {
+              "description": "UK region, e.g. West Midlands.",
+              "type": "string"
+            },
+            "min_bedrooms": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "max_price": {
+              "description": "Maximum asking price for sale listings (GBP).",
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "max_rent_pcm": {
+              "description": "Maximum monthly rent for lease listings (GBP).",
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "limit": {
+              "description": "Max results, default 20.",
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_property",
+        "title": "Get property details",
+        "description": "Fetch the full public detail of one published C2 Property Connect listing by its slug or id, including accommodation, planning status and price or rent.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "slug_or_id": {
+              "type": "string",
+              "description": "The listing slug (preferred) or its UUID."
+            }
+          },
+          "required": [
+            "slug_or_id"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "my_listings",
+        "title": "My listings",
+        "description": "List the C2 Property Connect listings owned by the signed-in advertiser, including drafts and pending listings with their status.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "my_enquiries",
+        "title": "My enquiries",
+        "description": "List the enquiries the signed-in user has sent about C2 Property Connect listings, with their current status.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "my_favourites",
+        "title": "My saved properties",
+        "description": "List the C2 Property Connect listings the signed-in user has saved as favourites.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "send_enquiry",
+        "title": "Send an enquiry",
+        "description": "Send an enquiry to the advertiser of a published C2 Property Connect listing on behalf of the signed-in user.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "property_id": {
+              "type": "string",
+              "description": "UUID of the published listing to enquire about."
+            },
+            "name": {
+              "type": "string",
+              "description": "Contact name for the enquiry."
+            },
+            "email": {
+              "type": "string",
+              "description": "Contact email address."
+            },
+            "message": {
+              "type": "string",
+              "description": "The enquiry message."
+            },
+            "organisation": {
+              "type": "string"
+            },
+            "phone": {
+              "type": "string"
+            },
+            "role": {
+              "description": "e.g. operator, investor, agent.",
+              "type": "string"
+            },
+            "preferred_contact": {
+              "type": "string",
+              "enum": [
+                "email",
+                "phone"
+              ]
+            }
+          },
+          "required": [
+            "property_id",
+            "name",
+            "email",
+            "message"
+          ]
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}

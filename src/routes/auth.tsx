@@ -21,7 +21,12 @@ const title = `Login or register — ${site.brand.name}`;
 const description =
   "Sign in to the C2 Property Connect membership area to manage listings, favourites and enquiries.";
 
+function safeNext(v: unknown): string | undefined {
+  return typeof v === "string" && v.startsWith("/") && !v.startsWith("//") ? v : undefined;
+}
+
 export const Route = createFileRoute("/auth")({
+  validateSearch: (s: Record<string, unknown>) => ({ next: safeNext(s['next']) }),
   head: () => ({
     meta: [
       { title },
@@ -36,12 +41,18 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
+  const { next } = Route.useSearch();
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
-      if (data.session) navigate({ to: "/dashboard", replace: true });
+      if (!data.session) return;
+      if (next) {
+        window.location.href = next;
+        return;
+      }
+      navigate({ to: "/dashboard", replace: true });
     });
-  }, [navigate]);
+  }, [navigate, next]);
 
   return (
     <div className="mx-auto flex max-w-md flex-col px-4 py-14">
@@ -57,14 +68,14 @@ function AuthPage() {
           <TabsTrigger value="register">Register</TabsTrigger>
         </TabsList>
         <TabsContent value="login">
-          <LoginForm />
+          <LoginForm next={next} />
         </TabsContent>
         <TabsContent value="register">
-          <RegisterForm />
+          <RegisterForm next={next} />
         </TabsContent>
       </Tabs>
 
-      <GoogleButton />
+      <GoogleButton next={next} />
 
       <p className="mt-8 text-xs text-muted-foreground">
         By continuing you agree that your details may be used to operate your account. See our{" "}
@@ -77,7 +88,7 @@ function AuthPage() {
   );
 }
 
-function GoogleButton() {
+function GoogleButton({ next }: { next?: string | undefined }) {
   const [loading, setLoading] = useState(false);
   return (
     <Button
@@ -87,7 +98,7 @@ function GoogleButton() {
       onClick={async () => {
         setLoading(true);
         const result = await lovable.auth.signInWithOAuth("google", {
-          redirect_uri: window.location.origin,
+          redirect_uri: next ? window.location.origin + next : window.location.origin,
         });
         if (result.error) {
           toast.error("Google sign-in failed. Please try again.");
@@ -95,7 +106,7 @@ function GoogleButton() {
           return;
         }
         if (result.redirected) return;
-        window.location.href = "/dashboard";
+        window.location.href = next ?? "/dashboard";
       }}
     >
       Continue with Google
@@ -103,7 +114,7 @@ function GoogleButton() {
   );
 }
 
-function LoginForm() {
+function LoginForm({ next }: { next?: string | undefined }) {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -119,6 +130,10 @@ function LoginForm() {
         setLoading(false);
         if (error) {
           toast.error(error.message);
+          return;
+        }
+        if (next) {
+          window.location.href = next;
           return;
         }
         navigate({ to: "/dashboard" });
@@ -153,7 +168,7 @@ function LoginForm() {
   );
 }
 
-function RegisterForm() {
+function RegisterForm({ next }: { next?: string | undefined }) {
   const [form, setForm] = useState({
     email: "",
     password: "",
@@ -188,7 +203,7 @@ function RegisterForm() {
           email: form.email,
           password: form.password,
           options: {
-            emailRedirectTo: window.location.origin,
+            emailRedirectTo: next ? window.location.origin + next : window.location.origin,
             data: {
               full_name: form.full_name,
               organisation: form.organisation,

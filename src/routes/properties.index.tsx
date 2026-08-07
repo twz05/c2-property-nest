@@ -66,7 +66,7 @@ export const Route = createFileRoute("/properties/")({
 
 function PropertiesPage() {
   const search = Route.useSearch();
-  const navigate = useNavigate({ from: "/properties" });
+  const navigate = useNavigate({ from: "/properties/" });
   const { data, isLoading, isError, refetch } = useQuery(propertiesQuery(search));
 
   const set = (patch: Partial<Search>) =>
