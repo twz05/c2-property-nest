@@ -1,6 +1,7 @@
 import { BrandLogo } from "@/components/site/brand-logo";
+import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { LogOut, Menu, Plus, User, X } from "lucide-react";
+import { LogOut, Menu, Plus, ShieldCheck, User, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
@@ -22,10 +23,26 @@ export function SiteHeader() {
   const { user } = useAuth();
   const navigate = useNavigate();
 
+  const isAdmin = useQuery({
+    queryKey: ["is-admin", user?.id],
+    enabled: Boolean(user?.id),
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", user!.id)
+        .eq("role", "admin")
+        .maybeSingle();
+      if (error) throw error;
+      return Boolean(data);
+    },
+  });
+
   const signOut = async () => {
     await supabase.auth.signOut();
     navigate({ to: "/", replace: true });
   };
+
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background">
