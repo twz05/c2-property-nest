@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ClipboardCheck, ExternalLink, Star } from "lucide-react";
+import { ClipboardCheck, ExternalLink, Star, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { PropertyGallery } from "@/components/site/property-gallery";
@@ -18,6 +18,7 @@ type ListingStatus = Database["public"]["Enums"]["listing_status"];
 const GROUPS: { status: ListingStatus; label: string; hint: string }[] = [
   { status: "pending", label: "Awaiting review", hint: "Submitted and waiting on you" },
   { status: "changes_requested", label: "Changes requested", hint: "Sent back to the advertiser" },
+  { status: "published", label: "Live listings", hint: "Currently visible in search" },
   { status: "draft", label: "Drafts", hint: "Not yet submitted" },
   { status: "rejected", label: "Rejected", hint: "Declined listings" },
   { status: "paused", label: "Paused", hint: "Temporarily hidden" },
@@ -74,26 +75,31 @@ function ListingReviewPage() {
       const { data, error } = await supabase
         .from("properties")
         .select("*")
-        .neq("status", "published")
         .order("created_at", { ascending: false });
       if (error) throw error;
       return (data ?? []) as PropertyRow[];
     },
   });
 
-  const ownerIds = [...new Set((listings.data ?? []).map((l) => l.owner_id).filter(Boolean))];
   const owners = useQuery({
-    queryKey: ["admin-listing-owners", ownerIds.join(",")],
-    enabled: ownerIds.length > 0,
+    queryKey: ["admin-listing-owners"],
+    enabled: isAdmin.data === true,
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("profiles")
-        .select("id, full_name, first_name, last_name, organisation, phone")
-        .in("id", ownerIds as string[]);
-      if (error) throw error;
-      return Object.fromEntries((data ?? []).map((p) => [p.id, p]));
+      const [profilesRes, emailsRes] = await Promise.all([
+        supabase.from("profiles").select("id, full_name, first_name, last_name, organisation, phone"),
+        supabase.rpc("admin_listing_owners"),
+      ]);
+      if (profilesRes.error) throw profilesRes.error;
+      if (emailsRes.error) throw emailsRes.error;
+      const emails = Object.fromEntries(
+        (emailsRes.data ?? []).map((u: { id: string; email: string | null }) => [u.id, u.email]),
+      );
+      return Object.fromEntries(
+        (profilesRes.data ?? []).map((p) => [p.id, { ...p, email: emails[p.id] ?? null }]),
+      );
     },
   });
+
 
   const setStatus = useMutation({
     mutationFn: async ({
@@ -140,6 +146,22 @@ function ListingReviewPage() {
     onError: (e: Error) => toast.error(e.message),
   });
 
+  const removeListing = useMutation({
+    mutationFn: async (id: string) => {
+      await supabase.from("property_images").delete().eq("property_id", id);
+      const { error } = await supabase.from("properties").delete().eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Listing deleted");
+      void queryClient.invalidateQueries({ queryKey: ["admin-listings"] });
+      void queryClient.invalidateQueries({ queryKey: ["properties"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+
+
   if (isAdmin.isLoading) {
     return <div className="mx-auto max-w-6xl px-4 py-16 text-sm text-muted-foreground">Loading…</div>;
   }
@@ -176,6 +198,9 @@ function ListingReviewPage() {
           </p>
         </div>
         <div className="flex gap-2">
+          <Button asChild size="sm">
+            <Link to="/list-your-property">Add a listing</Link>
+          </Button>
           <Button asChild variant="outline" size="sm">
             <Link to="/admin">Member admin</Link>
           </Button>
@@ -238,8 +263,22 @@ function ListingReviewPage() {
                               {l.bedrooms} bed · {l.bathrooms} bath
                               {l.capacity ? ` · capacity ${l.capacity}` : ""} · submitted{" "}
                               {when(l.created_at)}
-                              {ownerName ? ` by ${ownerName}` : " (demo listing)"}
+                            </p>
+                            <p className="mt-1 text-xs">
+                              <span className="text-muted-foreground">Listed by: </span>
+                              <span className="font-medium">
+                                {ownerName || (l.owner_id ? "Unnamed member" : "Demo listing")}
+                              </span>
+                              {owner?.email ? (
+                                <>
+                                  {" · "}
+                                  <a className="underline" href={`mailto:${owner.email}`}>
+                                    {owner.email}
+                                  </a>
+                                </>
+                              ) : null}
                               {owner?.organisation ? ` · ${owner.organisation}` : ""}
+                              {owner?.phone ? ` · ${owner.phone}` : ""}
                             </p>
                             {l.review_note ? (
                               <p className="mt-2 rounded-md bg-secondary p-2 text-xs">
@@ -269,12 +308,35 @@ function ListingReviewPage() {
                                 className={cn("size-4", l.featured && "fill-primary text-primary")}
                               />
                             </Button>
+                            {l.status === "published" ? (
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                disabled={setStatus.isPending}
+                                onClick={() => setStatus.mutate({ id: l.id, status: "paused" })}
+                              >
+                                Unpublish
+                              </Button>
+                            ) : (
+                              <Button
+                                size="sm"
+                                disabled={setStatus.isPending}
+                                onClick={() => setStatus.mutate({ id: l.id, status: "published" })}
+                              >
+                                Approve &amp; publish
+                              </Button>
+                            )}
                             <Button
                               size="sm"
-                              disabled={setStatus.isPending}
-                              onClick={() => setStatus.mutate({ id: l.id, status: "published" })}
+                              variant="destructive"
+                              disabled={removeListing.isPending}
+                              onClick={() => {
+                                if (window.confirm(`Delete "${l.title}" permanently?`)) {
+                                  removeListing.mutate(l.id);
+                                }
+                              }}
                             >
-                              Approve &amp; publish
+                              <Trash2 className="size-4" />
                             </Button>
                           </div>
                         </div>
