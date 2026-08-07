@@ -213,7 +213,13 @@ function Dashboard() {
                     <span className="rounded-md border border-border bg-secondary px-2 py-1 text-xs font-semibold capitalize">
                       {p.status === "pending" ? "Awaiting review" : p.status.replaceAll("_", " ")}
                     </span>
+                    <Button asChild size="sm" variant="outline">
+                      <Link to="/listings/$id/edit" params={{ id: p.id }}>
+                        Edit
+                      </Link>
+                    </Button>
                   </div>
+
                   {p.review_note ? (
                     <p className="mt-3 rounded-md bg-secondary p-2 text-xs">
                       <span className="font-semibold">From the review team:</span> {p.review_note}
