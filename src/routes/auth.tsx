@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/site/brand-logo";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -43,6 +44,7 @@ function AuthPage() {
   }, [navigate]);
 
   return (
+      <div className="mb-4 flex justify-center"><BrandLogo className="size-12" /></div>
     <div className="mx-auto flex max-w-md flex-col px-4 py-14">
       <h1 className="font-display text-2xl font-bold">Membership area</h1>
       <p className="mt-2 text-sm text-muted-foreground">
