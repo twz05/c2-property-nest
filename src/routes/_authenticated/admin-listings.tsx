@@ -146,6 +146,22 @@ function ListingReviewPage() {
     onError: (e: Error) => toast.error(e.message),
   });
 
+  const removeListing = useMutation({
+    mutationFn: async (id: string) => {
+      await supabase.from("property_images").delete().eq("property_id", id);
+      const { error } = await supabase.from("properties").delete().eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Listing deleted");
+      void queryClient.invalidateQueries({ queryKey: ["admin-listings"] });
+      void queryClient.invalidateQueries({ queryKey: ["properties"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+
+
   if (isAdmin.isLoading) {
     return <div className="mx-auto max-w-6xl px-4 py-16 text-sm text-muted-foreground">Loading…</div>;
   }
