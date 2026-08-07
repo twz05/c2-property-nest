@@ -198,6 +198,9 @@ function ListingReviewPage() {
           </p>
         </div>
         <div className="flex gap-2">
+          <Button asChild size="sm">
+            <Link to="/list-your-property">Add a listing</Link>
+          </Button>
           <Button asChild variant="outline" size="sm">
             <Link to="/admin">Member admin</Link>
           </Button>
