@@ -18,6 +18,7 @@ type ListingStatus = Database["public"]["Enums"]["listing_status"];
 const GROUPS: { status: ListingStatus; label: string; hint: string }[] = [
   { status: "pending", label: "Awaiting review", hint: "Submitted and waiting on you" },
   { status: "changes_requested", label: "Changes requested", hint: "Sent back to the advertiser" },
+  { status: "published", label: "Live listings", hint: "Currently visible in search" },
   { status: "draft", label: "Drafts", hint: "Not yet submitted" },
   { status: "rejected", label: "Rejected", hint: "Declined listings" },
   { status: "paused", label: "Paused", hint: "Temporarily hidden" },
