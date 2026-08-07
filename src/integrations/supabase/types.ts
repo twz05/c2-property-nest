@@ -99,10 +99,13 @@ export type Database = {
       profiles: {
         Row: {
           account_type: Database["public"]["Enums"]["account_type"]
+          admin_notes: string | null
           companies_house: string | null
           created_at: string
           full_name: string | null
           id: string
+          membership: Database["public"]["Enums"]["membership_plan"]
+          membership_expires_at: string | null
           organisation: string | null
           phone: string | null
           regions: string[]
@@ -111,10 +114,13 @@ export type Database = {
         }
         Insert: {
           account_type?: Database["public"]["Enums"]["account_type"]
+          admin_notes?: string | null
           companies_house?: string | null
           created_at?: string
           full_name?: string | null
           id: string
+          membership?: Database["public"]["Enums"]["membership_plan"]
+          membership_expires_at?: string | null
           organisation?: string | null
           phone?: string | null
           regions?: string[]
@@ -123,10 +129,13 @@ export type Database = {
         }
         Update: {
           account_type?: Database["public"]["Enums"]["account_type"]
+          admin_notes?: string | null
           companies_house?: string | null
           created_at?: string
           full_name?: string | null
           id?: string
+          membership?: Database["public"]["Enums"]["membership_plan"]
+          membership_expires_at?: string | null
           organisation?: string | null
           phone?: string | null
           regions?: string[]
@@ -272,6 +281,24 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_list_members: {
+        Args: never
+        Returns: {
+          account_type: Database["public"]["Enums"]["account_type"]
+          admin_notes: string
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          last_sign_in_at: string
+          membership: Database["public"]["Enums"]["membership_plan"]
+          membership_expires_at: string
+          organisation: string
+          phone: string
+          roles: string[]
+          verified: boolean
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -299,6 +326,7 @@ export type Database = {
         | "expired"
         | "rejected"
         | "archived"
+      membership_plan: "free" | "starter" | "professional" | "complimentary"
       transaction_type: "sale" | "lease"
     }
     CompositeTypes: {
@@ -447,6 +475,7 @@ export const Constants = {
         "rejected",
         "archived",
       ],
+      membership_plan: ["free", "starter", "professional", "complimentary"],
       transaction_type: ["sale", "lease"],
     },
   },
