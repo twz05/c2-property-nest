@@ -114,7 +114,7 @@ function ListingDetail() {
 
           <h2 className="mt-10 text-xl font-semibold">Ofsted suitability notes</h2>
           <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-            {listing.ofstedNotes.map((n) => (
+            {listing.ofstedNotes.map((n: string) => (
               <li key={n} className="flex gap-2">
                 <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
                 {n}
@@ -124,7 +124,7 @@ function ListingDetail() {
 
           <h2 className="mt-10 text-xl font-semibold">Documents</h2>
           <div className="mt-4 flex flex-wrap gap-2">
-            {listing.documents.map((d) => (
+            {listing.documents.map((d: string) => (
               <span
                 key={d}
                 className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-2 text-sm"

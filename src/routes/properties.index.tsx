@@ -17,11 +17,11 @@ const title = "Search C2 children's home properties for sale and lease | C2 Prop
 const description =
   "Browse C2 approved, C2 potential and former care home properties across the UK. Filter by planning status, region, child capacity, purchase price and monthly rent.";
 
-type Search = { tenure?: string };
+type Search = { tenure?: string | undefined };
 
 export const Route = createFileRoute("/properties/")({
   validateSearch: (search: Record<string, unknown>): Search => ({
-    tenure: typeof search.tenure === "string" ? search.tenure : undefined,
+    tenure: typeof search['tenure'] === "string" ? (search['tenure'] as string) : undefined,
   }),
   head: () => ({
     meta: [
