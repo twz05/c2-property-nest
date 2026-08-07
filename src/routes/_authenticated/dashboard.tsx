@@ -7,6 +7,7 @@ import {
   LogOut,
   MessageSquare,
   Plus,
+  ClipboardCheck,
   ShieldCheck,
   UserCog,
 } from "lucide-react";
@@ -113,6 +114,19 @@ function Dashboard() {
     },
   });
 
+  const pendingReview = useQuery({
+    queryKey: ["pending-review-count"],
+    enabled: isAdmin.data === true,
+    queryFn: async () => {
+      const { count, error } = await supabase
+        .from("properties")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "pending");
+      if (error) throw error;
+      return count ?? 0;
+    },
+  });
+
   const accountType = profile.data?.account_type ?? "operator";
 
   return (
@@ -133,6 +147,18 @@ function Dashboard() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          {isAdmin.data ? (
+            <Button asChild size="sm" variant="outline">
+              <Link to="/admin-listings">
+                <ClipboardCheck className="size-4" /> Listing review
+                {pendingReview.data ? (
+                  <span className="ml-1 rounded-full bg-primary px-1.5 py-0.5 text-[11px] font-semibold text-primary-foreground">
+                    {pendingReview.data}
+                  </span>
+                ) : null}
+              </Link>
+            </Button>
+          ) : null}
           {isAdmin.data ? (
             <Button asChild size="sm" variant="outline">
               <Link to="/admin">

@@ -24,7 +24,7 @@ const GROUPS: { status: ListingStatus; label: string; hint: string }[] = [
   { status: "archived", label: "Archived", hint: "Closed listings" },
 ];
 
-export const Route = createFileRoute("/_authenticated/admin/listings")({
+export const Route = createFileRoute("/_authenticated/admin-listings")({
   head: () => ({
     meta: [
       { title: `Listing review — ${site.brand.name}` },
