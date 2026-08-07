@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/site/brand-logo";
 import { Link } from "@tanstack/react-router";
 import { site } from "@/config/site";
 

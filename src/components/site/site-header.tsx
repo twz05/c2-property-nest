@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/site/brand-logo";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { DoorOpen, LogOut, Menu, Plus, User, X } from "lucide-react";
 import { useState } from "react";
