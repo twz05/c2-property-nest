@@ -1,0 +1,259 @@
+import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { site } from "@/config/site";
+import { supabase } from "@/integrations/supabase/client";
+import { lovable } from "@/integrations/lovable/index";
+
+const title = `Login or register — ${site.brand.name}`;
+const description =
+  "Sign in to the C2 Property Hub membership area to manage listings, favourites and enquiries.";
+
+export const Route = createFileRoute("/auth")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
+  component: AuthPage,
+});
+
+function AuthPage() {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session) navigate({ to: "/dashboard", replace: true });
+    });
+  }, [navigate]);
+
+  return (
+    <div className="mx-auto flex max-w-md flex-col px-4 py-14">
+      <h1 className="font-display text-2xl font-bold">Membership area</h1>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Advertisers and operators sign in here to manage listings, favourites and enquiries.
+      </p>
+
+      <Tabs defaultValue="login" className="mt-8">
+        <TabsList className="grid w-full grid-cols-2">
+          <TabsTrigger value="login">Login</TabsTrigger>
+          <TabsTrigger value="register">Register</TabsTrigger>
+        </TabsList>
+        <TabsContent value="login">
+          <LoginForm />
+        </TabsContent>
+        <TabsContent value="register">
+          <RegisterForm />
+        </TabsContent>
+      </Tabs>
+
+      <GoogleButton />
+
+      <p className="mt-8 text-xs text-muted-foreground">
+        By continuing you agree that your details may be used to operate your account. See our{" "}
+        <Link to="/guides" className="underline">
+          resources
+        </Link>{" "}
+        for guidance. {site.disclaimer}
+      </p>
+    </div>
+  );
+}
+
+function GoogleButton() {
+  const [loading, setLoading] = useState(false);
+  return (
+    <Button
+      variant="outline"
+      className="mt-4 min-h-11"
+      disabled={loading}
+      onClick={async () => {
+        setLoading(true);
+        const result = await lovable.auth.signInWithOAuth("google", {
+          redirect_uri: window.location.origin,
+        });
+        if (result.error) {
+          toast.error("Google sign-in failed. Please try again.");
+          setLoading(false);
+          return;
+        }
+        if (result.redirected) return;
+        window.location.href = "/dashboard";
+      }}
+    >
+      Continue with Google
+    </Button>
+  );
+}
+
+function LoginForm() {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  return (
+    <form
+      className="panel mt-4 space-y-4 p-5"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        setLoading(true);
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        setLoading(false);
+        if (error) {
+          toast.error(error.message);
+          return;
+        }
+        navigate({ to: "/dashboard" });
+      }}
+    >
+      <div>
+        <Label htmlFor="login-email">Email</Label>
+        <Input
+          id="login-email"
+          type="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="mt-1.5"
+        />
+      </div>
+      <div>
+        <Label htmlFor="login-password">Password</Label>
+        <Input
+          id="login-password"
+          type="password"
+          required
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          className="mt-1.5"
+        />
+      </div>
+      <Button type="submit" className="w-full min-h-11" disabled={loading}>
+        {loading ? "Signing in…" : "Sign in"}
+      </Button>
+    </form>
+  );
+}
+
+function RegisterForm() {
+  const [form, setForm] = useState({
+    email: "",
+    password: "",
+    full_name: "",
+    organisation: "",
+    phone: "",
+    account_type: "operator",
+  });
+  const [consent, setConsent] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [sent, setSent] = useState(false);
+
+  if (sent) {
+    return (
+      <div className="panel mt-4 p-5 text-sm">
+        <p className="font-semibold">Check your email</p>
+        <p className="mt-2 text-muted-foreground">
+          We've sent a confirmation link to {form.email}. Confirm your address to activate your
+          membership.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      className="panel mt-4 space-y-4 p-5"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        setLoading(true);
+        const { error } = await supabase.auth.signUp({
+          email: form.email,
+          password: form.password,
+          options: {
+            emailRedirectTo: window.location.origin,
+            data: {
+              full_name: form.full_name,
+              organisation: form.organisation,
+              phone: form.phone,
+              account_type: form.account_type,
+            },
+          },
+        });
+        setLoading(false);
+        if (error) {
+          toast.error(error.message);
+          return;
+        }
+        setSent(true);
+      }}
+    >
+      <div>
+        <Label>Account type</Label>
+        <Select
+          value={form.account_type}
+          onValueChange={(v) => setForm((f) => ({ ...f, account_type: v }))}
+        >
+          <SelectTrigger className="mt-1.5 w-full">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="operator">Children's home operator</SelectItem>
+            <SelectItem value="advertiser">Advertiser (landlord, investor, agent)</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+      {(
+        [
+          ["full_name", "Full name", "text", true],
+          ["organisation", "Organisation", "text", false],
+          ["phone", "Phone", "tel", false],
+          ["email", "Email", "email", true],
+          ["password", "Password", "password", true],
+        ] as [keyof typeof form, string, string, boolean][]
+      ).map(([key, label, type, required]) => (
+        <div key={key}>
+          <Label htmlFor={`reg-${key}`}>{label}</Label>
+          <Input
+            id={`reg-${key}`}
+            type={type}
+            required={required}
+            maxLength={255}
+            {...(key === "password" ? { minLength: 8 } : {})}
+            value={form[key]}
+            onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
+            className="mt-1.5"
+          />
+        </div>
+      ))}
+      <label className="flex items-start gap-2 text-xs text-muted-foreground">
+        <input
+          type="checkbox"
+          required
+          checked={consent}
+          onChange={(e) => setConsent(e.target.checked)}
+          className="mt-0.5"
+        />
+        I consent to {site.brand.name} storing these details to operate my account.
+      </label>
+      <Button type="submit" className="w-full min-h-11" disabled={loading || !consent}>
+        {loading ? "Creating account…" : "Create account"}
+      </Button>
+    </form>
+  );
+}
