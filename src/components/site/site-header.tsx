@@ -1,6 +1,7 @@
 import { BrandLogo } from "@/components/site/brand-logo";
+import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { LogOut, Menu, Plus, User, X } from "lucide-react";
+import { LogOut, Menu, Plus, ShieldCheck, User, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
@@ -22,10 +23,26 @@ export function SiteHeader() {
   const { user } = useAuth();
   const navigate = useNavigate();
 
+  const isAdmin = useQuery({
+    queryKey: ["is-admin", user?.id],
+    enabled: Boolean(user?.id),
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", user!.id)
+        .eq("role", "admin")
+        .maybeSingle();
+      if (error) throw error;
+      return Boolean(data);
+    },
+  });
+
   const signOut = async () => {
     await supabase.auth.signOut();
     navigate({ to: "/", replace: true });
   };
+
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background">
@@ -64,11 +81,19 @@ export function SiteHeader() {
           </Button>
           {user ? (
             <>
+              {isAdmin.data ? (
+                <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
+                  <Link to="/admin-listings">
+                    <ShieldCheck className="size-4" /> Listings admin
+                  </Link>
+                </Button>
+              ) : null}
               <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
                 <Link to="/dashboard">
                   <User className="size-4" /> Dashboard
                 </Link>
               </Button>
+
               <Button
                 variant="outline"
                 size="icon"
@@ -120,6 +145,16 @@ export function SiteHeader() {
           >
             {user ? "My dashboard" : "Login / Register"}
           </Link>
+          {isAdmin.data ? (
+            <Link
+              to="/admin-listings"
+              onClick={() => setOpen(false)}
+              className="rounded-md px-3 py-3 text-sm font-semibold text-primary"
+            >
+              Listings admin
+            </Link>
+          ) : null}
+
         </nav>
       </div>
     </header>
