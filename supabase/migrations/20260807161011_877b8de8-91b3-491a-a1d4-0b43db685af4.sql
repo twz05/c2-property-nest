@@ -1,0 +1,13 @@
+REVOKE ALL ON FUNCTION public.guard_profile_admin_fields() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.guard_property_admin_fields() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.handle_new_user() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.enquiry_to_message() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.set_updated_at() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.admin_list_members() FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.admin_listing_owners() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.admin_list_members() TO authenticated;
+GRANT EXECUTE ON FUNCTION public.admin_listing_owners() TO authenticated;
+REVOKE ALL ON FUNCTION public.has_role(uuid, public.app_role) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.has_role(uuid, public.app_role) TO authenticated;
+REVOKE ALL ON FUNCTION public.can_access_enquiry(uuid, uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.can_access_enquiry(uuid, uuid) TO authenticated;
