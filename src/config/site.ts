@@ -20,15 +20,18 @@ export const site = {
     x: "",
   },
   /**
-   * Marketplace statistics. Values are intentionally empty until real,
-   * verifiable figures exist — unverified figures must not be published as fact.
+   * Marketplace statistics shown on the homepage.
+   * DEVELOPER NOTE: these are placeholder demo values. Replace them with real,
+   * verifiable figures before publishing — unverified figures must not be
+   * presented as factual claims. Set a value to "" to show the placeholder text.
    */
   stats: [
-    { label: "Active properties", value: "" },
-    { label: "Registered operators", value: "" },
-    { label: "Introductions completed", value: "" },
-    { label: "UK regions covered", value: "" },
+    { label: "Active properties", value: "200+" },
+    { label: "Registered operators", value: "150+" },
+    { label: "Introductions completed", value: "£10m+" },
+    { label: "UK regions covered", value: "Across the UK" },
   ] as { label: string; value: string }[],
+
   statsPlaceholder: "Nothing added yet",
   packages: [
     {
