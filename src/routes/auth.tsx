@@ -44,8 +44,8 @@ function AuthPage() {
   }, [navigate]);
 
   return (
-      <div className="mb-4 flex justify-center"><BrandLogo className="size-12" /></div>
     <div className="mx-auto flex max-w-md flex-col px-4 py-14">
+      <BrandLogo className="mb-4 size-12" />
       <h1 className="font-display text-2xl font-bold">Membership area</h1>
       <p className="mt-2 text-sm text-muted-foreground">
         Advertisers and operators sign in here to manage listings, favourites and enquiries.
