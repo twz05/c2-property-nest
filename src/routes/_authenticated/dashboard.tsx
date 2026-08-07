@@ -150,7 +150,7 @@ function Dashboard() {
           {isAdmin.data ? (
             <Button asChild size="sm" variant="outline">
               <Link to="/admin-listings">
-                <ClipboardCheck className="size-4" /> Listing review
+                <ClipboardCheck className="size-4" /> Listings admin
                 {pendingReview.data ? (
                   <span className="ml-1 rounded-full bg-primary px-1.5 py-0.5 text-[11px] font-semibold text-primary-foreground">
                     {pendingReview.data}
