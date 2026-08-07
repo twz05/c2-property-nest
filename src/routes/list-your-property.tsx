@@ -90,7 +90,7 @@ function ListPropertyPage() {
           </div>
           <div>
             <Label>Planning status</Label>
-            <Select defaultValue={planningStatuses[1]}>
+            <Select defaultValue="C2 potential">
               <SelectTrigger className="mt-1.5">
                 <SelectValue />
               </SelectTrigger>
