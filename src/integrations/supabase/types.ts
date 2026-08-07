@@ -102,8 +102,10 @@ export type Database = {
           admin_notes: string | null
           companies_house: string | null
           created_at: string
+          first_name: string | null
           full_name: string | null
           id: string
+          last_name: string | null
           membership: Database["public"]["Enums"]["membership_plan"]
           membership_expires_at: string | null
           organisation: string | null
@@ -117,8 +119,10 @@ export type Database = {
           admin_notes?: string | null
           companies_house?: string | null
           created_at?: string
+          first_name?: string | null
           full_name?: string | null
           id: string
+          last_name?: string | null
           membership?: Database["public"]["Enums"]["membership_plan"]
           membership_expires_at?: string | null
           organisation?: string | null
@@ -132,8 +136,10 @@ export type Database = {
           admin_notes?: string | null
           companies_house?: string | null
           created_at?: string
+          first_name?: string | null
           full_name?: string | null
           id?: string
+          last_name?: string | null
           membership?: Database["public"]["Enums"]["membership_plan"]
           membership_expires_at?: string | null
           organisation?: string | null
@@ -288,14 +294,16 @@ export type Database = {
           admin_notes: string
           created_at: string
           email: string
+          first_name: string
           full_name: string
           id: string
+          is_admin: boolean
+          last_name: string
           last_sign_in_at: string
           membership: Database["public"]["Enums"]["membership_plan"]
           membership_expires_at: string
           organisation: string
           phone: string
-          roles: string[]
           verified: boolean
         }[]
       }
