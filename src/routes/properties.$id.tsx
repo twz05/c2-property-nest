@@ -1,227 +1,294 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { BedDouble, Car, FileText, MapPin, Trees, Users } from "lucide-react";
-import { InvestmentCalculator } from "@/components/site/investment-calculator";
-import { Badge } from "@/components/ui/badge";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Bath, BedDouble, ImageOff, MapPin, Ruler, Users } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
+import { EmptyState } from "@/components/site/empty-state";
+import { StatusBadge } from "@/components/site/status-badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { gbp, getListing } from "@/data/listings";
-import { toast } from "sonner";
+import { site } from "@/config/site";
+import { supabase } from "@/integrations/supabase/client";
+import { gbp, priceLabel, propertyBySlugQuery } from "@/lib/properties";
 
 export const Route = createFileRoute("/properties/$id")({
-  loader: ({ params }) => {
-    const listing = getListing(params.id);
-    if (!listing) throw notFound();
-    return { listing };
-  },
-  head: ({ loaderData }) => {
-    if (!loaderData) {
-      return {
-        meta: [{ title: "Listing not found | C2 Property Exchange" }, { name: "robots", content: "noindex" }],
-      };
-    }
-    const { listing } = loaderData;
-    const t = `${listing.title}, ${listing.town} | C2 Property Exchange`;
-    const d = `${listing.planning} · ${listing.bedrooms} bedrooms · capacity ${listing.capacity}. ${listing.summary}`;
+  head: ({ params }) => {
+    const t = `Property ${params.id} — ${site.brand.name}`;
     return {
       meta: [
         { title: t },
-        { name: "description", content: d.slice(0, 155) },
+        { name: "description", content: site.brand.proposition },
         { property: "og:title", content: t },
-        { property: "og:description", content: d.slice(0, 155) },
+        { property: "og:description", content: site.brand.proposition },
       ],
     };
   },
-  component: ListingDetail,
+  component: PropertyDetail,
 });
 
-function ListingDetail() {
-  const { listing } = Route.useLoaderData();
+function PropertyDetail() {
+  const { id } = Route.useParams();
+  const { data: property, isLoading } = useQuery(propertyBySlugQuery(id));
 
-  return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
-      <Link to="/properties" className="text-sm text-muted-foreground hover:text-foreground">
-        ← Back to search
-      </Link>
+  if (isLoading) {
+    return (
+      <div className="mx-auto max-w-5xl px-4 py-10">
+        <div className="panel h-96 animate-pulse bg-secondary/60" />
+      </div>
+    );
+  }
 
-      <div className="mt-4 overflow-hidden rounded-xl border border-border">
-        <img
-          src={listing.image}
-          alt={`${listing.title} in ${listing.town}`}
-          width={1200}
-          height={800}
-          className="aspect-[16/9] w-full object-cover"
+  if (!property) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-16">
+        <EmptyState
+          title="Property not found"
+          body="This listing is no longer published, or the link is incorrect."
+          action={
+            <Button asChild>
+              <Link to="/properties">Back to search</Link>
+            </Button>
+          }
         />
       </div>
+    );
+  }
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[1.6fr_1fr]">
+  const annualRent = property.rent_pcm ? Number(property.rent_pcm) * 12 : null;
+  const grossYield =
+    annualRent && property.price ? (annualRent / Number(property.price)) * 100 : null;
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-10 pb-24 lg:pb-10">
+      <nav className="text-xs text-muted-foreground">
+        <Link to="/properties" className="hover:underline">
+          Properties
+        </Link>{" "}
+        / <span>{property.town}</span>
+      </nav>
+
+      <div className="mt-4 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
         <div>
-          <div className="flex flex-wrap gap-2">
-            <Badge className="bg-navy text-navy-foreground hover:bg-navy">{listing.planning}</Badge>
-            <Badge variant="secondary">{listing.tenure}</Badge>
-            {listing.featured && (
-              <Badge className="bg-yield text-yield-foreground hover:bg-yield">Featured</Badge>
+          <div className="panel aspect-[16/10] overflow-hidden bg-secondary">
+            {property.cover_image_url ? (
+              <img
+                src={property.cover_image_url}
+                alt={`${property.title}, ${property.town}`}
+                className="size-full object-cover"
+              />
+            ) : (
+              <div className="flex size-full flex-col items-center justify-center gap-2 text-muted-foreground">
+                <ImageOff className="size-7" />
+                <span className="text-sm">No photos added yet</span>
+              </div>
             )}
           </div>
 
-          <h1 className="mt-4 text-3xl font-bold sm:text-4xl">{listing.title}</h1>
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            <StatusBadge status={property.c2_status} />
+            <span className="rounded-md border border-border bg-secondary px-2 py-1 text-[11px] font-semibold">
+              {property.transaction === "lease" ? "To lease" : "For sale"}
+            </span>
+          </div>
+
+          <h1 className="mt-3 font-display text-2xl font-bold sm:text-3xl">{property.title}</h1>
           <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
-            <MapPin className="size-4" />
-            {listing.town}, {listing.postcodeArea} · {listing.localAuthority}
+            <MapPin className="size-4" /> {property.town}, {property.outward_postcode}
+            {property.local_authority ? ` · ${property.local_authority}` : ""}
+          </p>
+          <p className="mt-4 font-display text-2xl font-bold text-primary">
+            {priceLabel(property)}
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-8 border-y border-border py-5">
-            {listing.price && (
-              <div>
-                <p className="text-xs text-muted-foreground">Guide price</p>
-                <p className="font-display text-2xl font-bold">{gbp(listing.price)}</p>
-              </div>
-            )}
-            {listing.rentPcm && (
-              <div>
-                <p className="text-xs text-muted-foreground">Lease income</p>
-                <p className="font-display text-2xl font-bold text-primary">
-                  {gbp(listing.rentPcm)} <span className="text-base">pcm</span>
-                </p>
-              </div>
-            )}
-            {listing.price && listing.rentPcm && (
-              <div>
-                <p className="text-xs text-muted-foreground">Gross yield</p>
-                <p className="font-display text-2xl font-bold text-yield">
-                  {(((listing.rentPcm * 12) / listing.price) * 100).toFixed(1)}%
-                </p>
-              </div>
-            )}
-          </div>
-
-          <p className="mt-6 text-muted-foreground">{listing.summary}</p>
-
-          <h2 className="mt-10 text-xl font-semibold">Children's home information</h2>
-          <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-            <Spec icon={BedDouble} label="Bedrooms" value={`${listing.bedrooms}`} />
-            <Spec icon={Users} label="Child capacity" value={`${listing.capacity}`} />
-            <Spec
+          <dl className="mt-6 grid grid-cols-2 gap-4 border-y border-border py-5 sm:grid-cols-4">
+            <Fact icon={BedDouble} label="Bedrooms" value={String(property.bedrooms)} />
+            <Fact icon={Bath} label="Bathrooms" value={String(property.bathrooms)} />
+            <Fact
               icon={Users}
-              label="Staff accommodation"
-              value={listing.staffAccommodation ? "Yes — sleep-in provision" : "Not provided"}
+              label="Potential capacity"
+              value={property.capacity ? `${property.capacity} children` : "Not stated"}
             />
-            <Spec icon={Car} label="Parking" value={listing.parking} />
-            <Spec icon={Trees} label="Garden" value={listing.garden} />
-            <Spec icon={MapPin} label="Local authority" value={listing.localAuthority} />
+            <Fact
+              icon={Ruler}
+              label="Floor area"
+              value={property.floor_area_sqft ? `${property.floor_area_sqft} sq ft` : "Not stated"}
+            />
           </dl>
 
-          <h2 className="mt-10 text-xl font-semibold">Ofsted suitability notes</h2>
-          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-            {listing.ofstedNotes.map((n: string) => (
-              <li key={n} className="flex gap-2">
-                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
-                {n}
-              </li>
-            ))}
-          </ul>
+          {property.description ? (
+            <section className="mt-6">
+              <h2 className="font-display text-lg font-semibold">Description</h2>
+              <p className="mt-2 whitespace-pre-line text-sm text-muted-foreground">
+                {property.description}
+              </p>
+            </section>
+          ) : null}
 
-          <h2 className="mt-10 text-xl font-semibold">Documents</h2>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {listing.documents.map((d: string) => (
-              <span
-                key={d}
-                className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-2 text-sm"
-              >
-                <FileText className="size-4 text-primary" /> {d}
-              </span>
-            ))}
-          </div>
-          <p className="mt-3 text-xs text-muted-foreground">
-            Floor plans, planning documents and photo packs are released to verified operators and
-            investors on enquiry.
-          </p>
+          <section className="mt-8">
+            <h2 className="font-display text-lg font-semibold">Accommodation and features</h2>
+            <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+              {[
+                ["Staff sleeping accommodation", property.staff_accommodation],
+                ["Annex / self-contained space", property.annex],
+                ["Parking", property.parking],
+                ["Garden", property.garden],
+                ["Vacant possession", property.vacant_possession],
+                ["Floorplan available", property.floorplan_available],
+                ["EPC available", property.epc_available],
+                ["Planning documents available", property.planning_docs_available],
+              ].map(([label, on]) => (
+                <li key={label as string} className="flex justify-between border-b border-border py-1.5">
+                  <span>{label as string}</span>
+                  <span className="text-muted-foreground">{on ? "Yes" : "Not stated"}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-          <div className="mt-10">
-            <InvestmentCalculator
-              defaultPrice={listing.price ?? 250000}
-              defaultRent={listing.rentPcm ?? 4000}
-            />
-          </div>
+          <section className="mt-8 panel p-5">
+            <h2 className="font-display text-lg font-semibold">C2 and planning</h2>
+            <p className="mt-2 text-sm">
+              Declared status: <strong>{property.c2_status.replaceAll("_", " ")}</strong>
+              {property.planning_reference ? ` · Reference ${property.planning_reference}` : ""}
+            </p>
+            <p className="mt-3 text-xs text-muted-foreground">{site.disclaimer}</p>
+          </section>
+
+          {grossYield ? (
+            <section className="mt-6 panel p-5">
+              <h2 className="font-display text-lg font-semibold">Investment summary</h2>
+              <p className="mt-2 text-sm">
+                Annual rent {gbp(annualRent!)} · Illustrative gross yield {grossYield.toFixed(1)}%
+              </p>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Illustrative only. Not financial advice.
+              </p>
+            </section>
+          ) : null}
         </div>
 
-        <aside className="lg:sticky lg:top-24 lg:self-start">
-          <form
-            className="rounded-xl border border-border bg-card p-5"
-            onSubmit={(e) => {
-              e.preventDefault();
-              toast.success("Enquiry sent", {
-                description: "The advertiser will be in touch with the full address and documents.",
-              });
-              (e.target as HTMLFormElement).reset();
-            }}
-          >
-            <h2 className="text-lg font-semibold">Enquire about this property</h2>
-            <p className="mt-1 text-xs text-muted-foreground">Reference {listing.id.toUpperCase()}</p>
-
-            <div className="mt-4 space-y-3">
-              <div>
-                <Label htmlFor="name" className="text-xs">
-                  Name
-                </Label>
-                <Input id="name" required className="mt-1" />
-              </div>
-              <div>
-                <Label htmlFor="org" className="text-xs">
-                  Organisation
-                </Label>
-                <Input id="org" placeholder="Operator, investor or agent" className="mt-1" />
-              </div>
-              <div>
-                <Label htmlFor="email" className="text-xs">
-                  Email
-                </Label>
-                <Input id="email" type="email" required className="mt-1" />
-              </div>
-              <div>
-                <Label htmlFor="msg" className="text-xs">
-                  Message
-                </Label>
-                <Textarea
-                  id="msg"
-                  rows={3}
-                  className="mt-1"
-                  defaultValue="Please send the full address, floor plans and planning documents."
-                />
-              </div>
-            </div>
-
-            <Button type="submit" className="mt-4 w-full">
-              Send enquiry
-            </Button>
-            <p className="mt-3 text-[11px] text-muted-foreground">
-              Enquiries are qualified before release. Operators on a Professional membership get
-              direct landlord contact details.
-            </p>
-          </form>
+        <aside className="space-y-4 lg:sticky lg:top-24 lg:h-fit">
+          <EnquiryForm propertyId={property.id} />
         </aside>
+      </div>
+
+      <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-border bg-background p-3 lg:hidden">
+        <Button asChild className="flex-1 min-h-11">
+          <a href="#enquire">Enquire</a>
+        </Button>
       </div>
     </div>
   );
 }
 
-function Spec({
+function Fact({
   icon: Icon,
   label,
   value,
 }: {
-  icon: typeof Users;
+  icon: typeof BedDouble;
   label: string;
   value: string;
 }) {
   return (
-    <div className="flex gap-3 rounded-lg border border-border bg-card p-3">
-      <Icon className="mt-0.5 size-4 shrink-0 text-primary" />
-      <div>
-        <dt className="text-xs text-muted-foreground">{label}</dt>
-        <dd className="text-sm font-medium">{value}</dd>
-      </div>
+    <div>
+      <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
+        <Icon className="size-3.5" /> {label}
+      </dt>
+      <dd className="mt-1 text-sm font-semibold">{value}</dd>
     </div>
+  );
+}
+
+function EnquiryForm({ propertyId }: { propertyId: string }) {
+  const [form, setForm] = useState({
+    name: "",
+    organisation: "",
+    role: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
+  const [consent, setConsent] = useState(false);
+
+  const mutation = useMutation({
+    mutationFn: async () => {
+      const { error } = await supabase.from("enquiries").insert({
+        property_id: propertyId,
+        ...form,
+        preferred_contact: "email",
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Enquiry sent. The advertiser will be in touch.");
+      setForm({ name: "", organisation: "", role: "", email: "", phone: "", message: "" });
+      setConsent(false);
+    },
+    onError: () => toast.error("We couldn't send that enquiry. Please try again."),
+  });
+
+  return (
+    <form
+      id="enquire"
+      className="panel p-5"
+      onSubmit={(e) => {
+        e.preventDefault();
+        mutation.mutate();
+      }}
+    >
+      <h2 className="font-display text-base font-semibold">Enquire about this property</h2>
+      <div className="mt-4 space-y-3">
+        {(
+          [
+            ["name", "Your name", true],
+            ["organisation", "Organisation", false],
+            ["role", "Your role", false],
+            ["email", "Email", true],
+            ["phone", "Phone", false],
+          ] as [keyof typeof form, string, boolean][]
+        ).map(([key, label, required]) => (
+          <div key={key}>
+            <Label htmlFor={key}>{label}</Label>
+            <Input
+              id={key}
+              required={required}
+              type={key === "email" ? "email" : "text"}
+              maxLength={255}
+              value={form[key]}
+              onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
+              className="mt-1.5"
+            />
+          </div>
+        ))}
+        <div>
+          <Label htmlFor="message">Message</Label>
+          <Textarea
+            id="message"
+            required
+            rows={4}
+            maxLength={1000}
+            value={form.message}
+            onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+            className="mt-1.5"
+          />
+        </div>
+        <label className="flex items-start gap-2 text-xs text-muted-foreground">
+          <input
+            type="checkbox"
+            checked={consent}
+            onChange={(e) => setConsent(e.target.checked)}
+            className="mt-0.5"
+            required
+          />
+          I consent to my details being shared with the advertiser for this enquiry.
+        </label>
+      </div>
+      <Button type="submit" className="mt-4 w-full min-h-11" disabled={!consent || mutation.isPending}>
+        {mutation.isPending ? "Sending…" : "Send enquiry"}
+      </Button>
+    </form>
   );
 }

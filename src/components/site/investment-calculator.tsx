@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { gbp } from "@/data/listings";
+import { gbp } from "@/lib/properties";
 
 export function InvestmentCalculator({
   defaultPrice = 250000,
