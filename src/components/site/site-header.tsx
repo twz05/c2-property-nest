@@ -81,11 +81,19 @@ export function SiteHeader() {
           </Button>
           {user ? (
             <>
+              {isAdmin.data ? (
+                <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
+                  <Link to="/admin-listings">
+                    <ShieldCheck className="size-4" /> Listings admin
+                  </Link>
+                </Button>
+              ) : null}
               <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
                 <Link to="/dashboard">
                   <User className="size-4" /> Dashboard
                 </Link>
               </Button>
+
               <Button
                 variant="outline"
                 size="icon"
