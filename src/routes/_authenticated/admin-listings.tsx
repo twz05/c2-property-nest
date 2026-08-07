@@ -75,26 +75,31 @@ function ListingReviewPage() {
       const { data, error } = await supabase
         .from("properties")
         .select("*")
-        .neq("status", "published")
         .order("created_at", { ascending: false });
       if (error) throw error;
       return (data ?? []) as PropertyRow[];
     },
   });
 
-  const ownerIds = [...new Set((listings.data ?? []).map((l) => l.owner_id).filter(Boolean))];
   const owners = useQuery({
-    queryKey: ["admin-listing-owners", ownerIds.join(",")],
-    enabled: ownerIds.length > 0,
+    queryKey: ["admin-listing-owners"],
+    enabled: isAdmin.data === true,
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("profiles")
-        .select("id, full_name, first_name, last_name, organisation, phone")
-        .in("id", ownerIds as string[]);
-      if (error) throw error;
-      return Object.fromEntries((data ?? []).map((p) => [p.id, p]));
+      const [profilesRes, emailsRes] = await Promise.all([
+        supabase.from("profiles").select("id, full_name, first_name, last_name, organisation, phone"),
+        supabase.rpc("admin_listing_owners"),
+      ]);
+      if (profilesRes.error) throw profilesRes.error;
+      if (emailsRes.error) throw emailsRes.error;
+      const emails = Object.fromEntries(
+        (emailsRes.data ?? []).map((u: { id: string; email: string | null }) => [u.id, u.email]),
+      );
+      return Object.fromEntries(
+        (profilesRes.data ?? []).map((p) => [p.id, { ...p, email: emails[p.id] ?? null }]),
+      );
     },
   });
+
 
   const setStatus = useMutation({
     mutationFn: async ({
