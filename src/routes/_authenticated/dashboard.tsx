@@ -77,6 +77,20 @@ function Dashboard() {
     navigate({ to: "/", replace: true });
   };
 
+  const isAdmin = useQuery({
+    queryKey: ["is-admin", user.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", user.id)
+        .eq("role", "admin")
+        .maybeSingle();
+      if (error) throw error;
+      return Boolean(data);
+    },
+  });
+
   const accountType = profile.data?.account_type ?? "operator";
 
   return (
@@ -96,7 +110,14 @@ function Dashboard() {
             </span>
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          {isAdmin.data ? (
+            <Button asChild size="sm" variant="outline">
+              <Link to="/admin">
+                <ShieldCheck className="size-4" /> Member admin
+              </Link>
+            </Button>
+          ) : null}
           <Button asChild size="sm">
             <Link to="/list-your-property">
               <Plus className="size-4" /> Add property
