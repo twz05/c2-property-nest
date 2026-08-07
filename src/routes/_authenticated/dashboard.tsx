@@ -1,0 +1,206 @@
+import { useQuery } from "@tanstack/react-query";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Building2, Heart, Inbox, LogOut, Plus, ShieldCheck, UserCog } from "lucide-react";
+import { EmptyState } from "@/components/site/empty-state";
+import { Button } from "@/components/ui/button";
+import { site } from "@/config/site";
+import { supabase } from "@/integrations/supabase/client";
+import { priceLabel } from "@/lib/properties";
+
+export const Route = createFileRoute("/_authenticated/dashboard")({
+  head: () => ({
+    meta: [
+      { title: `Dashboard — ${site.brand.name}` },
+      { name: "description", content: "Manage your listings, favourites and enquiries." },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
+  component: Dashboard,
+});
+
+function Dashboard() {
+  const { user } = Route.useRouteContext();
+  const navigate = useNavigate();
+
+  const profile = useQuery({
+    queryKey: ["profile", user.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("*")
+        .eq("id", user.id)
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  const listings = useQuery({
+    queryKey: ["my-listings", user.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("properties")
+        .select("*")
+        .eq("owner_id", user.id)
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+
+  const favourites = useQuery({
+    queryKey: ["favourites", user.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("favourites")
+        .select("property_id, properties(*)")
+        .eq("user_id", user.id);
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+
+  const enquiries = useQuery({
+    queryKey: ["enquiries", user.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("enquiries")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+
+  const signOut = async () => {
+    await supabase.auth.signOut();
+    navigate({ to: "/", replace: true });
+  };
+
+  const accountType = profile.data?.account_type ?? "operator";
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-10">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="font-display text-2xl font-bold">
+            Welcome{profile.data?.full_name ? `, ${profile.data.full_name}` : ""}
+          </h1>
+          <p className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+            <span className="rounded-md border border-border bg-secondary px-2 py-0.5 text-xs font-semibold capitalize">
+              {accountType}
+            </span>
+            <span className="inline-flex items-center gap-1 text-xs">
+              <ShieldCheck className="size-3.5" />
+              {profile.data?.verified ? "Verified account" : "Verification pending"}
+            </span>
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <Button asChild size="sm">
+            <Link to="/list-your-property">
+              <Plus className="size-4" /> Add property
+            </Link>
+          </Button>
+          <Button variant="outline" size="sm" onClick={signOut}>
+            <LogOut className="size-4" /> Sign out
+          </Button>
+        </div>
+      </div>
+
+      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        <Kpi icon={Building2} label="My listings" value={listings.data?.length ?? 0} />
+        <Kpi icon={Inbox} label="Enquiries" value={enquiries.data?.length ?? 0} />
+        <Kpi icon={Heart} label="Favourites" value={favourites.data?.length ?? 0} />
+      </div>
+
+      <section className="mt-10">
+        <h2 className="font-display text-lg font-semibold">My listings</h2>
+        <div className="mt-4">
+          {listings.isLoading ? (
+            <div className="panel h-32 animate-pulse bg-secondary/60" />
+          ) : listings.data && listings.data.length > 0 ? (
+            <ul className="space-y-3">
+              {listings.data.map((p) => (
+                <li key={p.id} className="panel flex flex-wrap items-center gap-3 p-4">
+                  <span className="flex-1">
+                    <span className="block text-sm font-semibold">{p.title}</span>
+                    <span className="block text-xs text-muted-foreground">
+                      {p.town}, {p.outward_postcode} · {priceLabel(p)}
+                    </span>
+                  </span>
+                  <span className="rounded-md border border-border bg-secondary px-2 py-1 text-xs font-semibold capitalize">
+                    {p.status.replaceAll("_", " ")}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <EmptyState
+              title="Nothing added at the moment"
+              body="You haven't submitted a property yet. Listings are reviewed before they go live."
+              action={
+                <Button asChild>
+                  <Link to="/list-your-property">Add your first property</Link>
+                </Button>
+              }
+            />
+          )}
+        </div>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-display text-lg font-semibold">Enquiries</h2>
+        <div className="mt-4">
+          {enquiries.data && enquiries.data.length > 0 ? (
+            <ul className="space-y-3">
+              {enquiries.data.map((e) => (
+                <li key={e.id} className="panel p-4">
+                  <p className="text-sm font-semibold">{e.name}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{e.message}</p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <EmptyState
+              title="Nothing added at the moment"
+              body="Enquiries you send, and enquiries received on your listings, will appear here."
+            />
+          )}
+        </div>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="flex items-center gap-2 font-display text-lg font-semibold">
+          <UserCog className="size-4" /> Membership
+        </h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          You're on the Free plan. Paid membership and listing packages are available from the
+          pricing page.
+        </p>
+        <Button asChild variant="outline" size="sm" className="mt-4">
+          <Link to="/pricing">View packages</Link>
+        </Button>
+      </section>
+    </div>
+  );
+}
+
+function Kpi({
+  icon: Icon,
+  label,
+  value,
+}: {
+  icon: typeof Building2;
+  label: string;
+  value: number;
+}) {
+  return (
+    <div className="panel p-5">
+      <p className="flex items-center gap-2 text-xs text-muted-foreground">
+        <Icon className="size-4" /> {label}
+      </p>
+      <p className="mt-2 font-display text-2xl font-bold">{value}</p>
+    </div>
+  );
+}
