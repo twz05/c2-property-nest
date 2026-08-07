@@ -16,6 +16,8 @@ import { supabase } from "@/integrations/supabase/client";
 type Member = {
   id: string;
   email: string | null;
+  first_name: string | null;
+  last_name: string | null;
   full_name: string | null;
   organisation: string | null;
   phone: string | null;
@@ -24,7 +26,7 @@ type Member = {
   membership_expires_at: string | null;
   verified: boolean;
   admin_notes: string | null;
-  roles: string[];
+  is_admin: boolean;
   last_sign_in_at: string | null;
   created_at: string;
 };
@@ -144,10 +146,12 @@ function AdminPage() {
       </p>
 
       <div className="panel mt-6 overflow-x-auto">
-        <table className="w-full min-w-[820px] text-sm">
+        <table className="w-full min-w-[980px] text-sm">
           <thead className="border-b border-border text-left text-xs uppercase tracking-wide text-muted-foreground">
             <tr>
-              <th className="p-3">Member</th>
+              <th className="p-3">First name</th>
+              <th className="p-3">Last name</th>
+              <th className="p-3">Email</th>
               <th className="p-3">Type</th>
               <th className="p-3">Membership</th>
               <th className="p-3">Joined</th>
@@ -157,9 +161,10 @@ function AdminPage() {
           <tbody>
             {rows.map((m) => (
               <tr key={m.id} className="border-b border-border/60 last:border-0 align-top">
+                <td className="p-3 font-semibold">{m.first_name ?? "—"}</td>
+                <td className="p-3 font-semibold">{m.last_name ?? "—"}</td>
                 <td className="p-3">
-                  <p className="font-semibold">{m.full_name ?? "No name given"}</p>
-                  <p className="text-xs text-muted-foreground">{m.email}</p>
+                  <p>{m.email}</p>
                   {m.organisation ? (
                     <p className="text-xs text-muted-foreground">{m.organisation}</p>
                   ) : null}
@@ -188,20 +193,20 @@ function AdminPage() {
                 <td className="p-3">
                   <Button
                     size="sm"
-                    variant={m.roles.includes("admin") ? "default" : "outline"}
+                    variant={m.is_admin ? "default" : "outline"}
                     disabled={m.id === user.id}
                     onClick={() =>
-                      toggleAdmin.mutate({ id: m.id, makeAdmin: !m.roles.includes("admin") })
+                      toggleAdmin.mutate({ id: m.id, makeAdmin: !m.is_admin })
                     }
                   >
-                    {m.roles.includes("admin") ? "Admin" : "Make admin"}
+                    {m.is_admin ? "Admin" : "Make admin"}
                   </Button>
                 </td>
               </tr>
             ))}
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={5} className="p-6 text-center text-muted-foreground">
+                <td colSpan={7} className="p-6 text-center text-muted-foreground">
                   No members registered yet.
                 </td>
               </tr>
