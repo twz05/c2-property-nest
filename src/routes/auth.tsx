@@ -18,7 +18,7 @@ import { lovable } from "@/integrations/lovable/index";
 
 const title = `Login or register — ${site.brand.name}`;
 const description =
-  "Sign in to the C2 Property Hub membership area to manage listings, favourites and enquiries.";
+  "Sign in to the C2 Property Connect membership area to manage listings, favourites and enquiries.";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
