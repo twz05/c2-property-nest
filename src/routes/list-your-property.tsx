@@ -11,7 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { planningStatuses } from "@/data/listings";
+import { c2StatusLabels } from "@/lib/properties";
 
 const title = "List your property for C2 lease or sale | C2 Property Exchange UK";
 const description =
@@ -90,14 +90,14 @@ function ListPropertyPage() {
           </div>
           <div>
             <Label>Planning status</Label>
-            <Select defaultValue="C2 potential">
+            <Select defaultValue="c2_potential">
               <SelectTrigger className="mt-1.5">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {planningStatuses.map((p) => (
-                  <SelectItem key={p} value={p}>
-                    {p}
+                {Object.entries(c2StatusLabels).map(([value, label]) => (
+                  <SelectItem key={value} value={value}>
+                    {label}
                   </SelectItem>
                 ))}
               </SelectContent>
