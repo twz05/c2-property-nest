@@ -60,6 +60,7 @@ function AuthPage() {
       <h1 className="font-display text-2xl font-bold">Membership area</h1>
       <p className="mt-2 text-sm text-muted-foreground">
         Advertisers and operators sign in here to manage listings, favourites and enquiries.
+        Registering takes your full name, email and a password — or continue with Google.
       </p>
 
       <Tabs defaultValue="login" className="mt-8">
@@ -75,7 +76,16 @@ function AuthPage() {
         </TabsContent>
       </Tabs>
 
+      <div className="mt-6 flex items-center gap-3">
+        <span className="h-px flex-1 bg-border" />
+        <span className="text-xs uppercase tracking-wide text-muted-foreground">or</span>
+        <span className="h-px flex-1 bg-border" />
+      </div>
+
       <GoogleButton next={next} />
+      <p className="mt-2 text-xs text-muted-foreground">
+        Signing in with Google uses the name on your Google account.
+      </p>
 
       <p className="mt-8 text-xs text-muted-foreground">
         By continuing you agree that your details may be used to operate your account. See our{" "}
@@ -198,6 +208,11 @@ function RegisterForm({ next }: { next?: string | undefined }) {
       className="panel mt-4 space-y-4 p-5"
       onSubmit={async (e) => {
         e.preventDefault();
+        const fullName = form.full_name.trim();
+        if (fullName.length < 2) {
+          toast.error("Please enter your full name.");
+          return;
+        }
         setLoading(true);
         const { error } = await supabase.auth.signUp({
           email: form.email,
@@ -205,7 +220,7 @@ function RegisterForm({ next }: { next?: string | undefined }) {
           options: {
             emailRedirectTo: next ? window.location.origin + next : window.location.origin,
             data: {
-              full_name: form.full_name,
+              full_name: fullName,
               organisation: form.organisation,
               phone: form.phone,
               account_type: form.account_type,
@@ -237,7 +252,7 @@ function RegisterForm({ next }: { next?: string | undefined }) {
       </div>
       {(
         [
-          ["full_name", "Full name", "text", true],
+          ["full_name", "Full name (required)", "text", true],
           ["organisation", "Organisation", "text", false],
           ["phone", "Phone", "tel", false],
           ["email", "Email", "email", true],
