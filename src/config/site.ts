@@ -1,0 +1,94 @@
+/**
+ * Central brand + commercial configuration.
+ * Rename the business, change prices or update stats here — never in components.
+ */
+export const site = {
+  brand: {
+    name: "C2 Property Hub",
+    subtitle: "Specialist C2 Children's Home Properties",
+    tagline: "The UK's Specialist Marketplace for Children's Home Properties",
+    proposition:
+      "Find C2-approved and C2-suitable properties for sale or lease. Connecting landlords, investors and children's-home operators.",
+  },
+  contact: {
+    email: "hello@c2propertyhub.co.uk",
+    phone: "",
+    address: "United Kingdom",
+  },
+  social: {
+    linkedin: "",
+    x: "",
+  },
+  /**
+   * Marketplace statistics. Values are intentionally empty until real,
+   * verifiable figures exist — unverified figures must not be published as fact.
+   */
+  stats: [
+    { label: "Active properties", value: "" },
+    { label: "Registered operators", value: "" },
+    { label: "Introductions completed", value: "" },
+    { label: "UK regions covered", value: "" },
+  ] as { label: string; value: string }[],
+  statsPlaceholder: "Nothing added yet",
+  packages: [
+    {
+      id: "standard",
+      name: "Standard Listing",
+      price: "£99",
+      period: "3 months",
+      features: [
+        "Standard placement in search results",
+        "Photos, description and full property facts",
+        "Enquiry form direct to your inbox",
+      ],
+    },
+    {
+      id: "featured",
+      name: "Featured Listing",
+      price: "£249",
+      period: "6 months",
+      highlight: true,
+      features: [
+        "Featured badge and priority placement",
+        "Extended media allowance",
+        "Listing performance insights",
+      ],
+    },
+    {
+      id: "homepage",
+      name: "Homepage Featured",
+      price: "£499",
+      period: "campaign period",
+      features: [
+        "Everything in Featured Listing",
+        "Homepage campaign placement",
+        "Included in the property alert email",
+      ],
+    },
+  ],
+  memberships: [
+    {
+      id: "free",
+      name: "Free",
+      price: "£0",
+      period: "forever",
+      features: ["Browse published listings", "Save favourites", "Limited enquiries"],
+    },
+    {
+      id: "professional",
+      name: "Professional",
+      price: "£99",
+      period: "per month",
+      highlight: true,
+      features: [
+        "Instant property alerts",
+        "Post full acquisition requirements",
+        "Early-access flag on new listings",
+        "Enhanced document access",
+      ],
+    },
+  ],
+  vatNote: "All prices exclude VAT where applicable.",
+  disclaimer:
+    "Listings are advertiser-provided. Publication does not confirm C2 suitability, planning permission or regulatory approval. Carry out your own planning, title, lease, safeguarding, registration, fire, building-control, finance, tax and professional checks.",
+} as const;
