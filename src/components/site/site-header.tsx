@@ -145,6 +145,16 @@ export function SiteHeader() {
           >
             {user ? "My dashboard" : "Login / Register"}
           </Link>
+          {isAdmin.data ? (
+            <Link
+              to="/admin-listings"
+              onClick={() => setOpen(false)}
+              className="rounded-md px-3 py-3 text-sm font-semibold text-primary"
+            >
+              Listings admin
+            </Link>
+          ) : null}
+
         </nav>
       </div>
     </header>
