@@ -14,16 +14,292 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      enquiries: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          message: string
+          name: string
+          organisation: string | null
+          phone: string | null
+          preferred_contact: string
+          property_id: string
+          role: string | null
+          sender_id: string | null
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          message: string
+          name: string
+          organisation?: string | null
+          phone?: string | null
+          preferred_contact?: string
+          property_id: string
+          role?: string | null
+          sender_id?: string | null
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string
+          name?: string
+          organisation?: string | null
+          phone?: string | null
+          preferred_contact?: string
+          property_id?: string
+          role?: string | null
+          sender_id?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "enquiries_property_id_fkey"
+            columns: ["property_id"]
+            isOneToOne: false
+            referencedRelation: "properties"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      favourites: {
+        Row: {
+          created_at: string
+          id: string
+          property_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          property_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          property_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "favourites_property_id_fkey"
+            columns: ["property_id"]
+            isOneToOne: false
+            referencedRelation: "properties"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          account_type: Database["public"]["Enums"]["account_type"]
+          companies_house: string | null
+          created_at: string
+          full_name: string | null
+          id: string
+          organisation: string | null
+          phone: string | null
+          regions: string[]
+          updated_at: string
+          verified: boolean
+        }
+        Insert: {
+          account_type?: Database["public"]["Enums"]["account_type"]
+          companies_house?: string | null
+          created_at?: string
+          full_name?: string | null
+          id: string
+          organisation?: string | null
+          phone?: string | null
+          regions?: string[]
+          updated_at?: string
+          verified?: boolean
+        }
+        Update: {
+          account_type?: Database["public"]["Enums"]["account_type"]
+          companies_house?: string | null
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          organisation?: string | null
+          phone?: string | null
+          regions?: string[]
+          updated_at?: string
+          verified?: boolean
+        }
+        Relationships: []
+      }
+      properties: {
+        Row: {
+          annex: boolean
+          bathrooms: number
+          bedrooms: number
+          c2_status: Database["public"]["Enums"]["c2_status"]
+          capacity: number | null
+          county: string | null
+          cover_image_url: string | null
+          created_at: string
+          description: string | null
+          epc_available: boolean
+          featured: boolean
+          floor_area_sqft: number | null
+          floorplan_available: boolean
+          garden: boolean
+          id: string
+          is_demo: boolean
+          local_authority: string | null
+          outward_postcode: string
+          owner_id: string
+          parking: boolean
+          planning_docs_available: boolean
+          planning_reference: string | null
+          price: number | null
+          property_type: string
+          region: string
+          rent_pcm: number | null
+          slug: string
+          staff_accommodation: boolean
+          status: Database["public"]["Enums"]["listing_status"]
+          summary: string | null
+          title: string
+          town: string
+          transaction: Database["public"]["Enums"]["transaction_type"]
+          updated_at: string
+          vacant_possession: boolean
+        }
+        Insert: {
+          annex?: boolean
+          bathrooms?: number
+          bedrooms?: number
+          c2_status: Database["public"]["Enums"]["c2_status"]
+          capacity?: number | null
+          county?: string | null
+          cover_image_url?: string | null
+          created_at?: string
+          description?: string | null
+          epc_available?: boolean
+          featured?: boolean
+          floor_area_sqft?: number | null
+          floorplan_available?: boolean
+          garden?: boolean
+          id?: string
+          is_demo?: boolean
+          local_authority?: string | null
+          outward_postcode: string
+          owner_id: string
+          parking?: boolean
+          planning_docs_available?: boolean
+          planning_reference?: string | null
+          price?: number | null
+          property_type?: string
+          region: string
+          rent_pcm?: number | null
+          slug: string
+          staff_accommodation?: boolean
+          status?: Database["public"]["Enums"]["listing_status"]
+          summary?: string | null
+          title: string
+          town: string
+          transaction: Database["public"]["Enums"]["transaction_type"]
+          updated_at?: string
+          vacant_possession?: boolean
+        }
+        Update: {
+          annex?: boolean
+          bathrooms?: number
+          bedrooms?: number
+          c2_status?: Database["public"]["Enums"]["c2_status"]
+          capacity?: number | null
+          county?: string | null
+          cover_image_url?: string | null
+          created_at?: string
+          description?: string | null
+          epc_available?: boolean
+          featured?: boolean
+          floor_area_sqft?: number | null
+          floorplan_available?: boolean
+          garden?: boolean
+          id?: string
+          is_demo?: boolean
+          local_authority?: string | null
+          outward_postcode?: string
+          owner_id?: string
+          parking?: boolean
+          planning_docs_available?: boolean
+          planning_reference?: string | null
+          price?: number | null
+          property_type?: string
+          region?: string
+          rent_pcm?: number | null
+          slug?: string
+          staff_accommodation?: boolean
+          status?: Database["public"]["Enums"]["listing_status"]
+          summary?: string | null
+          title?: string
+          town?: string
+          transaction?: Database["public"]["Enums"]["transaction_type"]
+          updated_at?: string
+          vacant_possession?: boolean
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      account_type: "operator" | "advertiser"
+      app_role: "admin" | "operator" | "advertiser"
+      c2_status:
+        | "c2_approved"
+        | "c2_potential"
+        | "planning_submitted"
+        | "former_childrens_home"
+        | "former_care_home"
+        | "existing_operational"
+      listing_status:
+        | "draft"
+        | "pending"
+        | "changes_requested"
+        | "published"
+        | "paused"
+        | "expired"
+        | "rejected"
+        | "archived"
+      transaction_type: "sale" | "lease"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +426,28 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      account_type: ["operator", "advertiser"],
+      app_role: ["admin", "operator", "advertiser"],
+      c2_status: [
+        "c2_approved",
+        "c2_potential",
+        "planning_submitted",
+        "former_childrens_home",
+        "former_care_home",
+        "existing_operational",
+      ],
+      listing_status: [
+        "draft",
+        "pending",
+        "changes_requested",
+        "published",
+        "paused",
+        "expired",
+        "rejected",
+        "archived",
+      ],
+      transaction_type: ["sale", "lease"],
+    },
   },
 } as const
