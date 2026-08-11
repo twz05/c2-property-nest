@@ -1,7 +1,8 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   Building2,
+  CreditCard,
   Heart,
   Inbox,
   LogOut,
@@ -11,11 +12,14 @@ import {
   ShieldCheck,
   UserCog,
 } from "lucide-react";
+import { toast } from "sonner";
 import { EmptyState } from "@/components/site/empty-state";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
 import { supabase } from "@/integrations/supabase/client";
+import { getStripeEnvironment } from "@/lib/stripe";
 import { priceLabel } from "@/lib/properties";
+import { createPortalSession } from "@/utils/payments.functions";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
