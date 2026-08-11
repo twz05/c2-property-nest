@@ -11,7 +11,7 @@ export const site = {
       "Find C2-approved and C2-suitable properties for sale or lease. Connecting landlords, investors and children's-home operators.",
   },
   contact: {
-    email: "hello@c2propertyconnect.co.uk",
+    email: "contact@c2propertyconnect.co.uk",
     phone: "",
     address: "United Kingdom",
   },
