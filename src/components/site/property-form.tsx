@@ -209,7 +209,7 @@ export function PropertyForm({
           .slice(2, 7)}`;
         const { data, error } = await supabase
           .from("properties")
-          .insert({ ...payload, slug, owner_id: userId, status: "pending" })
+          .insert({ ...payload, slug, owner_id: userId, status: createStatus })
           .select("id")
           .single();
         if (error) throw error;
@@ -229,8 +229,12 @@ export function PropertyForm({
       return propertyId;
     },
     onSuccess: (propertyId) => {
-      toast.success(isEdit ? "Listing updated" : "Property submitted", {
-        description: isEdit ? undefined : "It's with us for review and will appear in your dashboard.",
+      toast.success(isEdit ? "Listing updated" : "Property saved", {
+        description: isEdit
+          ? undefined
+          : createStatus === "draft"
+            ? "Choose a listing package to send it for review."
+            : "It's with us for review and will appear in your dashboard.",
       });
       setFiles([]);
       void queryClient.invalidateQueries({ queryKey: ["my-listings"] });
