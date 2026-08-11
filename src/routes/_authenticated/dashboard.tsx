@@ -131,6 +131,46 @@ function Dashboard() {
     },
   });
 
+  const subscription = useQuery({
+    queryKey: ["my-subscription", user.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("subscriptions")
+        .select("*")
+        .eq("user_id", user.id)
+        .eq("environment", getStripeEnvironment())
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  const payments = useQuery({
+    queryKey: ["my-listing-payments", user.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("listing_payments")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+
+  const portal = useMutation({
+    mutationFn: async () => {
+      const result = await createPortalSession({
+        data: { returnUrl: `${window.location.origin}/dashboard`, environment: getStripeEnvironment() },
+      });
+      if ("error" in result) throw new Error(result.error);
+      window.open(result.url, "_blank");
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
   const accountType = profile.data?.account_type ?? "operator";
 
   return (
