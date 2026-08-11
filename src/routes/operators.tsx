@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { site } from "@/config/site";
 
 const title = "Operator membership — find your next children's home | C2 Property Exchange";
 const description =
@@ -92,9 +93,17 @@ function OperatorsPage() {
           listings and off-market stock before it goes public — and approach landlords in your target
           area on your behalf.
         </p>
-        <Button asChild className="mt-5">
-          <Link to="/list-your-property">Talk to the team</Link>
-        </Button>
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <Button asChild>
+            <a href={`mailto:${site.contact.email}`}>Talk to the team</a>
+          </Button>
+          <a
+            href={`mailto:${site.contact.email}`}
+            className="text-sm text-muted-foreground underline underline-offset-4"
+          >
+            {site.contact.email}
+          </a>
+        </div>
       </div>
     </div>
   );
