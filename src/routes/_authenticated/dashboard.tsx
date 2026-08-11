@@ -1,7 +1,8 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   Building2,
+  CreditCard,
   Heart,
   Inbox,
   LogOut,
@@ -11,11 +12,14 @@ import {
   ShieldCheck,
   UserCog,
 } from "lucide-react";
+import { toast } from "sonner";
 import { EmptyState } from "@/components/site/empty-state";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
 import { supabase } from "@/integrations/supabase/client";
+import { getStripeEnvironment } from "@/lib/stripe";
 import { priceLabel } from "@/lib/properties";
+import { createPortalSession } from "@/utils/payments.functions";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
@@ -125,6 +129,46 @@ function Dashboard() {
       if (error) throw error;
       return count ?? 0;
     },
+  });
+
+  const subscription = useQuery({
+    queryKey: ["my-subscription", user.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("subscriptions")
+        .select("*")
+        .eq("user_id", user.id)
+        .eq("environment", getStripeEnvironment())
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  const payments = useQuery({
+    queryKey: ["my-listing-payments", user.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("listing_payments")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+
+  const portal = useMutation({
+    mutationFn: async () => {
+      const result = await createPortalSession({
+        data: { returnUrl: `${window.location.origin}/dashboard`, environment: getStripeEnvironment() },
+      });
+      if ("error" in result) throw new Error(result.error);
+      window.open(result.url, "_blank");
+    },
+    onError: (e: Error) => toast.error(e.message),
   });
 
   const accountType = profile.data?.account_type ?? "operator";
@@ -273,15 +317,51 @@ function Dashboard() {
 
       <section className="mt-10">
         <h2 className="flex items-center gap-2 font-display text-lg font-semibold">
-          <UserCog className="size-4" /> Membership
+          <UserCog className="size-4" /> Membership & billing
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          You're on the Free plan. Paid membership and listing packages are available from the
-          pricing page.
+          You're on the{" "}
+          <span className="font-semibold capitalize">{profile.data?.membership ?? "free"}</span>{" "}
+          plan
+          {subscription.data?.current_period_end
+            ? ` — renews ${new Date(subscription.data.current_period_end).toLocaleDateString("en-GB")}`
+            : ""}
+          .
         </p>
-        <Button asChild variant="outline" size="sm" className="mt-4">
-          <Link to="/pricing">View packages</Link>
-        </Button>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button asChild variant="outline" size="sm">
+            <Link to="/pricing">View packages</Link>
+          </Button>
+          <Button asChild size="sm">
+            <Link to="/operators">
+              {subscription.data ? "Change membership" : "Upgrade membership"}
+            </Link>
+          </Button>
+          {subscription.data ? (
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={portal.isPending}
+              onClick={() => portal.mutate()}
+            >
+              <CreditCard className="size-4" /> Manage billing
+            </Button>
+          ) : null}
+        </div>
+
+        {payments.data && payments.data.length > 0 ? (
+          <ul className="mt-5 divide-y divide-border overflow-hidden rounded-xl border border-border bg-card text-sm">
+            {payments.data.map((p) => (
+              <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                <span className="capitalize">{p.package} listing package</span>
+                <span className="text-muted-foreground">
+                  £{(p.amount / 100).toFixed(2)} · {p.status} ·{" "}
+                  {new Date(p.created_at).toLocaleDateString("en-GB")}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </section>
     </div>
   );

@@ -1,8 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Check } from "lucide-react";
+import { useState } from "react";
 import { PropertyForm } from "@/components/site/property-form";
+import { PaymentTestModeBanner } from "@/components/site/payment-test-mode-banner";
 import { Button } from "@/components/ui/button";
+import { listingPackages } from "@/config/payments";
 import { site } from "@/config/site";
+import { useStripeCheckout } from "@/hooks/use-stripe-checkout";
 import { supabase } from "@/integrations/supabase/client";
 
 const title = `List your property for C2 lease or sale | ${site.brand.name}`;
@@ -22,7 +27,8 @@ export const Route = createFileRoute("/list-your-property")({
 });
 
 function ListPropertyPage() {
-  const navigate = useNavigate();
+  const [propertyId, setPropertyId] = useState<string | null>(null);
+  const { openCheckout, isOpen, checkoutElement } = useStripeCheckout();
 
   const session = useQuery({
     queryKey: ["session-user"],
@@ -50,19 +56,78 @@ function ListPropertyPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-14">
-      <p className="eyebrow text-primary">Landlords · Investors · Agents</p>
-      <h1 className="mt-2 text-3xl font-bold sm:text-4xl">List your property</h1>
-      <p className="mt-3 text-muted-foreground">
-        Tell us about the property, add your photos, and we'll review it before it goes live.
-      </p>
+    <>
+      <PaymentTestModeBanner />
+      <div className="mx-auto max-w-3xl px-4 py-14">
+        <p className="eyebrow text-primary">Landlords · Investors · Agents</p>
+        <h1 className="mt-2 text-3xl font-bold sm:text-4xl">List your property</h1>
+        <p className="mt-3 text-muted-foreground">
+          Tell us about the property and add your photos, then choose a listing package. Once paid,
+          your listing goes straight into our review queue.
+        </p>
 
-      <PropertyForm
-        userId={session.data.id}
-        onSaved={() => {
-          void navigate({ to: "/dashboard" });
-        }}
-      />
-    </div>
+        {propertyId ? (
+          <section className="mt-10">
+            <h2 className="font-display text-xl font-semibold">Choose your listing package</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Your property is saved as a draft. Payment sends it for review. {site.vatNote}
+            </p>
+
+            <div className="mt-6 grid gap-5 sm:grid-cols-3">
+              {listingPackages.map((p) => (
+                <div
+                  key={p.id}
+                  className={`flex flex-col rounded-xl border p-5 ${
+                    "highlight" in p && p.highlight
+                      ? "border-primary bg-card shadow-lg"
+                      : "border-border bg-card"
+                  }`}
+                >
+                  <h3 className="text-sm font-semibold">{p.name}</h3>
+                  <p className="mt-2">
+                    <span className="font-display text-2xl font-bold">{p.price}</span>{" "}
+                    <span className="text-xs text-muted-foreground">/ {p.period}</span>
+                  </p>
+                  <ul className="mt-4 flex-1 space-y-2 text-xs">
+                    {p.features.map((f) => (
+                      <li key={f} className="flex gap-1.5">
+                        <Check className="mt-0.5 size-3.5 shrink-0 text-primary" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <Button
+                    className="mt-5"
+                    variant={"highlight" in p && p.highlight ? "default" : "outline"}
+                    onClick={() => openCheckout({ priceId: p.priceId, propertyId })}
+                  >
+                    Pay {p.price}
+                  </Button>
+                </div>
+              ))}
+            </div>
+
+            {checkoutElement}
+
+            {!isOpen ? (
+              <p className="mt-6 text-xs text-muted-foreground">
+                Prefer to pay later? Your draft is saved in your{" "}
+                <Link to="/dashboard" className="underline">
+                  dashboard
+                </Link>
+                .
+              </p>
+            ) : null}
+          </section>
+        ) : (
+          <PropertyForm
+            userId={session.data.id}
+            createStatus="draft"
+            submitLabel="Save draft and choose a package"
+            onSaved={(id) => setPropertyId(id)}
+          />
+        )}
+      </div>
+    </>
   );
 }

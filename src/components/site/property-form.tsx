@@ -113,10 +113,18 @@ interface Props {
   listing?: PropertyRow;
   userId: string;
   submitLabel?: string;
+  /** Status applied to newly created listings. Draft is used when payment comes next. */
+  createStatus?: "draft" | "pending";
   onSaved: (propertyId: string) => void;
 }
 
-export function PropertyForm({ listing, userId, submitLabel, onSaved }: Props) {
+export function PropertyForm({
+  listing,
+  userId,
+  submitLabel,
+  createStatus = "pending",
+  onSaved,
+}: Props) {
   const queryClient = useQueryClient();
   const isEdit = Boolean(listing);
   const [files, setFiles] = useState<File[]>([]);
@@ -201,7 +209,7 @@ export function PropertyForm({ listing, userId, submitLabel, onSaved }: Props) {
           .slice(2, 7)}`;
         const { data, error } = await supabase
           .from("properties")
-          .insert({ ...payload, slug, owner_id: userId, status: "pending" })
+          .insert({ ...payload, slug, owner_id: userId, status: createStatus })
           .select("id")
           .single();
         if (error) throw error;
@@ -221,8 +229,12 @@ export function PropertyForm({ listing, userId, submitLabel, onSaved }: Props) {
       return propertyId;
     },
     onSuccess: (propertyId) => {
-      toast.success(isEdit ? "Listing updated" : "Property submitted", {
-        description: isEdit ? undefined : "It's with us for review and will appear in your dashboard.",
+      toast.success(isEdit ? "Listing updated" : "Property saved", {
+        description: isEdit
+          ? undefined
+          : createStatus === "draft"
+            ? "Choose a listing package to send it for review."
+            : "It's with us for review and will appear in your dashboard.",
       });
       setFiles([]);
       void queryClient.invalidateQueries({ queryKey: ["my-listings"] });
