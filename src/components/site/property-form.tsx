@@ -113,10 +113,18 @@ interface Props {
   listing?: PropertyRow;
   userId: string;
   submitLabel?: string;
+  /** Status applied to newly created listings. Draft is used when payment comes next. */
+  createStatus?: "draft" | "pending";
   onSaved: (propertyId: string) => void;
 }
 
-export function PropertyForm({ listing, userId, submitLabel, onSaved }: Props) {
+export function PropertyForm({
+  listing,
+  userId,
+  submitLabel,
+  createStatus = "pending",
+  onSaved,
+}: Props) {
   const queryClient = useQueryClient();
   const isEdit = Boolean(listing);
   const [files, setFiles] = useState<File[]>([]);
