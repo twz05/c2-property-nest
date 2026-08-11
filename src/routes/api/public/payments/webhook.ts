@@ -14,7 +14,10 @@ function getSupabase() {
   return _supabase;
 }
 
-const membershipByPriceId: Record<string, string> = {
+const membershipByPriceId: Record<
+  string,
+  Database["public"]["Enums"]["membership_plan"]
+> = {
   membership_starter_monthly: "starter",
   membership_professional_monthly: "professional",
 };
