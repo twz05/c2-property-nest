@@ -76,6 +76,44 @@ function PricingPage() {
         ))}
       </div>
 
+      <h2 className="mt-16 text-2xl font-bold">Operator memberships</h2>
+      <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+        Monthly membership for children's home operators and care providers.
+      </p>
+      <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:max-w-3xl">
+        {membershipPlans.map((m) => (
+          <div
+            key={m.id}
+            className={`flex flex-col rounded-xl border p-6 ${
+              "highlight" in m && m.highlight
+                ? "border-primary bg-card shadow-lg"
+                : "border-border bg-card"
+            }`}
+          >
+            <h3 className="text-lg font-semibold">{m.name}</h3>
+            <p className="mt-3">
+              <span className="font-display text-3xl font-bold">{m.price}</span>{" "}
+              <span className="text-sm text-muted-foreground">{m.period}</span>
+            </p>
+            <ul className="mt-5 flex-1 space-y-2.5 text-sm">
+              {m.features.map((f) => (
+                <li key={f} className="flex gap-2">
+                  <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <Button
+              asChild
+              className="mt-6"
+              variant={"highlight" in m && m.highlight ? "default" : "outline"}
+            >
+              <Link to="/operators">Subscribe to {m.name}</Link>
+            </Button>
+          </div>
+        ))}
+      </div>
+
       <h2 className="mt-16 text-2xl font-bold">Additional services</h2>
       <div className="mt-6 divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
         {extras.map(([name, price]) => (
@@ -85,6 +123,8 @@ function PricingPage() {
           </div>
         ))}
       </div>
+
+      <p className="mt-6 text-xs text-muted-foreground">{site.vatNote}</p>
     </div>
   );
 }
