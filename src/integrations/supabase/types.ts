@@ -62,6 +62,50 @@ export type Database = {
         }
         Relationships: []
       }
+      deal_appraisals: {
+        Row: {
+          ai_summary: string | null
+          created_at: string
+          id: string
+          inputs: Json
+          name: string
+          property_id: string | null
+          results: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          ai_summary?: string | null
+          created_at?: string
+          id?: string
+          inputs?: Json
+          name?: string
+          property_id?: string | null
+          results?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          ai_summary?: string | null
+          created_at?: string
+          id?: string
+          inputs?: Json
+          name?: string
+          property_id?: string | null
+          results?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "deal_appraisals_property_id_fkey"
+            columns: ["property_id"]
+            isOneToOne: false
+            referencedRelation: "properties"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       enquiries: {
         Row: {
           created_at: string
@@ -234,6 +278,42 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      newsletter_subscribers: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          name: string | null
+          segment: string
+          source: string | null
+          subscribed: boolean
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          name?: string | null
+          segment?: string
+          source?: string | null
+          subscribed?: boolean
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string | null
+          segment?: string
+          source?: string | null
+          subscribed?: boolean
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
       }
       profiles: {
         Row: {

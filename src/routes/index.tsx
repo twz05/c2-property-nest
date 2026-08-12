@@ -1,4 +1,5 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { toast } from "sonner";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -28,6 +29,11 @@ import {
 import { investorTiers, sellerTiers } from "@/config/payments";
 import { legal } from "@/config/legal";
 import { site } from "@/config/site";
+import {
+  newsletterSegments,
+  subscribeToNewsletter,
+  type NewsletterSegment,
+} from "@/lib/newsletter";
 import { c2StatusLabels, propertiesQuery, propertyTypes } from "@/lib/properties";
 
 const title = `${site.brand.name} — Specialist Property Opportunities Across the UK`;
@@ -438,14 +444,21 @@ function Home() {
 
 function NewsletterSignup() {
   const [email, setEmail] = useState("");
+  const [segment, setSegment] = useState<NewsletterSegment>("investor");
   const [done, setDone] = useState(false);
+
+  const subscribe = useMutation({
+    mutationFn: () => subscribeToNewsletter({ email, segment, source: "homepage" }),
+    onSuccess: () => setDone(true),
+    onError: () => toast.error("Could not subscribe right now — please try again."),
+  });
 
   return (
     <form
       className="panel p-5"
       onSubmit={(e) => {
         e.preventDefault();
-        if (email.includes("@")) setDone(true);
+        if (email.includes("@")) subscribe.mutate();
       }}
     >
       <Label htmlFor="newsletter-email">Email address</Label>
@@ -459,9 +472,26 @@ function NewsletterSignup() {
           placeholder="you@company.co.uk"
           className="min-w-48 flex-1"
         />
-        <Button type="submit">
-          <Mail className="size-4" /> Subscribe
+        <Button type="submit" disabled={subscribe.isPending}>
+          <Mail className="size-4" /> {subscribe.isPending ? "Subscribing…" : "Subscribe"}
         </Button>
+      </div>
+      <div className="mt-3">
+        <Label htmlFor="newsletter-segment" className="text-xs">
+          I am a…
+        </Label>
+        <Select value={segment} onValueChange={(v) => setSegment(v as NewsletterSegment)}>
+          <SelectTrigger id="newsletter-segment" className="mt-1">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {newsletterSegments.map((s) => (
+              <SelectItem key={s.value} value={s.value}>
+                {s.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
       <p className="mt-2 text-xs text-muted-foreground">
         {done

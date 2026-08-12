@@ -21,6 +21,7 @@ const columns = [
       { to: "/pricing", label: "Membership & pricing", search: undefined },
       { to: "/guides", label: "Guides", search: undefined },
       { to: "/services", label: "Professional services", search: undefined },
+      { to: "/deal-calculator", label: "Deal calculator", search: undefined },
       { to: "/auth", label: "Login / Register", search: undefined },
     ],
   },

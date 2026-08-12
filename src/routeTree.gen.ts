@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DealCalculatorRouteImport } from './routes/deal-calculator'
 import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as ListYourPropertyRouteImport } from './routes/list-your-property'
 import { Route as McpRouteImport } from './routes/mcp'
@@ -21,6 +22,7 @@ import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAdminDirectoryRouteImport } from './routes/_authenticated/admin-directory'
+import { Route as AuthenticatedAdminGrowthRouteImport } from './routes/_authenticated/admin-growth'
 import { Route as AuthenticatedAdminListingsRouteImport } from './routes/_authenticated/admin-listings'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedMessagesRouteImport } from './routes/_authenticated/messages'
@@ -48,6 +50,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DealCalculatorRoute = DealCalculatorRouteImport.update({
+  id: '/deal-calculator',
+  path: '/deal-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GuidesRoute = GuidesRouteImport.update({
@@ -96,6 +103,12 @@ const AuthenticatedAdminDirectoryRoute =
   AuthenticatedAdminDirectoryRouteImport.update({
     id: '/admin-directory',
     path: '/admin-directory',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdminGrowthRoute =
+  AuthenticatedAdminGrowthRouteImport.update({
+    id: '/admin-growth',
+    path: '/admin-growth',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedAdminListingsRoute =
@@ -177,6 +190,7 @@ const ApiPublicPaymentsWebhookRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/deal-calculator': typeof DealCalculatorRoute
   '/guides': typeof GuidesRoute
   '/list-your-property': typeof ListYourPropertyRoute
   '/mcp': typeof McpRoute
@@ -186,6 +200,7 @@ export interface FileRoutesByFullPath {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/admin-directory': typeof AuthenticatedAdminDirectoryRoute
+  '/admin-growth': typeof AuthenticatedAdminGrowthRoute
   '/admin-listings': typeof AuthenticatedAdminListingsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/messages': typeof AuthenticatedMessagesRoute
@@ -204,6 +219,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/deal-calculator': typeof DealCalculatorRoute
   '/guides': typeof GuidesRoute
   '/list-your-property': typeof ListYourPropertyRoute
   '/mcp': typeof McpRoute
@@ -213,6 +229,7 @@ export interface FileRoutesByTo {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/admin-directory': typeof AuthenticatedAdminDirectoryRoute
+  '/admin-growth': typeof AuthenticatedAdminGrowthRoute
   '/admin-listings': typeof AuthenticatedAdminListingsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/messages': typeof AuthenticatedMessagesRoute
@@ -233,6 +250,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/deal-calculator': typeof DealCalculatorRoute
   '/guides': typeof GuidesRoute
   '/list-your-property': typeof ListYourPropertyRoute
   '/mcp': typeof McpRoute
@@ -242,6 +260,7 @@ export interface FileRoutesById {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/admin-directory': typeof AuthenticatedAdminDirectoryRoute
+  '/_authenticated/admin-growth': typeof AuthenticatedAdminGrowthRoute
   '/_authenticated/admin-listings': typeof AuthenticatedAdminListingsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/messages': typeof AuthenticatedMessagesRoute
@@ -262,6 +281,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/deal-calculator'
     | '/guides'
     | '/list-your-property'
     | '/mcp'
@@ -271,6 +291,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/admin'
     | '/admin-directory'
+    | '/admin-growth'
     | '/admin-listings'
     | '/dashboard'
     | '/messages'
@@ -289,6 +310,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/deal-calculator'
     | '/guides'
     | '/list-your-property'
     | '/mcp'
@@ -298,6 +320,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/admin'
     | '/admin-directory'
+    | '/admin-growth'
     | '/admin-listings'
     | '/dashboard'
     | '/messages'
@@ -317,6 +340,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/deal-calculator'
     | '/guides'
     | '/list-your-property'
     | '/mcp'
@@ -326,6 +350,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/admin'
     | '/_authenticated/admin-directory'
+    | '/_authenticated/admin-growth'
     | '/_authenticated/admin-listings'
     | '/_authenticated/dashboard'
     | '/_authenticated/messages'
@@ -346,6 +371,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  DealCalculatorRoute: typeof DealCalculatorRoute
   GuidesRoute: typeof GuidesRoute
   ListYourPropertyRoute: typeof ListYourPropertyRoute
   McpRoute: typeof McpRoute
@@ -385,6 +411,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/deal-calculator': {
+      id: '/deal-calculator'
+      path: '/deal-calculator'
+      fullPath: '/deal-calculator'
+      preLoaderRoute: typeof DealCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guides': {
@@ -448,6 +481,13 @@ declare module '@tanstack/react-router' {
       path: '/admin-directory'
       fullPath: '/admin-directory'
       preLoaderRoute: typeof AuthenticatedAdminDirectoryRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin-growth': {
+      id: '/_authenticated/admin-growth'
+      path: '/admin-growth'
+      fullPath: '/admin-growth'
+      preLoaderRoute: typeof AuthenticatedAdminGrowthRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/admin-listings': {
@@ -554,6 +594,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedAdminDirectoryRoute: typeof AuthenticatedAdminDirectoryRoute
+  AuthenticatedAdminGrowthRoute: typeof AuthenticatedAdminGrowthRoute
   AuthenticatedAdminListingsRoute: typeof AuthenticatedAdminListingsRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedMessagesRoute: typeof AuthenticatedMessagesRoute
@@ -564,6 +605,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedAdminDirectoryRoute: AuthenticatedAdminDirectoryRoute,
+  AuthenticatedAdminGrowthRoute: AuthenticatedAdminGrowthRoute,
   AuthenticatedAdminListingsRoute: AuthenticatedAdminListingsRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedMessagesRoute: AuthenticatedMessagesRoute,
@@ -578,6 +620,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  DealCalculatorRoute: DealCalculatorRoute,
   GuidesRoute: GuidesRoute,
   ListYourPropertyRoute: ListYourPropertyRoute,
   McpRoute: McpRoute,
