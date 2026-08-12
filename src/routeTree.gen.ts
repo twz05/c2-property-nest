@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DealCalculatorRouteImport } from './routes/deal-calculator'
 import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as ListYourPropertyRouteImport } from './routes/list-your-property'
 import { Route as McpRouteImport } from './routes/mcp'
@@ -48,6 +49,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DealCalculatorRoute = DealCalculatorRouteImport.update({
+  id: '/deal-calculator',
+  path: '/deal-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GuidesRoute = GuidesRouteImport.update({
@@ -177,6 +183,7 @@ const ApiPublicPaymentsWebhookRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/deal-calculator': typeof DealCalculatorRoute
   '/guides': typeof GuidesRoute
   '/list-your-property': typeof ListYourPropertyRoute
   '/mcp': typeof McpRoute
@@ -204,6 +211,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/deal-calculator': typeof DealCalculatorRoute
   '/guides': typeof GuidesRoute
   '/list-your-property': typeof ListYourPropertyRoute
   '/mcp': typeof McpRoute
@@ -233,6 +241,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/deal-calculator': typeof DealCalculatorRoute
   '/guides': typeof GuidesRoute
   '/list-your-property': typeof ListYourPropertyRoute
   '/mcp': typeof McpRoute
@@ -262,6 +271,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/deal-calculator'
     | '/guides'
     | '/list-your-property'
     | '/mcp'
@@ -289,6 +299,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/deal-calculator'
     | '/guides'
     | '/list-your-property'
     | '/mcp'
@@ -317,6 +328,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/deal-calculator'
     | '/guides'
     | '/list-your-property'
     | '/mcp'
@@ -346,6 +358,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  DealCalculatorRoute: typeof DealCalculatorRoute
   GuidesRoute: typeof GuidesRoute
   ListYourPropertyRoute: typeof ListYourPropertyRoute
   McpRoute: typeof McpRoute
@@ -385,6 +398,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/deal-calculator': {
+      id: '/deal-calculator'
+      path: '/deal-calculator'
+      fullPath: '/deal-calculator'
+      preLoaderRoute: typeof DealCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guides': {
@@ -578,6 +598,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  DealCalculatorRoute: DealCalculatorRoute,
   GuidesRoute: GuidesRoute,
   ListYourPropertyRoute: ListYourPropertyRoute,
   McpRoute: McpRoute,
