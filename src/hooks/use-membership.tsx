@@ -73,11 +73,15 @@ const directoryLevels: MembershipLevel[] = [
   "complimentary",
 ];
 
+/**
+ * Listings are now pay-per-listing (£20 one-off) or unlimited on the £89.99
+ * monthly plan, so no plan caps how many listings a member may create.
+ */
 const listingLimits: Partial<Record<MembershipLevel, number | null>> = {
-  seller_professional: 3,
   seller_unlimited: null,
   complimentary: null,
 };
+
 
 export function useMembership(): MembershipAccess {
   const { user } = useAuth();
@@ -118,7 +122,7 @@ export function useMembership(): MembershipAccess {
     // Admins always keep the deal tools, including while access is still loading.
     canUseDealTools: isAdmin || loading || proLevels.includes(level),
     canListServices: isAdmin || directoryLevels.includes(level),
-    listingLimit: isAdmin ? null : (listingLimits[level] ?? 1),
+    listingLimit: isAdmin ? null : (listingLimits[level] ?? null),
     expiresAt,
     label: isAdmin ? "Admin" : (labels[level] ?? "Free"),
   };

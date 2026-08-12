@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check, Lock, Sparkles } from "lucide-react";
+import { Check, Lock, RefreshCw, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   annualSaving,
+  billingTerms,
+  formatGbp,
   foundingOffer,
   investorTiers,
   professionalTiers,
@@ -15,7 +17,7 @@ import { site } from "@/config/site";
 
 const title = `Membership & pricing | ${site.brand.name}`;
 const description =
-  "Investor and operator memberships from £29/month, listing memberships from £99/month and professional directory profiles from £49/month. No commission on any transaction.";
+  "List one property for £20 as a one-off, or £89.99 a month for unlimited listings. Investor memberships from £29/month. Recurring until cancelled, never any commission.";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({
@@ -44,22 +46,51 @@ function PricingPage() {
         transaction agreed between users.
       </p>
 
-      <div className="mt-8 inline-flex rounded-full border border-border bg-card p-1">
-        {(["monthly", "yearly"] as Interval[]).map((i) => (
-          <button
-            key={i}
-            type="button"
-            onClick={() => setInterval(i)}
-            className={`rounded-full px-5 py-2 text-sm font-semibold capitalize transition-colors ${
-              interval === i
-                ? "surface-navy"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            {i === "yearly" ? "Annual" : "Monthly"}
-          </button>
-        ))}
+      <div className="mt-8 grid gap-4 rounded-2xl border border-border bg-card p-6 sm:grid-cols-2">
+        <div className="flex gap-3">
+          <RefreshCw className="mt-0.5 size-5 shrink-0 text-primary" />
+          <div>
+            <p className="font-display text-base font-bold">Memberships renew automatically</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Every membership below is a recurring subscription. Your card is charged the same
+              amount each month (or each year) until you cancel. Cancel any time in your dashboard —
+              access continues to the end of the period you have paid for.
+            </p>
+          </div>
+        </div>
+        <div className="flex gap-3">
+          <Check className="mt-0.5 size-5 shrink-0 text-[color:var(--yield)]" />
+          <div>
+            <p className="font-display text-base font-bold">
+              Only one thing is a one-off: a single listing
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Listing one property costs {formatGbp(20)} as a single payment — nothing recurring. If
+              you list regularly, Unlimited Listings is {formatGbp(89.99)} per month, billed until
+              cancelled.
+            </p>
+          </div>
+        </div>
       </div>
+
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <span className="text-sm font-semibold">Show subscription prices:</span>
+        <div className="inline-flex rounded-full border border-border bg-card p-1">
+          {(["monthly", "yearly"] as Interval[]).map((i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => setInterval(i)}
+              className={`rounded-full px-5 py-2 text-sm font-semibold capitalize transition-colors ${
+                interval === i ? "surface-navy" : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {i === "yearly" ? "Billed yearly" : "Billed monthly"}
+            </button>
+          ))}
+        </div>
+      </div>
+
 
       <Section
         eyebrow="Investors & operators"
@@ -79,7 +110,7 @@ function PricingPage() {
 
       <Section
         eyebrow="Deal sourcers & landlords"
-        heading="Advertise your opportunities"
+        heading="Advertise your opportunities — £20 once, or £89.99 a month for unlimited"
         tiers={sellerTiers}
         interval={interval}
       />
@@ -92,8 +123,10 @@ function PricingPage() {
       />
 
       <p className="mt-14 text-xs leading-relaxed text-muted-foreground">
-        {site.vatNote} {legal.checkout}
+        {site.vatNote} {legal.checkout} All memberships are recurring subscriptions that renew
+        automatically until you cancel; the £20 single listing is a one-off payment only.
       </p>
+
     </div>
   );
 }
@@ -127,8 +160,9 @@ function Section({
 }
 
 function TierCard({ tier, interval }: { tier: PlanTier; interval: Interval }) {
-  const amount = interval === "monthly" ? tier.monthly : tier.yearly;
-  const saving = annualSaving(tier);
+  const oneOff = tier.billing === "one-off";
+  const amount = oneOff ? tier.monthly : interval === "monthly" ? tier.monthly : tier.yearly;
+  const saving = oneOff ? 0 : annualSaving(tier);
   const free = amount === 0;
 
   return (
@@ -144,17 +178,52 @@ function TierCard({ tier, interval }: { tier: PlanTier; interval: Interval }) {
           <Sparkles className="size-3.5" /> {tier.badge}
         </p>
       ) : null}
-      <h3 className="mt-1 font-display text-lg font-bold">{tier.name}</h3>
+
+      <span
+        className={`mt-1 inline-flex w-fit rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide ${
+          free
+            ? "bg-secondary text-muted-foreground"
+            : oneOff
+              ? "bg-secondary text-foreground"
+              : "bg-primary/10 text-primary"
+        }`}
+      >
+        {free ? "Free forever" : oneOff ? "One-off payment" : "Recurring subscription"}
+      </span>
+
+      <h3 className="mt-2 font-display text-lg font-bold">{tier.name}</h3>
       <p className="mt-1 text-sm text-muted-foreground">{tier.tagline}</p>
       <p className="mt-4">
-        <span className="font-display text-3xl font-bold">£{amount}</span>{" "}
+        <span className="font-display text-3xl font-bold">{formatGbp(amount)}</span>{" "}
         <span className="text-sm text-muted-foreground">
-          {free ? "forever" : interval === "monthly" ? "per month" : "per year"}
+          {free
+            ? "forever"
+            : oneOff
+              ? "once, per listing"
+              : interval === "monthly"
+                ? "per month"
+                : "per year"}
         </span>
       </p>
-      {interval === "yearly" && saving > 0 ? (
+      {!free ? (
+        <p className="mt-2 flex items-start gap-1.5 text-xs leading-relaxed text-muted-foreground">
+          {oneOff ? (
+            <Check className="mt-0.5 size-3.5 shrink-0" />
+          ) : (
+            <RefreshCw className="mt-0.5 size-3.5 shrink-0" />
+          )}
+          <span>
+            {oneOff
+              ? billingTerms.oneOff
+              : `You will be charged ${formatGbp(amount)} every ${
+                  interval === "monthly" ? "month" : "year"
+                } automatically until you cancel. Cancel any time — no notice period, no commission.`}
+          </span>
+        </p>
+      ) : null}
+      {!oneOff && interval === "yearly" && saving > 0 ? (
         <p className="mt-1 text-xs font-semibold text-[color:var(--yield-foreground)]">
-          Save £{saving} a year
+          Save {formatGbp(saving)} a year
         </p>
       ) : null}
 
@@ -175,9 +244,14 @@ function TierCard({ tier, interval }: { tier: PlanTier; interval: Interval }) {
 
       <Button asChild className="mt-6" variant={tier.highlight ? "default" : "outline"}>
         <Link to={tier.audience === "seller" ? "/list-your-property" : "/auth"}>
-          {free ? "Create a free account" : `Choose ${tier.name}`}
+          {free
+            ? "Create a free account"
+            : oneOff
+              ? `Pay ${formatGbp(amount)} per listing`
+              : `Subscribe — ${formatGbp(amount)}/${interval === "monthly" ? "month" : "year"}`}
         </Link>
       </Button>
     </div>
   );
 }
+

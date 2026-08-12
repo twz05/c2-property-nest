@@ -2,47 +2,55 @@
  * Central payment catalogue. Price IDs must match the products created with
  * the payments provider — never hardcode them in components.
  */
+
+/** Formats a GBP amount, hiding pence when the price is whole pounds. */
+export function formatGbp(amount: number) {
+  return `£${Number.isInteger(amount) ? amount : amount.toFixed(2)}`;
+}
+
+/** Plain-English billing terms shown everywhere a price appears. */
+export const billingTerms = {
+  oneOff: "One-off payment. Nothing recurring, no card stored for future charges.",
+  recurring:
+    "Recurring subscription. You are charged automatically each billing period until you cancel. Cancel any time from your dashboard.",
+} as const;
+
 export const listingPackages = [
   {
-    id: "standard",
-    priceId: "listing_standard_onetime",
-    name: "Standard Listing",
-    price: "£99",
-    period: "3 months",
+    id: "single",
+    priceId: "listing_single_onetime",
+    name: "Single Listing",
+    price: "£20",
+    period: "one-off payment",
+    billing: "one-off" as const,
+    summary: "Pay once for this one listing. No subscription, no repeat charges.",
     features: [
-      "Standard placement in search results",
-      "Photos, description and full property facts",
-      "Enquiry form direct to your inbox",
+      "One property listing, published after review",
+      "Unlimited photos, description and full property facts",
+      "Enquiries sent straight to your inbox",
+      "Stays live until you mark it sold, let or withdrawn",
     ],
   },
   {
-    id: "featured",
-    priceId: "listing_featured_onetime",
-    name: "Featured Listing",
-    price: "£249",
-    period: "6 months",
+    id: "unlimited",
+    priceId: "seller_unlimited_monthly",
+    name: "Unlimited Listings",
+    price: "£89.99",
+    period: "per month",
+    billing: "recurring" as const,
     highlight: true,
+    summary: "£89.99 charged every month until you cancel. List as much as you like.",
     features: [
-      "Featured badge and priority placement",
-      "Extended media allowance",
-      "Listing performance insights",
-    ],
-  },
-  {
-    id: "homepage",
-    priceId: "listing_homepage_onetime",
-    name: "Homepage Featured",
-    price: "£499",
-    period: "campaign period",
-    features: [
-      "Everything in Featured Listing",
-      "Homepage campaign placement",
-      "Included in the property alert email",
+      "Unlimited active listings",
+      "Priority placement and featured badge",
+      "Listing analytics: views, saves and enquiries",
+      "Full investor and Pro Insights access included",
     ],
   },
 ] as const;
 
 export type ListingPackage = (typeof listingPackages)[number];
+
 
 export const membershipPlans = [
   {
@@ -98,6 +106,8 @@ export type PlanTier = {
   name: string;
   audience: "investor" | "seller" | "professional";
   tagline: string;
+  /** "one-off" = single payment; anything else is a recurring subscription. */
+  billing?: "one-off" | "recurring";
   monthly: number;
   yearly: number;
   monthlyPriceId: string | null;
@@ -179,48 +189,46 @@ export const investorTiers: PlanTier[] = [
 
 export const sellerTiers: PlanTier[] = [
   {
-    id: "seller_professional",
-    name: "Professional Listing",
+    id: "listing_single",
+    name: "Single Listing",
     audience: "seller",
-    tagline: "For sourcers and landlords with a handful of opportunities.",
-    monthly: 99,
-    yearly: 799,
-    monthlyPriceId: "seller_professional_monthly",
-    yearlyPriceId: "seller_professional_yearly",
+    billing: "one-off",
+    tagline: "Pay once for one listing. No subscription.",
+    monthly: 20,
+    yearly: 20,
+    monthlyPriceId: "listing_single_onetime",
+    yearlyPriceId: "listing_single_onetime",
     features: [
-      "Up to 3 active property listings",
-      "Full investor and operator access",
-      "Enquiries from registered users",
-      "Listing analytics: views, saves and enquiries",
-      "Listing dashboard with editing",
-      "Photo and document uploads",
-      "Add sourcing fee, planning and financials",
-      "Mark listings sold, under offer or unavailable",
+      "One property listing, published after review",
+      "Unlimited photos and documents",
+      "Enquiries from registered members",
+      "Edit, pause or mark sold at any time",
     ],
+    excluded: ["Additional listings (£20 each)", "Priority placement", "Investor membership access"],
   },
   {
     id: "seller_unlimited",
-    name: "Unlimited",
+    name: "Unlimited Listings",
     audience: "seller",
-    tagline: "Full access to both sides of the marketplace.",
-    monthly: 199,
-    yearly: 999,
+    billing: "recurring",
+    tagline: "List as much as you like, billed monthly until you cancel.",
+    monthly: 89.99,
+    yearly: 899.9,
     monthlyPriceId: "seller_unlimited_monthly",
     yearlyPriceId: "seller_unlimited_yearly",
     highlight: true,
     badge: "Includes full investor access",
     features: [
       "Unlimited active listings",
-      "Everything in Professional Listing",
       "Full investor and Pro Insights access",
-      "Priority listing visibility",
-      "Featured seller profile",
+      "Priority listing visibility and featured badge",
       "Advanced listing analytics",
       "Early access to buyer and investor requirements",
       "Enhanced dashboard and priority support",
     ],
   },
 ];
+
 
 export const professionalTiers: PlanTier[] = [
   {
