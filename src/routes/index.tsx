@@ -29,6 +29,11 @@ import {
 import { investorTiers, sellerTiers } from "@/config/payments";
 import { legal } from "@/config/legal";
 import { site } from "@/config/site";
+import {
+  newsletterSegments,
+  subscribeToNewsletter,
+  type NewsletterSegment,
+} from "@/lib/newsletter";
 import { c2StatusLabels, propertiesQuery, propertyTypes } from "@/lib/properties";
 
 const title = `${site.brand.name} — Specialist Property Opportunities Across the UK`;
