@@ -16,6 +16,7 @@ import { toast } from "sonner";
 import { EmptyState } from "@/components/site/empty-state";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
+import { useMembership } from "@/hooks/use-membership";
 import { supabase } from "@/integrations/supabase/client";
 import { getStripeEnvironment } from "@/lib/stripe";
 import { priceLabel } from "@/lib/properties";
@@ -48,6 +49,8 @@ function Dashboard() {
       return data;
     },
   });
+
+  const membership = useMembership();
 
   const listings = useQuery({
     queryKey: ["my-listings", user.id],
@@ -320,13 +323,22 @@ function Dashboard() {
           <UserCog className="size-4" /> Membership & billing
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          You're on the{" "}
-          <span className="font-semibold capitalize">{profile.data?.membership ?? "free"}</span>{" "}
-          plan
+          You're on the <span className="font-semibold">{membership.label}</span> plan
           {subscription.data?.current_period_end
             ? ` — renews ${new Date(subscription.data.current_period_end).toLocaleDateString("en-GB")}`
             : ""}
           .
+        </p>
+        <p className="mt-1.5 text-sm text-muted-foreground">
+          Listing allowance:{" "}
+          <span className="font-semibold">
+            {membership.listingLimit === null
+              ? "Unlimited listings"
+              : `${listings.data?.length ?? 0} of ${membership.listingLimit} active listings used`}
+          </span>
+          {membership.canViewFullDetails
+            ? " · Full listing detail and direct contact unlocked."
+            : " · Upgrade to Connect to unlock full listing detail and direct contact."}
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <Button asChild variant="outline" size="sm">

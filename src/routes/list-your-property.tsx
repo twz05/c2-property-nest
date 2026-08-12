@@ -7,6 +7,9 @@ import { PaymentTestModeBanner } from "@/components/site/payment-test-mode-banne
 import { Button } from "@/components/ui/button";
 import { listingPackages } from "@/config/payments";
 import { site } from "@/config/site";
+import { UpgradeGate } from "@/components/site/upgrade-gate";
+import { foundingOffer } from "@/config/payments";
+import { useMembership } from "@/hooks/use-membership";
 import { useStripeCheckout } from "@/hooks/use-stripe-checkout";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -30,9 +33,25 @@ function ListPropertyPage() {
   const [propertyId, setPropertyId] = useState<string | null>(null);
   const { openCheckout, isOpen, checkoutElement } = useStripeCheckout();
 
+  const membership = useMembership();
+
   const session = useQuery({
     queryKey: ["session-user"],
     queryFn: async () => (await supabase.auth.getUser()).data.user,
+  });
+
+  const activeCount = useQuery({
+    queryKey: ["my-active-listings-count", session.data?.id],
+    enabled: Boolean(session.data?.id),
+    queryFn: async () => {
+      const { count, error } = await supabase
+        .from("properties")
+        .select("id", { count: "exact", head: true })
+        .eq("owner_id", session.data!.id)
+        .not("status", "in", "(archived,rejected)");
+      if (error) throw error;
+      return count ?? 0;
+    },
   });
 
   if (session.isLoading) {
@@ -55,6 +74,9 @@ function ListPropertyPage() {
     );
   }
 
+  const overQuota =
+    membership.listingLimit !== null && (activeCount.data ?? 0) >= membership.listingLimit;
+
   return (
     <>
       <PaymentTestModeBanner />
@@ -66,7 +88,19 @@ function ListPropertyPage() {
           your listing goes straight into our review queue.
         </p>
 
-        {propertyId ? (
+        <p className="mt-3 rounded-lg border border-dashed border-border bg-secondary/50 px-4 py-3 text-sm font-semibold">
+          {foundingOffer.label}
+        </p>
+
+        {overQuota ? (
+          <div className="mt-8">
+            <UpgradeGate
+              title="You've used your listing allowance"
+              body={`Your ${membership.label} plan includes ${membership.listingLimit} active listing${membership.listingLimit === 1 ? "" : "s"}. Upgrade to Professional Listing for three, or Unlimited for as many as you need.`}
+              cta="See listing memberships"
+            />
+          </div>
+        ) : propertyId ? (
           <section className="mt-10">
             <h2 className="font-display text-xl font-semibold">Choose your listing package</h2>
             <p className="mt-2 text-sm text-muted-foreground">

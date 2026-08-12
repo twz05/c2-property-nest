@@ -253,6 +253,7 @@ export type Database = {
           created_at: string
           description: string | null
           epc_available: boolean
+          expires_at: string | null
           featured: boolean
           floor_area_sqft: number | null
           floorplan_available: boolean
@@ -293,6 +294,7 @@ export type Database = {
           created_at?: string
           description?: string | null
           epc_available?: boolean
+          expires_at?: string | null
           featured?: boolean
           floor_area_sqft?: number | null
           floorplan_available?: boolean
@@ -333,6 +335,7 @@ export type Database = {
           created_at?: string
           description?: string | null
           epc_available?: boolean
+          expires_at?: string | null
           featured?: boolean
           floor_area_sqft?: number | null
           floorplan_available?: boolean
@@ -535,7 +538,16 @@ export type Database = {
         | "expired"
         | "rejected"
         | "archived"
-      membership_plan: "free" | "starter" | "professional" | "complimentary"
+      membership_plan:
+        | "free"
+        | "starter"
+        | "professional"
+        | "complimentary"
+        | "connect"
+        | "pro_insights"
+        | "seller_professional"
+        | "seller_unlimited"
+        | "professional_directory"
       transaction_type: "sale" | "lease"
     }
     CompositeTypes: {
@@ -684,7 +696,17 @@ export const Constants = {
         "rejected",
         "archived",
       ],
-      membership_plan: ["free", "starter", "professional", "complimentary"],
+      membership_plan: [
+        "free",
+        "starter",
+        "professional",
+        "complimentary",
+        "connect",
+        "pro_insights",
+        "seller_professional",
+        "seller_unlimited",
+        "professional_directory",
+      ],
       transaction_type: ["sale", "lease"],
     },
   },
