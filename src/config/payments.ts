@@ -87,3 +87,184 @@ export const membershipPlanByPriceId: Record<string, "starter" | "professional">
 export const listingPackageByPriceId: Record<string, string> = Object.fromEntries(
   listingPackages.map((p) => [p.priceId, p.id]),
 );
+
+/* ------------------------------------------------------------------ *
+ * Membership structure (navy/gold relaunch).
+ * Price IDs match the products created with the payment provider.
+ * ------------------------------------------------------------------ */
+
+export type PlanTier = {
+  id: string;
+  name: string;
+  audience: "investor" | "seller" | "professional";
+  tagline: string;
+  monthly: number;
+  yearly: number;
+  monthlyPriceId: string | null;
+  yearlyPriceId: string | null;
+  highlight?: boolean;
+  badge?: string;
+  features: string[];
+  excluded?: string[];
+};
+
+export const investorTiers: PlanTier[] = [
+  {
+    id: "free",
+    name: "Free",
+    audience: "investor",
+    tagline: "Browse the marketplace and see what is available.",
+    monthly: 0,
+    yearly: 0,
+    monthlyPriceId: null,
+    yearlyPriceId: null,
+    features: [
+      "Browse all live listings",
+      "Property images and general location",
+      "Asking price or rent",
+      "Bedrooms and service-user places",
+      "Basic property type",
+    ],
+    excluded: [
+      "Full address",
+      "Full financial detail",
+      "Sourcer, agent or landlord contact",
+      "Brochures and documents",
+      "Direct enquiries",
+    ],
+  },
+  {
+    id: "connect",
+    name: "Connect",
+    audience: "investor",
+    tagline: "Everything you need to research and enquire.",
+    monthly: 29,
+    yearly: 250,
+    monthlyPriceId: "member_connect_monthly",
+    yearlyPriceId: "member_connect_yearly",
+    features: [
+      "Everything in Free",
+      "Full listing details and descriptions",
+      "Contact the listing owner, sourcer or agent directly",
+      "Detailed planning information",
+      "Provider or operator information where supplied",
+      "Full brochures and downloads",
+      "Saved properties and saved searches",
+      "Email property alerts",
+    ],
+  },
+  {
+    id: "pro_insights",
+    name: "Pro Insights",
+    audience: "investor",
+    tagline: "The full investor toolkit, including AI deal analysis.",
+    monthly: 49,
+    yearly: 450,
+    monthlyPriceId: "member_pro_insights_monthly",
+    yearlyPriceId: "member_pro_insights_yearly",
+    highlight: true,
+    badge: "Premium investor membership",
+    features: [
+      "Everything in Connect",
+      "Early access to new listings",
+      "AI Deal Calculator and advanced deal analysis",
+      "Stress testing and scenario comparison",
+      "Deal comparison tools",
+      "Investment projections",
+      "Priority property alerts",
+      "Advanced saved-search filters",
+    ],
+  },
+];
+
+export const sellerTiers: PlanTier[] = [
+  {
+    id: "seller_professional",
+    name: "Professional Listing",
+    audience: "seller",
+    tagline: "For sourcers and landlords with a handful of opportunities.",
+    monthly: 99,
+    yearly: 799,
+    monthlyPriceId: "seller_professional_monthly",
+    yearlyPriceId: "seller_professional_yearly",
+    features: [
+      "Up to 3 active property listings",
+      "Full investor and operator access",
+      "Enquiries from registered users",
+      "Listing analytics: views, saves and enquiries",
+      "Listing dashboard with editing",
+      "Photo and document uploads",
+      "Add sourcing fee, planning and financials",
+      "Mark listings sold, under offer or unavailable",
+    ],
+  },
+  {
+    id: "seller_unlimited",
+    name: "Unlimited",
+    audience: "seller",
+    tagline: "Full access to both sides of the marketplace.",
+    monthly: 199,
+    yearly: 999,
+    monthlyPriceId: "seller_unlimited_monthly",
+    yearlyPriceId: "seller_unlimited_yearly",
+    highlight: true,
+    badge: "Includes full investor access",
+    features: [
+      "Unlimited active listings",
+      "Everything in Professional Listing",
+      "Full investor and Pro Insights access",
+      "Priority listing visibility",
+      "Featured seller profile",
+      "Advanced listing analytics",
+      "Early access to buyer and investor requirements",
+      "Enhanced dashboard and priority support",
+    ],
+  },
+];
+
+export const professionalTiers: PlanTier[] = [
+  {
+    id: "professional",
+    name: "Professional",
+    audience: "professional",
+    tagline: "Advertise your services to the specialist care-property market.",
+    monthly: 49,
+    yearly: 399,
+    monthlyPriceId: "professional_services_monthly",
+    yearlyPriceId: "professional_services_yearly",
+    features: [
+      "Directory profile with logo and images",
+      "Category, coverage areas and services",
+      "Website, phone, email and social links",
+      "Appear on relevant property pages",
+      "Appear in search results and featured sections",
+      "Enquiry button direct to your inbox",
+    ],
+  },
+];
+
+export const allPlanTiers: PlanTier[] = [
+  ...investorTiers,
+  ...sellerTiers,
+  ...professionalTiers,
+];
+
+export const planTierByPriceId: Record<string, PlanTier> = Object.fromEntries(
+  allPlanTiers.flatMap((t) =>
+    [t.monthlyPriceId, t.yearlyPriceId]
+      .filter((id): id is string => Boolean(id))
+      .map((id) => [id, t]),
+  ),
+);
+
+/** Annual saving expressed as whole months. */
+export function annualSaving(tier: PlanTier) {
+  if (!tier.monthly || !tier.yearly) return 0;
+  return tier.monthly * 12 - tier.yearly;
+}
+
+/** Founding launch offer — first N approved listings are free. */
+export const foundingOffer = {
+  limit: 100,
+  label: "Founding Launch Offer: First 100 Approved Listings Free",
+} as const;
