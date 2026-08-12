@@ -2,47 +2,55 @@
  * Central payment catalogue. Price IDs must match the products created with
  * the payments provider — never hardcode them in components.
  */
+
+/** Formats a GBP amount, hiding pence when the price is whole pounds. */
+export function formatGbp(amount: number) {
+  return `£${Number.isInteger(amount) ? amount : amount.toFixed(2)}`;
+}
+
+/** Plain-English billing terms shown everywhere a price appears. */
+export const billingTerms = {
+  oneOff: "One-off payment. Nothing recurring, no card stored for future charges.",
+  recurring:
+    "Recurring subscription. You are charged automatically each billing period until you cancel. Cancel any time from your dashboard.",
+} as const;
+
 export const listingPackages = [
   {
-    id: "standard",
-    priceId: "listing_standard_onetime",
-    name: "Standard Listing",
-    price: "£99",
-    period: "3 months",
+    id: "single",
+    priceId: "listing_single_onetime",
+    name: "Single Listing",
+    price: "£20",
+    period: "one-off payment",
+    billing: "one-off" as const,
+    summary: "Pay once for this one listing. No subscription, no repeat charges.",
     features: [
-      "Standard placement in search results",
-      "Photos, description and full property facts",
-      "Enquiry form direct to your inbox",
+      "One property listing, published after review",
+      "Unlimited photos, description and full property facts",
+      "Enquiries sent straight to your inbox",
+      "Stays live until you mark it sold, let or withdrawn",
     ],
   },
   {
-    id: "featured",
-    priceId: "listing_featured_onetime",
-    name: "Featured Listing",
-    price: "£249",
-    period: "6 months",
+    id: "unlimited",
+    priceId: "seller_unlimited_monthly",
+    name: "Unlimited Listings",
+    price: "£89.99",
+    period: "per month",
+    billing: "recurring" as const,
     highlight: true,
+    summary: "£89.99 charged every month until you cancel. List as much as you like.",
     features: [
-      "Featured badge and priority placement",
-      "Extended media allowance",
-      "Listing performance insights",
-    ],
-  },
-  {
-    id: "homepage",
-    priceId: "listing_homepage_onetime",
-    name: "Homepage Featured",
-    price: "£499",
-    period: "campaign period",
-    features: [
-      "Everything in Featured Listing",
-      "Homepage campaign placement",
-      "Included in the property alert email",
+      "Unlimited active listings",
+      "Priority placement and featured badge",
+      "Listing analytics: views, saves and enquiries",
+      "Full investor and Pro Insights access included",
     ],
   },
 ] as const;
 
 export type ListingPackage = (typeof listingPackages)[number];
+
 
 export const membershipPlans = [
   {
