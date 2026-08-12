@@ -141,6 +141,8 @@ function PropertyDetail() {
             </section>
           ) : null}
 
+          <AdvertSlot placement="listing" className="mt-8 px-0" />
+
           <section className="mt-8">
             <h2 className="font-display text-lg font-semibold">Accommodation and features</h2>
             <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
