@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Bath, BedDouble, MapPin, Ruler, Users } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import { AdvertSlot } from "@/components/site/advert-slot";
 import { EmptyState } from "@/components/site/empty-state";
 import { PropertyGallery } from "@/components/site/property-gallery";
 import { StatusBadge } from "@/components/site/status-badge";
