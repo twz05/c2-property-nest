@@ -74,9 +74,6 @@ function ListPropertyPage() {
     );
   }
 
-  const overQuota =
-    membership.listingLimit !== null && (activeCount.data ?? 0) >= membership.listingLimit;
-
   return (
     <>
       <PaymentTestModeBanner />
@@ -84,61 +81,70 @@ function ListPropertyPage() {
         <p className="eyebrow text-primary">Landlords · Investors · Agents</p>
         <h1 className="mt-2 text-3xl font-bold sm:text-4xl">List your property</h1>
         <p className="mt-3 text-muted-foreground">
-          Tell us about the property and add your photos, then choose a listing package. Once paid,
-          your listing goes straight into our review queue.
+          Tell us about the property and add your photos, then choose how you want to pay: £20 once
+          for this single listing, or £89.99 a month for unlimited listings. Once paid, your listing
+          goes straight into our review queue.
         </p>
 
         <p className="mt-3 rounded-lg border border-dashed border-border bg-secondary/50 px-4 py-3 text-sm font-semibold">
           {foundingOffer.label}
         </p>
 
-        {overQuota ? (
-          <div className="mt-8">
-            <UpgradeGate
-              title="You've used your listing allowance"
-              body={`Your ${membership.label} plan includes ${membership.listingLimit} active listing${membership.listingLimit === 1 ? "" : "s"}. Upgrade to Professional Listing for three, or Unlimited for as many as you need.`}
-              cta="See listing memberships"
-            />
-          </div>
-        ) : propertyId ? (
+        {propertyId ? (
           <section className="mt-10">
-            <h2 className="font-display text-xl font-semibold">Choose your listing package</h2>
+            <h2 className="font-display text-xl font-semibold">Choose how you want to pay</h2>
             <p className="mt-2 text-sm text-muted-foreground">
               Your property is saved as a draft. Payment sends it for review. {site.vatNote}
             </p>
 
-            <div className="mt-6 grid gap-5 sm:grid-cols-3">
-              {listingPackages.map((p) => (
-                <div
-                  key={p.id}
-                  className={`flex flex-col rounded-xl border p-5 ${
-                    "highlight" in p && p.highlight
-                      ? "border-primary bg-card shadow-lg"
-                      : "border-border bg-card"
-                  }`}
-                >
-                  <h3 className="text-sm font-semibold">{p.name}</h3>
-                  <p className="mt-2">
-                    <span className="font-display text-2xl font-bold">{p.price}</span>{" "}
-                    <span className="text-xs text-muted-foreground">/ {p.period}</span>
-                  </p>
-                  <ul className="mt-4 flex-1 space-y-2 text-xs">
-                    {p.features.map((f) => (
-                      <li key={f} className="flex gap-1.5">
-                        <Check className="mt-0.5 size-3.5 shrink-0 text-primary" />
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <Button
-                    className="mt-5"
-                    variant={"highlight" in p && p.highlight ? "default" : "outline"}
-                    onClick={() => openCheckout({ priceId: p.priceId, propertyId })}
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              {listingPackages.map((p) => {
+                const recurring = p.billing === "recurring";
+                return (
+                  <div
+                    key={p.id}
+                    className={`flex flex-col rounded-xl border p-5 ${
+                      "highlight" in p && p.highlight
+                        ? "border-primary bg-card shadow-lg"
+                        : "border-border bg-card"
+                    }`}
                   >
-                    Pay {p.price}
-                  </Button>
-                </div>
-              ))}
+                    <span
+                      className={`inline-flex w-fit rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide ${
+                        recurring
+                          ? "bg-primary/10 text-primary"
+                          : "bg-secondary text-muted-foreground"
+                      }`}
+                    >
+                      {recurring ? "Subscription" : "One-off payment"}
+                    </span>
+                    <h3 className="mt-3 text-sm font-semibold">{p.name}</h3>
+                    <p className="mt-2">
+                      <span className="font-display text-2xl font-bold">{p.price}</span>{" "}
+                      <span className="text-xs text-muted-foreground">{p.period}</span>
+                    </p>
+                    <p className="mt-2 text-xs font-medium text-muted-foreground">{p.summary}</p>
+                    <ul className="mt-4 flex-1 space-y-2 text-xs">
+                      {p.features.map((f) => (
+                        <li key={f} className="flex gap-1.5">
+                          <Check className="mt-0.5 size-3.5 shrink-0 text-primary" />
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                    <Button
+                      className="mt-5"
+                      variant={"highlight" in p && p.highlight ? "default" : "outline"}
+                      onClick={() => openCheckout({ priceId: p.priceId, propertyId })}
+                    >
+                      {recurring ? `Subscribe — ${p.price}/month` : `Pay ${p.price} once`}
+                    </Button>
+                    <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+                      {recurring ? billingTerms.recurring : billingTerms.oneOff}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
 
             {checkoutElement}
@@ -154,6 +160,7 @@ function ListPropertyPage() {
             ) : null}
           </section>
         ) : (
+
           <PropertyForm
             userId={session.data.id}
             createStatus="draft"
