@@ -16,6 +16,8 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { site } from "@/config/site";
 import { useAuth } from "@/hooks/use-auth";
+import { useMembership } from "@/hooks/use-membership";
+import { UpgradeGate } from "@/components/site/upgrade-gate";
 import { supabase } from "@/integrations/supabase/client";
 import {
   directoryStatusLabels,
@@ -71,6 +73,7 @@ const empty: FormState = {
 
 function ServiceProfilePage() {
   const { user } = useAuth();
+  const membership = useMembership();
   const qc = useQueryClient();
   const [form, setForm] = useState<FormState>(empty);
 
@@ -172,6 +175,17 @@ function ServiceProfilePage() {
         .
       </p>
 
+      {membership.loading ? (
+        <p className="mt-8 text-sm text-muted-foreground">Checking your membership…</p>
+      ) : !membership.canListServices ? (
+        <div className="mt-8">
+          <UpgradeGate
+            title="Directory listing requires a professional membership"
+            body={`Your ${membership.label} plan doesn't include a professional services profile. Upgrade to the Professional Directory membership to publish your firm to operators, investors and landlords.`}
+            cta="See directory memberships"
+          />
+        </div>
+      ) : (
       <form
         className="mt-8 space-y-5 rounded-xl border border-border bg-card p-6"
         onSubmit={(e) => {
