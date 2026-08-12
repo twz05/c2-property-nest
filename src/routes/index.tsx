@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import heroImage from "@/assets/hero-property.jpg";
+import { AdvertSlot } from "@/components/site/advert-slot";
 import { EmptyState } from "@/components/site/empty-state";
 import { ListingCard } from "@/components/site/listing-card";
 import { Button } from "@/components/ui/button";
@@ -267,6 +268,8 @@ function Home() {
           </div>
         </div>
       </section>
+
+      <AdvertSlot placement="homepage" className="py-4" />
 
       {/* Professional services + calculator teaser */}
       <section className="mx-auto grid max-w-7xl gap-6 px-4 py-14 lg:grid-cols-2">
