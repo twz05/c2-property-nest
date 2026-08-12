@@ -127,8 +127,9 @@ function Section({
 }
 
 function TierCard({ tier, interval }: { tier: PlanTier; interval: Interval }) {
-  const amount = interval === "monthly" ? tier.monthly : tier.yearly;
-  const saving = annualSaving(tier);
+  const oneOff = tier.billing === "one-off";
+  const amount = oneOff ? tier.monthly : interval === "monthly" ? tier.monthly : tier.yearly;
+  const saving = oneOff ? 0 : annualSaving(tier);
   const free = amount === 0;
 
   return (
@@ -144,17 +145,52 @@ function TierCard({ tier, interval }: { tier: PlanTier; interval: Interval }) {
           <Sparkles className="size-3.5" /> {tier.badge}
         </p>
       ) : null}
-      <h3 className="mt-1 font-display text-lg font-bold">{tier.name}</h3>
+
+      <span
+        className={`mt-1 inline-flex w-fit rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide ${
+          free
+            ? "bg-secondary text-muted-foreground"
+            : oneOff
+              ? "bg-secondary text-foreground"
+              : "bg-primary/10 text-primary"
+        }`}
+      >
+        {free ? "Free forever" : oneOff ? "One-off payment" : "Recurring subscription"}
+      </span>
+
+      <h3 className="mt-2 font-display text-lg font-bold">{tier.name}</h3>
       <p className="mt-1 text-sm text-muted-foreground">{tier.tagline}</p>
       <p className="mt-4">
-        <span className="font-display text-3xl font-bold">£{amount}</span>{" "}
+        <span className="font-display text-3xl font-bold">{formatGbp(amount)}</span>{" "}
         <span className="text-sm text-muted-foreground">
-          {free ? "forever" : interval === "monthly" ? "per month" : "per year"}
+          {free
+            ? "forever"
+            : oneOff
+              ? "once, per listing"
+              : interval === "monthly"
+                ? "per month"
+                : "per year"}
         </span>
       </p>
-      {interval === "yearly" && saving > 0 ? (
+      {!free ? (
+        <p className="mt-2 flex items-start gap-1.5 text-xs leading-relaxed text-muted-foreground">
+          {oneOff ? (
+            <Check className="mt-0.5 size-3.5 shrink-0" />
+          ) : (
+            <RefreshCw className="mt-0.5 size-3.5 shrink-0" />
+          )}
+          <span>
+            {oneOff
+              ? billingTerms.oneOff
+              : `You will be charged ${formatGbp(amount)} every ${
+                  interval === "monthly" ? "month" : "year"
+                } automatically until you cancel. Cancel any time — no notice period, no commission.`}
+          </span>
+        </p>
+      ) : null}
+      {!oneOff && interval === "yearly" && saving > 0 ? (
         <p className="mt-1 text-xs font-semibold text-[color:var(--yield-foreground)]">
-          Save £{saving} a year
+          Save {formatGbp(saving)} a year
         </p>
       ) : null}
 
@@ -175,9 +211,14 @@ function TierCard({ tier, interval }: { tier: PlanTier; interval: Interval }) {
 
       <Button asChild className="mt-6" variant={tier.highlight ? "default" : "outline"}>
         <Link to={tier.audience === "seller" ? "/list-your-property" : "/auth"}>
-          {free ? "Create a free account" : `Choose ${tier.name}`}
+          {free
+            ? "Create a free account"
+            : oneOff
+              ? `Pay ${formatGbp(amount)} per listing`
+              : `Subscribe — ${formatGbp(amount)}/${interval === "monthly" ? "month" : "year"}`}
         </Link>
       </Button>
     </div>
   );
 }
+
