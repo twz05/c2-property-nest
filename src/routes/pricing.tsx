@@ -110,7 +110,7 @@ function PricingPage() {
 
       <Section
         eyebrow="Deal sourcers & landlords"
-        heading="Advertise your opportunities"
+        heading="Advertise your opportunities — £20 once, or £89.99 a month for unlimited"
         tiers={sellerTiers}
         interval={interval}
       />
