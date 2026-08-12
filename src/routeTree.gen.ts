@@ -28,6 +28,7 @@ import { Route as LegalDocRouteImport } from './routes/legal.$doc'
 import { Route as PropertiesIndexRouteImport } from './routes/properties.index'
 import { Route as PropertiesIdRouteImport } from './routes/properties.$id'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 import { Route as AuthenticatedListingsIdEditRouteImport } from './routes/_authenticated/listings.$id.edit'
@@ -130,6 +131,11 @@ const ServicesIndexRoute = ServicesIndexRouteImport.update({
   path: '/services/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
   id: '/.lovable/oauth/consent',
   path: '/.lovable/oauth/consent',
@@ -171,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/checkout/return': typeof CheckoutReturnRoute
   '/legal/$doc': typeof LegalDocRoute
   '/properties/$id': typeof PropertiesIdRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/properties/': typeof PropertiesIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -195,6 +202,7 @@ export interface FileRoutesByTo {
   '/checkout/return': typeof CheckoutReturnRoute
   '/legal/$doc': typeof LegalDocRoute
   '/properties/$id': typeof PropertiesIdRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/properties': typeof PropertiesIndexRoute
   '/services': typeof ServicesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -221,6 +229,7 @@ export interface FileRoutesById {
   '/checkout/return': typeof CheckoutReturnRoute
   '/legal/$doc': typeof LegalDocRoute
   '/properties/$id': typeof PropertiesIdRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/properties/': typeof PropertiesIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -247,6 +256,7 @@ export interface FileRouteTypes {
     | '/checkout/return'
     | '/legal/$doc'
     | '/properties/$id'
+    | '/services/$slug'
     | '/properties/'
     | '/services/'
     | '/.lovable/oauth/consent'
@@ -271,6 +281,7 @@ export interface FileRouteTypes {
     | '/checkout/return'
     | '/legal/$doc'
     | '/properties/$id'
+    | '/services/$slug'
     | '/properties'
     | '/services'
     | '/.lovable/oauth/consent'
@@ -296,6 +307,7 @@ export interface FileRouteTypes {
     | '/checkout/return'
     | '/legal/$doc'
     | '/properties/$id'
+    | '/services/$slug'
     | '/properties/'
     | '/services/'
     | '/.lovable/oauth/consent'
@@ -318,6 +330,7 @@ export interface RootRouteChildren {
   CheckoutReturnRoute: typeof CheckoutReturnRoute
   LegalDocRoute: typeof LegalDocRoute
   PropertiesIdRoute: typeof PropertiesIdRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
   PropertiesIndexRoute: typeof PropertiesIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
@@ -460,6 +473,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/.lovable/oauth/consent': {
       id: '/.lovable/oauth/consent'
       path: '/.lovable/oauth/consent'
@@ -525,6 +545,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutReturnRoute: CheckoutReturnRoute,
   LegalDocRoute: LegalDocRoute,
   PropertiesIdRoute: PropertiesIdRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
   PropertiesIndexRoute: PropertiesIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
