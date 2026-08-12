@@ -152,8 +152,17 @@ async function handleWebhook(req: Request, env: StripeEnv) {
       if (session.payment_status !== "unpaid" && session.mode === "payment") {
         await handleListingPayment(session, env);
       }
+      // An unlimited-listings subscription bought from the listing wizard also
+      // sends the draft it was started from into the review queue.
+      if (session.mode === "subscription" && session.metadata?.propertyId) {
+        await getSupabase()
+          .from("properties")
+          .update({ status: "pending", updated_at: new Date().toISOString() })
+          .eq("id", session.metadata.propertyId);
+      }
       break;
     }
+
     case "checkout.session.async_payment_succeeded":
       await handleListingPayment(event.data.object, env);
       break;
