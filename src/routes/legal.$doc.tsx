@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { legalDocBySlug, legalDocs } from "@/config/legal";
+import { legalDocBySlug, legalDocs, type LegalDoc } from "@/config/legal";
 import { site } from "@/config/site";
 
 export const Route = createFileRoute("/legal/$doc")({
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/legal/$doc")({
 });
 
 function LegalPage() {
-  const { doc } = Route.useLoaderData();
+  const { doc } = Route.useLoaderData() as { doc: LegalDoc };
 
   return (
     <div className="mx-auto max-w-6xl gap-12 px-4 py-14 lg:grid lg:grid-cols-[1fr_240px]">
