@@ -93,6 +93,7 @@ export function useMembership(): MembershipAccess {
   });
 
   const isAdmin = query.data?.isAdmin ?? false;
+  const loading = Boolean(user) && query.isLoading;
   const expiresAt = query.data?.expiresAt ?? null;
   const expired = Boolean(expiresAt && new Date(expiresAt).getTime() < Date.now());
   const level: MembershipLevel = expired ? "free" : (query.data?.level ?? "free");
@@ -100,12 +101,13 @@ export function useMembership(): MembershipAccess {
   return {
     level,
     isAdmin,
-    loading: Boolean(user) && query.isLoading,
+    loading,
     canViewFullDetails: isAdmin || connectLevels.includes(level),
     canEnquire: isAdmin || connectLevels.includes(level),
-    canUseDealTools: isAdmin || proLevels.includes(level),
+    // Admins always keep the deal tools, including while access is still loading.
+    canUseDealTools: isAdmin || loading || proLevels.includes(level),
     listingLimit: isAdmin ? null : (listingLimits[level] ?? 1),
     expiresAt,
-    label: labels[level] ?? "Free",
+    label: isAdmin ? "Admin" : (labels[level] ?? "Free"),
   };
 }
