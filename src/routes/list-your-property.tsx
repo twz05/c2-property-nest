@@ -5,11 +5,8 @@ import { useState } from "react";
 import { PropertyForm } from "@/components/site/property-form";
 import { PaymentTestModeBanner } from "@/components/site/payment-test-mode-banner";
 import { Button } from "@/components/ui/button";
-import { listingPackages } from "@/config/payments";
+import { billingTerms, foundingOffer, listingPackages } from "@/config/payments";
 import { site } from "@/config/site";
-import { UpgradeGate } from "@/components/site/upgrade-gate";
-import { foundingOffer } from "@/config/payments";
-import { useMembership } from "@/hooks/use-membership";
 import { useStripeCheckout } from "@/hooks/use-stripe-checkout";
 import { supabase } from "@/integrations/supabase/client";
 
