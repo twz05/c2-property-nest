@@ -1,12 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check } from "lucide-react";
+import { Check, Lock, Sparkles } from "lucide-react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { listingPackages, membershipPlans } from "@/config/payments";
+import {
+  annualSaving,
+  foundingOffer,
+  investorTiers,
+  professionalTiers,
+  sellerTiers,
+  type PlanTier,
+} from "@/config/payments";
+import { legal } from "@/config/legal";
 import { site } from "@/config/site";
 
-const title = `Listing prices & packages | ${site.brand.name}`;
+const title = `Membership & pricing | ${site.brand.name}`;
 const description =
-  "Advertise a C2 children's home property from £99. Standard, Featured and Homepage Featured packages for landlords, investors, developers and agents.";
+  "Investor and operator memberships from £29/month, listing memberships from £99/month and professional directory profiles from £49/month. No commission on any transaction.";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({
@@ -20,111 +29,155 @@ export const Route = createFileRoute("/pricing")({
   component: PricingPage,
 });
 
-const packages = listingPackages.map((p) => ({
-  name: p.name,
-  price: p.price,
-  term: `for ${p.period}`,
-  featured: "highlight" in p ? Boolean(p.highlight) : false,
-  features: p.features,
-}));
-
-const extras = [
-  ["Qualified operator lead", "£250 per lead"],
-  ["Introduction fee on lease agreed", "£500 – £5,000"],
-  ["C2 feasibility report", "£495 – £1,500"],
-  ["Lease negotiation service", "One month's rent"],
-  ["Planning consultant introduction", "Referral fee"],
-  ["Investor valuation report", "From £350"],
-];
+type Interval = "monthly" | "yearly";
 
 function PricingPage() {
+  const [interval, setInterval] = useState<Interval>("monthly");
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-14">
-      <p className="eyebrow text-primary">Advertise</p>
-      <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Listing packages</h1>
-      <p className="mt-3 max-w-2xl text-muted-foreground">
-        One flat fee per property — no commission on sale. Every package puts your property in front
-        of registered children's home operators and C2 investors.
+      <p className="eyebrow text-muted-foreground">Membership</p>
+      <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Simple membership pricing</h1>
+      <div className="gold-rule mt-4" />
+      <p className="mt-5 max-w-2xl text-muted-foreground">
+        One membership fee — never a percentage. {site.brand.name} does not take commission from any
+        transaction agreed between users.
       </p>
 
-      <div className="mt-10 grid gap-6 lg:grid-cols-3">
-        {packages.map((p) => (
-          <div
-            key={p.name}
-            className={`flex flex-col rounded-xl border p-6 ${
-              p.featured ? "border-primary bg-card shadow-lg" : "border-border bg-card"
+      <div className="mt-8 inline-flex rounded-full border border-border bg-card p-1">
+        {(["monthly", "yearly"] as Interval[]).map((i) => (
+          <button
+            key={i}
+            type="button"
+            onClick={() => setInterval(i)}
+            className={`rounded-full px-5 py-2 text-sm font-semibold capitalize transition-colors ${
+              interval === i
+                ? "surface-navy"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            {p.featured && <p className="eyebrow text-primary">Most popular</p>}
-            <h2 className="mt-1 text-lg font-semibold">{p.name}</h2>
-            <p className="mt-3">
-              <span className="font-display text-3xl font-bold">{p.price}</span>{" "}
-              <span className="text-sm text-muted-foreground">{p.term}</span>
-            </p>
-            <ul className="mt-5 flex-1 space-y-2.5 text-sm">
-              {p.features.map((f) => (
-                <li key={f} className="flex gap-2">
-                  <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <Button asChild className="mt-6" variant={p.featured ? "default" : "outline"}>
-              <Link to="/list-your-property">Choose {p.name}</Link>
-            </Button>
-          </div>
+            {i === "yearly" ? "Annual" : "Monthly"}
+          </button>
         ))}
       </div>
 
-      <h2 className="mt-16 text-2xl font-bold">Operator memberships</h2>
-      <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-        Monthly membership for children's home operators and care providers.
+      <Section
+        eyebrow="Investors & operators"
+        heading="Find and analyse opportunities"
+        tiers={investorTiers}
+        interval={interval}
+      />
+
+      <div className="mt-10 rounded-xl border border-[color:var(--yield)] bg-secondary/50 p-5">
+        <p className="eyebrow text-[color:var(--yield-foreground)]">Launch offer</p>
+        <p className="mt-1 font-display text-lg font-bold">{foundingOffer.label}</p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Until {foundingOffer.limit} listings have been approved, advertising a property costs
+          nothing. Standard listing membership applies afterwards.
+        </p>
+      </div>
+
+      <Section
+        eyebrow="Deal sourcers & landlords"
+        heading="Advertise your opportunities"
+        tiers={sellerTiers}
+        interval={interval}
+      />
+
+      <Section
+        eyebrow="Professional services"
+        heading="Reach the specialist care-property market"
+        tiers={professionalTiers}
+        interval={interval}
+      />
+
+      <p className="mt-14 text-xs leading-relaxed text-muted-foreground">
+        {site.vatNote} {legal.checkout}
       </p>
-      <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:max-w-3xl">
-        {membershipPlans.map((m) => (
-          <div
-            key={m.id}
-            className={`flex flex-col rounded-xl border p-6 ${
-              "highlight" in m && m.highlight
-                ? "border-primary bg-card shadow-lg"
-                : "border-border bg-card"
-            }`}
-          >
-            <h3 className="text-lg font-semibold">{m.name}</h3>
-            <p className="mt-3">
-              <span className="font-display text-3xl font-bold">{m.price}</span>{" "}
-              <span className="text-sm text-muted-foreground">{m.period}</span>
-            </p>
-            <ul className="mt-5 flex-1 space-y-2.5 text-sm">
-              {m.features.map((f) => (
-                <li key={f} className="flex gap-2">
-                  <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <Button
-              asChild
-              className="mt-6"
-              variant={"highlight" in m && m.highlight ? "default" : "outline"}
-            >
-              <Link to="/operators">Subscribe to {m.name}</Link>
-            </Button>
-          </div>
+    </div>
+  );
+}
+
+function Section({
+  eyebrow,
+  heading,
+  tiers,
+  interval,
+}: {
+  eyebrow: string;
+  heading: string;
+  tiers: PlanTier[];
+  interval: Interval;
+}) {
+  return (
+    <section className="mt-14">
+      <p className="eyebrow text-muted-foreground">{eyebrow}</p>
+      <h2 className="mt-1 font-display text-2xl font-bold">{heading}</h2>
+      <div
+        className={`mt-6 grid gap-6 ${
+          tiers.length >= 3 ? "lg:grid-cols-3" : tiers.length === 2 ? "sm:grid-cols-2" : "max-w-md"
+        }`}
+      >
+        {tiers.map((t) => (
+          <TierCard key={t.id} tier={t} interval={interval} />
         ))}
       </div>
+    </section>
+  );
+}
 
-      <h2 className="mt-16 text-2xl font-bold">Additional services</h2>
-      <div className="mt-6 divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
-        {extras.map(([name, price]) => (
-          <div key={name} className="flex flex-wrap items-center justify-between gap-2 px-5 py-4">
-            <span className="text-sm font-medium">{name}</span>
-            <span className="text-sm text-muted-foreground">{price}</span>
-          </div>
+function TierCard({ tier, interval }: { tier: PlanTier; interval: Interval }) {
+  const amount = interval === "monthly" ? tier.monthly : tier.yearly;
+  const saving = annualSaving(tier);
+  const free = amount === 0;
+
+  return (
+    <div
+      className={`flex flex-col rounded-2xl border p-6 ${
+        tier.highlight
+          ? "border-[color:var(--yield)] bg-card shadow-[0_24px_60px_-32px_color-mix(in_oklab,var(--navy)_45%,transparent)]"
+          : "border-border bg-card"
+      }`}
+    >
+      {tier.badge ? (
+        <p className="eyebrow flex items-center gap-1.5 text-[color:var(--yield-foreground)]">
+          <Sparkles className="size-3.5" /> {tier.badge}
+        </p>
+      ) : null}
+      <h3 className="mt-1 font-display text-lg font-bold">{tier.name}</h3>
+      <p className="mt-1 text-sm text-muted-foreground">{tier.tagline}</p>
+      <p className="mt-4">
+        <span className="font-display text-3xl font-bold">£{amount}</span>{" "}
+        <span className="text-sm text-muted-foreground">
+          {free ? "forever" : interval === "monthly" ? "per month" : "per year"}
+        </span>
+      </p>
+      {interval === "yearly" && saving > 0 ? (
+        <p className="mt-1 text-xs font-semibold text-[color:var(--yield-foreground)]">
+          Save £{saving} a year
+        </p>
+      ) : null}
+
+      <ul className="mt-5 flex-1 space-y-2.5 text-sm">
+        {tier.features.map((f) => (
+          <li key={f} className="flex gap-2">
+            <Check className="mt-0.5 size-4 shrink-0 text-[color:var(--yield)]" />
+            {f}
+          </li>
         ))}
-      </div>
+        {tier.excluded?.map((f) => (
+          <li key={f} className="flex gap-2 text-muted-foreground">
+            <Lock className="mt-0.5 size-4 shrink-0" />
+            {f}
+          </li>
+        ))}
+      </ul>
 
-      <p className="mt-6 text-xs text-muted-foreground">{site.vatNote}</p>
+      <Button asChild className="mt-6" variant={tier.highlight ? "default" : "outline"}>
+        <Link to={tier.audience === "seller" ? "/list-your-property" : "/auth"}>
+          {free ? "Create a free account" : `Choose ${tier.name}`}
+        </Link>
+      </Button>
     </div>
   );
 }

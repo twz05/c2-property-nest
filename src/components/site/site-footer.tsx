@@ -1,5 +1,7 @@
 import { BrandLogo } from "@/components/site/brand-logo";
+import { openCookiePreferences } from "@/components/site/cookie-consent";
 import { Link } from "@tanstack/react-router";
+import { legal, legalDocs } from "@/config/legal";
 import { site } from "@/config/site";
 
 const columns = [
@@ -16,12 +18,7 @@ const columns = [
     links: [
       { to: "/operators", label: "For operators", search: undefined },
       { to: "/list-your-property", label: "List a property", search: undefined },
-      { to: "/pricing", label: "Pricing", search: undefined },
-    ],
-  },
-  {
-    heading: "Resources",
-    links: [
+      { to: "/pricing", label: "Membership & pricing", search: undefined },
       { to: "/guides", label: "Guides", search: undefined },
       { to: "/auth", label: "Login / Register", search: undefined },
     ],
@@ -49,6 +46,7 @@ export function SiteFooter() {
             </a>
           ) : null}
         </div>
+
         {columns.map((col) => (
           <div key={col.heading} className="text-sm">
             <p className="eyebrow text-navy-foreground/60">{col.heading}</p>
@@ -63,13 +61,36 @@ export function SiteFooter() {
             </ul>
           </div>
         ))}
+
+        <div className="text-sm">
+          <p className="eyebrow text-navy-foreground/60">Legal</p>
+          <ul className="mt-4 space-y-2 text-navy-foreground/80">
+            {legalDocs.map((d) => (
+              <li key={d.slug}>
+                <Link to="/legal/$doc" params={{ doc: d.slug }} className="hover:underline">
+                  {d.title}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <button
+                type="button"
+                onClick={openCookiePreferences}
+                className="hover:underline"
+              >
+                Cookie preferences
+              </button>
+            </li>
+          </ul>
+        </div>
       </div>
+
       <div className="border-t border-navy-foreground/10">
         <div className="mx-auto max-w-7xl space-y-3 px-4 py-6 text-xs text-navy-foreground/60">
-          <p>{site.disclaimer}</p>
+          <p>{legal.positioning}</p>
           <p>
-            © {new Date().getFullYear()} {site.brand.name}. We are not an estate agent, surveyor,
-            planning consultant, financial adviser or regulator.
+            © {new Date().getFullYear()} {site.brand.name}. Not an estate agent, deal sourcer,
+            broker, surveyor, planning consultant or financial adviser.
           </p>
         </div>
       </div>
