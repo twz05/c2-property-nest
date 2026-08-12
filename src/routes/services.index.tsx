@@ -162,7 +162,7 @@ function DirectoryPage() {
         ) : (
           <EmptyState
             title="No firms listed yet"
-            description="The directory is open for applications. If you advise on C2 property, add your firm and be among the first listed."
+            body="The directory is open for applications. If you advise on C2 property, add your firm and be among the first listed."
           />
         )}
       </div>
