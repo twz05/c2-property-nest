@@ -220,6 +220,16 @@ function Dashboard() {
               </Link>
             </Button>
           ) : null}
+          {isAdmin.data ? (
+            <Button asChild size="sm" variant="outline">
+              <Link to="/admin-growth">
+                <ShieldCheck className="size-4" /> Audience & growth
+              </Link>
+            </Button>
+          ) : null}
+          <Button asChild size="sm" variant="outline">
+            <Link to="/deal-calculator">Deal calculator</Link>
+          </Button>
           <Button asChild size="sm" variant="outline">
             <Link to="/service-profile">Directory profile</Link>
           </Button>
