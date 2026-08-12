@@ -35,40 +35,30 @@ export const site = {
   statsPlaceholder: "Nothing added yet",
   packages: [
     {
-      id: "standard",
-      name: "Standard Listing",
-      price: "£99",
-      period: "3 months",
+      id: "single",
+      name: "Single Listing",
+      price: "£20",
+      period: "one-off payment",
       features: [
-        "Standard placement in search results",
-        "Photos, description and full property facts",
+        "One property listing, published after review",
+        "Unlimited photos and documents",
         "Enquiry form direct to your inbox",
       ],
     },
     {
-      id: "featured",
-      name: "Featured Listing",
-      price: "£249",
-      period: "6 months",
+      id: "unlimited",
+      name: "Unlimited Listings",
+      price: "£89.99",
+      period: "per month, until cancelled",
       highlight: true,
       features: [
-        "Featured badge and priority placement",
-        "Extended media allowance",
-        "Listing performance insights",
-      ],
-    },
-    {
-      id: "homepage",
-      name: "Homepage Featured",
-      price: "£499",
-      period: "campaign period",
-      features: [
-        "Everything in Featured Listing",
-        "Homepage campaign placement",
-        "Included in the property alert email",
+        "Unlimited active listings",
+        "Priority placement and featured badge",
+        "Listing analytics and full investor access",
       ],
     },
   ],
+
   memberships: [
     {
       id: "free",
