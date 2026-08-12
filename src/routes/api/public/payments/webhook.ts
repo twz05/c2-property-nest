@@ -33,6 +33,7 @@ const membershipByPriceId: Record<
 };
 
 const listingPackageByPriceId: Record<string, string> = {
+  listing_single_onetime: "single",
   listing_standard_onetime: "standard",
   listing_featured_onetime: "featured",
   listing_homepage_onetime: "homepage",
