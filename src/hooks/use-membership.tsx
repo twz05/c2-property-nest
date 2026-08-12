@@ -1,0 +1,111 @@
+import { useQuery } from "@tanstack/react-query";
+import { useAuth } from "@/hooks/use-auth";
+import { supabase } from "@/integrations/supabase/client";
+
+export type MembershipLevel =
+  | "free"
+  | "starter"
+  | "connect"
+  | "professional"
+  | "pro_insights"
+  | "seller_professional"
+  | "seller_unlimited"
+  | "professional_directory"
+  | "complimentary";
+
+export type MembershipAccess = {
+  /** Plan stored on the profile. */
+  level: MembershipLevel;
+  isAdmin: boolean;
+  loading: boolean;
+  /** Full listing detail, documents and advertiser contact. */
+  canViewFullDetails: boolean;
+  /** Send an enquiry to the advertiser. */
+  canEnquire: boolean;
+  /** AI Deal Calculator and advanced analysis. */
+  canUseDealTools: boolean;
+  /** Maximum active listings; null means unlimited. */
+  listingLimit: number | null;
+  expiresAt: string | null;
+  /** Human label for the current plan. */
+  label: string;
+};
+
+const labels: Record<MembershipLevel, string> = {
+  free: "Free",
+  starter: "Starter",
+  connect: "Connect",
+  professional: "Professional",
+  pro_insights: "Pro Insights",
+  seller_professional: "Professional Listing",
+  seller_unlimited: "Unlimited",
+  professional_directory: "Professional directory",
+  complimentary: "Complimentary",
+};
+
+/** Plans that unlock full listing detail and direct contact. */
+const connectLevels: MembershipLevel[] = [
+  "connect",
+  "pro_insights",
+  "starter",
+  "professional",
+  "seller_professional",
+  "seller_unlimited",
+  "complimentary",
+];
+
+/** Plans that unlock the deal tools. */
+const proLevels: MembershipLevel[] = [
+  "pro_insights",
+  "professional",
+  "seller_unlimited",
+  "complimentary",
+];
+
+const listingLimits: Partial<Record<MembershipLevel, number | null>> = {
+  seller_professional: 3,
+  seller_unlimited: null,
+  complimentary: null,
+};
+
+export function useMembership(): MembershipAccess {
+  const { user } = useAuth();
+
+  const query = useQuery({
+    queryKey: ["membership", user?.id],
+    enabled: Boolean(user?.id),
+    queryFn: async () => {
+      const [profile, roles] = await Promise.all([
+        supabase
+          .from("profiles")
+          .select("membership, membership_expires_at")
+          .eq("id", user!.id)
+          .maybeSingle(),
+        supabase.from("user_roles").select("role").eq("user_id", user!.id).eq("role", "admin"),
+      ]);
+      if (profile.error) throw profile.error;
+      return {
+        level: (profile.data?.membership ?? "free") as MembershipLevel,
+        expiresAt: profile.data?.membership_expires_at ?? null,
+        isAdmin: (roles.data?.length ?? 0) > 0,
+      };
+    },
+  });
+
+  const isAdmin = query.data?.isAdmin ?? false;
+  const expiresAt = query.data?.expiresAt ?? null;
+  const expired = Boolean(expiresAt && new Date(expiresAt).getTime() < Date.now());
+  const level: MembershipLevel = expired ? "free" : (query.data?.level ?? "free");
+
+  return {
+    level,
+    isAdmin,
+    loading: Boolean(user) && query.isLoading,
+    canViewFullDetails: isAdmin || connectLevels.includes(level),
+    canEnquire: isAdmin || connectLevels.includes(level),
+    canUseDealTools: isAdmin || proLevels.includes(level),
+    listingLimit: isAdmin ? null : (listingLimits[level] ?? 1),
+    expiresAt,
+    label: labels[level] ?? "Free",
+  };
+}
