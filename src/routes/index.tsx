@@ -3,9 +3,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowRight,
   BadgeCheck,
-  Building2,
   Calculator,
-  Handshake,
   Mail,
   Search,
   ShieldCheck,
@@ -556,6 +554,3 @@ function Steps({ heading, steps }: { heading: string; steps: [string, string][] 
     </div>
   );
 }
-
-/* Unused icon imports guard — keeps lucide tree-shaking predictable. */
-export const homeIcons = { Building2, Handshake };

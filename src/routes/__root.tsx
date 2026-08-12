@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { Toaster } from "@/components/ui/sonner";
+import { CookieConsent } from "@/components/site/cookie-consent";
 
 
 function NotFoundComponent() {
@@ -146,6 +147,7 @@ function RootComponent() {
         <SiteFooter />
       </div>
       <Toaster />
+      <CookieConsent />
     </QueryClientProvider>
   );
 }
