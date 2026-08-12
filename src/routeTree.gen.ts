@@ -23,6 +23,7 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedAdminListingsRouteImport } from './routes/_authenticated/admin-listings'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedMessagesRouteImport } from './routes/_authenticated/messages'
+import { Route as AuthenticatedServiceProfileRouteImport } from './routes/_authenticated/service-profile'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
 import { Route as LegalDocRouteImport } from './routes/legal.$doc'
 import { Route as PropertiesIndexRouteImport } from './routes/properties.index'
@@ -106,6 +107,12 @@ const AuthenticatedMessagesRoute = AuthenticatedMessagesRouteImport.update({
   path: '/messages',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedServiceProfileRoute =
+  AuthenticatedServiceProfileRouteImport.update({
+    id: '/service-profile',
+    path: '/service-profile',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
   id: '/checkout/return',
   path: '/checkout/return',
@@ -174,6 +181,7 @@ export interface FileRoutesByFullPath {
   '/admin-listings': typeof AuthenticatedAdminListingsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/messages': typeof AuthenticatedMessagesRoute
+  '/service-profile': typeof AuthenticatedServiceProfileRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/legal/$doc': typeof LegalDocRoute
   '/properties/$id': typeof PropertiesIdRoute
@@ -199,6 +207,7 @@ export interface FileRoutesByTo {
   '/admin-listings': typeof AuthenticatedAdminListingsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/messages': typeof AuthenticatedMessagesRoute
+  '/service-profile': typeof AuthenticatedServiceProfileRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/legal/$doc': typeof LegalDocRoute
   '/properties/$id': typeof PropertiesIdRoute
@@ -226,6 +235,7 @@ export interface FileRoutesById {
   '/_authenticated/admin-listings': typeof AuthenticatedAdminListingsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/messages': typeof AuthenticatedMessagesRoute
+  '/_authenticated/service-profile': typeof AuthenticatedServiceProfileRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/legal/$doc': typeof LegalDocRoute
   '/properties/$id': typeof PropertiesIdRoute
@@ -253,6 +263,7 @@ export interface FileRouteTypes {
     | '/admin-listings'
     | '/dashboard'
     | '/messages'
+    | '/service-profile'
     | '/checkout/return'
     | '/legal/$doc'
     | '/properties/$id'
@@ -278,6 +289,7 @@ export interface FileRouteTypes {
     | '/admin-listings'
     | '/dashboard'
     | '/messages'
+    | '/service-profile'
     | '/checkout/return'
     | '/legal/$doc'
     | '/properties/$id'
@@ -304,6 +316,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin-listings'
     | '/_authenticated/dashboard'
     | '/_authenticated/messages'
+    | '/_authenticated/service-profile'
     | '/checkout/return'
     | '/legal/$doc'
     | '/properties/$id'
@@ -438,6 +451,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMessagesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/service-profile': {
+      id: '/_authenticated/service-profile'
+      path: '/service-profile'
+      fullPath: '/service-profile'
+      preLoaderRoute: typeof AuthenticatedServiceProfileRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/checkout/return': {
       id: '/checkout/return'
       path: '/checkout/return'
@@ -516,6 +536,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminListingsRoute: typeof AuthenticatedAdminListingsRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedMessagesRoute: typeof AuthenticatedMessagesRoute
+  AuthenticatedServiceProfileRoute: typeof AuthenticatedServiceProfileRoute
   AuthenticatedListingsIdEditRoute: typeof AuthenticatedListingsIdEditRoute
 }
 
@@ -524,6 +545,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminListingsRoute: AuthenticatedAdminListingsRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedMessagesRoute: AuthenticatedMessagesRoute,
+  AuthenticatedServiceProfileRoute: AuthenticatedServiceProfileRoute,
   AuthenticatedListingsIdEditRoute: AuthenticatedListingsIdEditRoute,
 }
 
