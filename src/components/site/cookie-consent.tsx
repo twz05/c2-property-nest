@@ -164,7 +164,11 @@ function Row({
         <p className="text-xs font-semibold">{label}</p>
         <p className="mt-0.5 text-[11px] text-muted-foreground">{description}</p>
       </div>
-      <Switch checked={checked} disabled={disabled} onCheckedChange={onChange} />
+      <Switch
+        checked={checked}
+        {...(disabled ? { disabled: true } : {})}
+        {...(onChange ? { onCheckedChange: onChange } : {})}
+      />
     </div>
   );
 }

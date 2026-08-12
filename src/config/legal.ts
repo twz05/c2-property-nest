@@ -203,4 +203,6 @@ export const legalDocs: LegalDoc[] = [
   },
 ];
 
-export const legalDocBySlug = Object.fromEntries(legalDocs.map((d) => [d.slug, d]));
+export const legalDocBySlug: Record<string, LegalDoc> = Object.fromEntries(
+  legalDocs.map((d) => [d.slug, d]),
+);
