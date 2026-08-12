@@ -132,6 +132,69 @@ function LoginForm({ next }: { next?: string | undefined }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [reset, setReset] = useState(false);
+  const [resetSent, setResetSent] = useState(false);
+
+  if (reset) {
+    return (
+      <form
+        className="panel mt-4 space-y-4 p-5"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          setLoading(true);
+          const { error } = await supabase.auth.resetPasswordForEmail(email, {
+            redirectTo: `${window.location.origin}/reset-password`,
+          });
+          setLoading(false);
+          if (error) {
+            toast.error(error.message);
+            return;
+          }
+          setResetSent(true);
+        }}
+      >
+        <div>
+          <h2 className="font-display text-lg font-semibold">Reset your password</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Enter the email on your account and we'll send you a secure link to set a new password.
+          </p>
+        </div>
+        {resetSent ? (
+          <p className="rounded-lg border border-border bg-secondary/40 p-4 text-sm">
+            If an account exists for {email}, a reset link is on its way. The link expires shortly —
+            check your spam folder if it doesn't arrive.
+          </p>
+        ) : (
+          <>
+            <div>
+              <Label htmlFor="reset-email">Email</Label>
+              <Input
+                id="reset-email"
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="mt-1.5"
+              />
+            </div>
+            <Button type="submit" className="w-full min-h-11" disabled={loading}>
+              {loading ? "Sending…" : "Send reset link"}
+            </Button>
+          </>
+        )}
+        <button
+          type="button"
+          className="text-sm text-muted-foreground underline"
+          onClick={() => {
+            setReset(false);
+            setResetSent(false);
+          }}
+        >
+          Back to sign in
+        </button>
+      </form>
+    );
+  }
 
   return (
     <form
@@ -164,7 +227,16 @@ function LoginForm({ next }: { next?: string | undefined }) {
         />
       </div>
       <div>
-        <Label htmlFor="login-password">Password</Label>
+        <div className="flex items-center justify-between">
+          <Label htmlFor="login-password">Password</Label>
+          <button
+            type="button"
+            className="text-xs text-muted-foreground underline"
+            onClick={() => setReset(true)}
+          >
+            Forgot password?
+          </button>
+        </div>
         <Input
           id="login-password"
           type="password"
