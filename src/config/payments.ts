@@ -106,6 +106,8 @@ export type PlanTier = {
   name: string;
   audience: "investor" | "seller" | "professional";
   tagline: string;
+  /** "one-off" = single payment; anything else is a recurring subscription. */
+  billing?: "one-off" | "recurring";
   monthly: number;
   yearly: number;
   monthlyPriceId: string | null;
