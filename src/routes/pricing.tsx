@@ -46,22 +46,51 @@ function PricingPage() {
         transaction agreed between users.
       </p>
 
-      <div className="mt-8 inline-flex rounded-full border border-border bg-card p-1">
-        {(["monthly", "yearly"] as Interval[]).map((i) => (
-          <button
-            key={i}
-            type="button"
-            onClick={() => setInterval(i)}
-            className={`rounded-full px-5 py-2 text-sm font-semibold capitalize transition-colors ${
-              interval === i
-                ? "surface-navy"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            {i === "yearly" ? "Annual" : "Monthly"}
-          </button>
-        ))}
+      <div className="mt-8 grid gap-4 rounded-2xl border border-border bg-card p-6 sm:grid-cols-2">
+        <div className="flex gap-3">
+          <RefreshCw className="mt-0.5 size-5 shrink-0 text-primary" />
+          <div>
+            <p className="font-display text-base font-bold">Memberships renew automatically</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Every membership below is a recurring subscription. Your card is charged the same
+              amount each month (or each year) until you cancel. Cancel any time in your dashboard —
+              access continues to the end of the period you have paid for.
+            </p>
+          </div>
+        </div>
+        <div className="flex gap-3">
+          <Check className="mt-0.5 size-5 shrink-0 text-[color:var(--yield)]" />
+          <div>
+            <p className="font-display text-base font-bold">
+              Only one thing is a one-off: a single listing
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Listing one property costs {formatGbp(20)} as a single payment — nothing recurring. If
+              you list regularly, Unlimited Listings is {formatGbp(89.99)} per month, billed until
+              cancelled.
+            </p>
+          </div>
+        </div>
       </div>
+
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <span className="text-sm font-semibold">Show subscription prices:</span>
+        <div className="inline-flex rounded-full border border-border bg-card p-1">
+          {(["monthly", "yearly"] as Interval[]).map((i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => setInterval(i)}
+              className={`rounded-full px-5 py-2 text-sm font-semibold capitalize transition-colors ${
+                interval === i ? "surface-navy" : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {i === "yearly" ? "Billed yearly" : "Billed monthly"}
+            </button>
+          ))}
+        </div>
+      </div>
+
 
       <Section
         eyebrow="Investors & operators"
