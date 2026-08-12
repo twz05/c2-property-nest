@@ -84,7 +84,7 @@ function AdminGrowthPage() {
   if (!isAdmin) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-14">
-        <EmptyState title="Admins only" description="This area is restricted to administrators." />
+        <EmptyState title="Admins only" body="This area is restricted to administrators." />
       </div>
     );
   }
