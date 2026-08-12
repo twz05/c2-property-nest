@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check, Lock, Sparkles } from "lucide-react";
+import { Check, Lock, RefreshCw, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   annualSaving,
+  billingTerms,
+  formatGbp,
   foundingOffer,
   investorTiers,
   professionalTiers,
