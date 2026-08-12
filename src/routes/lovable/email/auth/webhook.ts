@@ -9,7 +9,7 @@ import { EmailChangeEmail } from '@/lib/email-templates/email-change'
 import { ReauthenticationEmail } from '@/lib/email-templates/reauthentication'
 
 // Configuration
-const SITE_NAME = "c2-property-nest"
+const SITE_NAME = "C2 Property Connect"
 const SENDER_DOMAIN = "notify.c2propertyconnect.co.uk"
 const ROOT_DOMAIN = "c2propertyconnect.co.uk"
 const FROM_DOMAIN = "c2propertyconnect.co.uk"
