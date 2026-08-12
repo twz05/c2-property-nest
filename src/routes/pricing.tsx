@@ -123,8 +123,10 @@ function PricingPage() {
       />
 
       <p className="mt-14 text-xs leading-relaxed text-muted-foreground">
-        {site.vatNote} {legal.checkout}
+        {site.vatNote} {legal.checkout} All memberships are recurring subscriptions that renew
+        automatically until you cancel; the £20 single listing is a one-off payment only.
       </p>
+
     </div>
   );
 }
