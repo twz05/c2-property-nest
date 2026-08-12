@@ -30,26 +30,11 @@ function ListPropertyPage() {
   const [propertyId, setPropertyId] = useState<string | null>(null);
   const { openCheckout, isOpen, checkoutElement } = useStripeCheckout();
 
-  const membership = useMembership();
-
   const session = useQuery({
     queryKey: ["session-user"],
     queryFn: async () => (await supabase.auth.getUser()).data.user,
   });
 
-  const activeCount = useQuery({
-    queryKey: ["my-active-listings-count", session.data?.id],
-    enabled: Boolean(session.data?.id),
-    queryFn: async () => {
-      const { count, error } = await supabase
-        .from("properties")
-        .select("id", { count: "exact", head: true })
-        .eq("owner_id", session.data!.id)
-        .not("status", "in", "(archived,rejected)");
-      if (error) throw error;
-      return count ?? 0;
-    },
-  });
 
   if (session.isLoading) {
     return <p className="mx-auto max-w-3xl px-4 py-16 text-sm text-muted-foreground">Loading…</p>;
