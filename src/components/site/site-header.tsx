@@ -49,26 +49,26 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4">
-        <Link to="/" className="flex items-center gap-2.5">
-          <BrandLogo className="size-9" />
-          <span className="leading-tight">
-            <span className="block font-display text-[15px] font-bold text-foreground">
+        <Link to="/" className="flex min-w-0 shrink-0 items-center gap-2.5">
+          <BrandLogo className="size-9 shrink-0" />
+          <span className="min-w-0 leading-tight">
+            <span className="block truncate font-display text-[15px] font-bold tracking-tight text-foreground">
               {site.brand.name}
             </span>
-            <span className="hidden text-[10.5px] text-muted-foreground sm:block">
+            <span className="hidden max-w-[13rem] truncate text-[10px] tracking-[0.08em] text-muted-foreground uppercase xl:block">
               {site.brand.subtitle}
             </span>
           </span>
         </Link>
 
-        <nav className="mx-auto hidden items-center gap-0.5 lg:flex">
+        <nav className="mx-auto hidden items-center gap-1 lg:flex">
           {nav.map((item) => (
             <Link
               key={item.label}
               to={item.to}
               {...("search" in item ? { search: item.search as never } : {})}
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-              activeProps={{ className: "text-foreground" }}
+              className="relative rounded-md px-2.5 py-2 text-[12.5px] font-semibold tracking-[0.03em] whitespace-nowrap text-muted-foreground transition-colors after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-[var(--yield)] after:transition-transform hover:text-foreground hover:after:scale-x-100"
+              activeProps={{ className: "text-foreground after:scale-x-100" }}
             >
               {item.label}
             </Link>
