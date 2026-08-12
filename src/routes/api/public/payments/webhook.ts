@@ -20,6 +20,16 @@ const membershipByPriceId: Record<
 > = {
   membership_starter_monthly: "starter",
   membership_professional_monthly: "professional",
+  member_connect_monthly: "connect",
+  member_connect_yearly: "connect",
+  member_pro_insights_monthly: "pro_insights",
+  member_pro_insights_yearly: "pro_insights",
+  seller_professional_monthly: "seller_professional",
+  seller_professional_yearly: "seller_professional",
+  seller_unlimited_monthly: "seller_unlimited",
+  seller_unlimited_yearly: "seller_unlimited",
+  professional_services_monthly: "professional_directory",
+  professional_services_yearly: "professional_directory",
 };
 
 const listingPackageByPriceId: Record<string, string> = {
