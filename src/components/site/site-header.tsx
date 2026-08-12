@@ -14,6 +14,7 @@ const nav = [
   { to: "/properties", label: "Lease", search: { transaction: "lease" } },
   { to: "/list-your-property", label: "List Property" },
   { to: "/operators", label: "For Operators" },
+  { to: "/services", label: "Services" },
   { to: "/guides", label: "Resources" },
   { to: "/pricing", label: "Pricing" },
 ] as const;

@@ -281,7 +281,7 @@ function Home() {
           </p>
           <p className="mt-3 text-xs text-muted-foreground">{legal.professional}</p>
           <Button asChild variant="outline" className="mt-5">
-            <Link to="/guides">Explore the directory</Link>
+            <Link to="/services">Explore the directory</Link>
           </Button>
         </div>
 
