@@ -45,6 +45,7 @@ export const Route = createFileRoute("/properties/")({
       region: str(raw["region"]),
       propertyType: str(raw["propertyType"]),
       beds: num(raw["beds"]),
+      capacity: num(raw["capacity"]),
       maxPrice: num(raw["maxPrice"]),
       maxRent: num(raw["maxRent"]),
       sort:

@@ -47,6 +47,7 @@ export interface PropertyFilters {
   region?: string | undefined;
   propertyType?: string | undefined;
   beds?: number | undefined;
+  capacity?: number | undefined;
   maxPrice?: number | undefined;
   maxRent?: number | undefined;
   sort?: "newest" | "price_asc" | "price_desc" | "featured" | undefined;
@@ -76,6 +77,7 @@ async function fetchProperties(filters: PropertyFilters) {
   if (filters.region) query = query.eq("region", filters.region);
   if (filters.propertyType) query = query.eq("property_type", filters.propertyType);
   if (filters.beds) query = query.gte("bedrooms", filters.beds);
+  if (filters.capacity) query = query.gte("capacity", filters.capacity);
   if (filters.maxPrice) query = query.lte("price", filters.maxPrice);
   if (filters.maxRent) query = query.lte("rent_pcm", filters.maxRent);
   if (filters.q) {
