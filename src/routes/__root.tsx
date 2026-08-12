@@ -15,6 +15,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { Toaster } from "@/components/ui/sonner";
 import { CookieConsent } from "@/components/site/cookie-consent";
+import { AuthGate } from "@/components/site/auth-gate";
 
 
 function NotFoundComponent() {
@@ -142,8 +143,11 @@ function RootComponent() {
         <SiteHeader />
         <main className="flex-1">
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <Outlet />
+          <AuthGate>
+            <Outlet />
+          </AuthGate>
         </main>
+
         <SiteFooter />
       </div>
       <Toaster />
