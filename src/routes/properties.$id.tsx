@@ -10,7 +10,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { UpgradeGate } from "@/components/site/upgrade-gate";
 import { site } from "@/config/site";
+import { useAuth } from "@/hooks/use-auth";
+import { useMembership } from "@/hooks/use-membership";
 import { supabase } from "@/integrations/supabase/client";
 import { gbp, priceLabel, propertyBySlugQuery } from "@/lib/properties";
 import { propertyImagesQuery } from "@/lib/property-images";
@@ -38,6 +41,8 @@ function Gallery({ propertyId, title }: { propertyId: string; title: string }) {
 function PropertyDetail() {
   const { id } = Route.useParams();
   const { data: property, isLoading } = useQuery(propertyBySlugQuery(id));
+  const membership = useMembership();
+  const { user } = useAuth();
 
   if (isLoading) {
     return (
@@ -62,6 +67,9 @@ function PropertyDetail() {
       </div>
     );
   }
+
+  const isOwner = Boolean(user && property.owner_id && property.owner_id === user.id);
+  const unlocked = membership.canViewFullDetails || isOwner;
 
   const annualRent = property.rent_pcm ? Number(property.rent_pcm) * 12 : null;
   const grossYield =
@@ -111,12 +119,24 @@ function PropertyDetail() {
             />
           </dl>
 
-          {property.description ? (
+          {property.summary || property.description ? (
             <section className="mt-6">
               <h2 className="font-display text-lg font-semibold">Description</h2>
               <p className="mt-2 whitespace-pre-line text-sm text-muted-foreground">
-                {property.description}
+                {unlocked
+                  ? (property.description ?? property.summary)
+                  : (property.summary ??
+                    `${(property.description ?? "").slice(0, 220).trimEnd()}…`)}
               </p>
+              {!unlocked ? (
+                <div className="mt-4">
+                  <UpgradeGate
+                    compact
+                    title="Full description and documents are members-only"
+                    body="Connect membership unlocks the complete description, planning detail, brochures and downloads on every listing."
+                  />
+                </div>
+              ) : null}
             </section>
           ) : null}
 
@@ -145,7 +165,11 @@ function PropertyDetail() {
             <h2 className="font-display text-lg font-semibold">C2 and planning</h2>
             <p className="mt-2 text-sm">
               Declared status: <strong>{property.c2_status.replaceAll("_", " ")}</strong>
-              {property.planning_reference ? ` · Reference ${property.planning_reference}` : ""}
+              {property.planning_reference
+                ? unlocked
+                  ? ` · Reference ${property.planning_reference}`
+                  : " · Planning reference available to members"
+                : ""}
             </p>
             <p className="mt-3 text-xs text-muted-foreground">{site.disclaimer}</p>
           </section>
@@ -164,14 +188,28 @@ function PropertyDetail() {
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:h-fit">
-          <EnquiryForm propertyId={property.id} />
+          {unlocked ? (
+            <EnquiryForm propertyId={property.id} />
+          ) : (
+            <UpgradeGate
+              title="Contact this advertiser"
+              body="Direct contact with the sourcer, agent or landlord — plus saved searches and property alerts — is included from Connect membership upwards."
+              cta="Unlock with Connect"
+            />
+          )}
         </aside>
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-border bg-background p-3 lg:hidden">
-        <Button asChild className="flex-1 min-h-11">
-          <a href="#enquire">Enquire</a>
-        </Button>
+        {unlocked ? (
+          <Button asChild className="flex-1 min-h-11">
+            <a href="#enquire">Enquire</a>
+          </Button>
+        ) : (
+          <Button asChild className="flex-1 min-h-11">
+            <Link to="/pricing">Unlock contact details</Link>
+          </Button>
+        )}
       </div>
     </div>
   );
