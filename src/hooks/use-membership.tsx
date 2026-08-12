@@ -122,7 +122,7 @@ export function useMembership(): MembershipAccess {
     // Admins always keep the deal tools, including while access is still loading.
     canUseDealTools: isAdmin || loading || proLevels.includes(level),
     canListServices: isAdmin || directoryLevels.includes(level),
-    listingLimit: isAdmin ? null : (listingLimits[level] ?? 1),
+    listingLimit: isAdmin ? null : (listingLimits[level] ?? null),
     expiresAt,
     label: isAdmin ? "Admin" : (labels[level] ?? "Free"),
   };
