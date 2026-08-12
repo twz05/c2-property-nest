@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Bath, BedDouble, MapPin, Ruler, Users } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import { AdvertSlot } from "@/components/site/advert-slot";
 import { EmptyState } from "@/components/site/empty-state";
 import { PropertyGallery } from "@/components/site/property-gallery";
 import { StatusBadge } from "@/components/site/status-badge";
@@ -139,6 +140,8 @@ function PropertyDetail() {
               ) : null}
             </section>
           ) : null}
+
+          <AdvertSlot placement="listing" className="mt-8 px-0" />
 
           <section className="mt-8">
             <h2 className="font-display text-lg font-semibold">Accommodation and features</h2>

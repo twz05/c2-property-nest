@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import heroImage from "@/assets/hero-property.jpg";
+import { AdvertSlot } from "@/components/site/advert-slot";
 import { EmptyState } from "@/components/site/empty-state";
 import { ListingCard } from "@/components/site/listing-card";
 import { Button } from "@/components/ui/button";
@@ -268,6 +269,8 @@ function Home() {
         </div>
       </section>
 
+      <AdvertSlot placement="homepage" className="py-4" />
+
       {/* Professional services + calculator teaser */}
       <section className="mx-auto grid max-w-7xl gap-6 px-4 py-14 lg:grid-cols-2">
         <div className="panel p-7">
@@ -281,7 +284,7 @@ function Home() {
           </p>
           <p className="mt-3 text-xs text-muted-foreground">{legal.professional}</p>
           <Button asChild variant="outline" className="mt-5">
-            <Link to="/guides">Explore the directory</Link>
+            <Link to="/services">Explore the directory</Link>
           </Button>
         </div>
 

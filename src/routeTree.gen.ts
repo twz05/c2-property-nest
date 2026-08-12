@@ -20,13 +20,17 @@ import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedAdminDirectoryRouteImport } from './routes/_authenticated/admin-directory'
 import { Route as AuthenticatedAdminListingsRouteImport } from './routes/_authenticated/admin-listings'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedMessagesRouteImport } from './routes/_authenticated/messages'
+import { Route as AuthenticatedServiceProfileRouteImport } from './routes/_authenticated/service-profile'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
 import { Route as LegalDocRouteImport } from './routes/legal.$doc'
 import { Route as PropertiesIndexRouteImport } from './routes/properties.index'
 import { Route as PropertiesIdRouteImport } from './routes/properties.$id'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 import { Route as AuthenticatedListingsIdEditRouteImport } from './routes/_authenticated/listings.$id.edit'
@@ -88,6 +92,12 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAdminDirectoryRoute =
+  AuthenticatedAdminDirectoryRouteImport.update({
+    id: '/admin-directory',
+    path: '/admin-directory',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminListingsRoute =
   AuthenticatedAdminListingsRouteImport.update({
     id: '/admin-listings',
@@ -104,6 +114,12 @@ const AuthenticatedMessagesRoute = AuthenticatedMessagesRouteImport.update({
   path: '/messages',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedServiceProfileRoute =
+  AuthenticatedServiceProfileRouteImport.update({
+    id: '/service-profile',
+    path: '/service-profile',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
   id: '/checkout/return',
   path: '/checkout/return',
@@ -122,6 +138,16 @@ const PropertiesIndexRoute = PropertiesIndexRouteImport.update({
 const PropertiesIdRoute = PropertiesIdRouteImport.update({
   id: '/properties/$id',
   path: '/properties/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
@@ -159,13 +185,17 @@ export interface FileRoutesByFullPath {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/admin-directory': typeof AuthenticatedAdminDirectoryRoute
   '/admin-listings': typeof AuthenticatedAdminListingsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/messages': typeof AuthenticatedMessagesRoute
+  '/service-profile': typeof AuthenticatedServiceProfileRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/legal/$doc': typeof LegalDocRoute
   '/properties/$id': typeof PropertiesIdRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/properties/': typeof PropertiesIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/listings/$id/edit': typeof AuthenticatedListingsIdEditRoute
@@ -182,13 +212,17 @@ export interface FileRoutesByTo {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/admin-directory': typeof AuthenticatedAdminDirectoryRoute
   '/admin-listings': typeof AuthenticatedAdminListingsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/messages': typeof AuthenticatedMessagesRoute
+  '/service-profile': typeof AuthenticatedServiceProfileRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/legal/$doc': typeof LegalDocRoute
   '/properties/$id': typeof PropertiesIdRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/properties': typeof PropertiesIndexRoute
+  '/services': typeof ServicesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/listings/$id/edit': typeof AuthenticatedListingsIdEditRoute
@@ -207,13 +241,17 @@ export interface FileRoutesById {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/admin-directory': typeof AuthenticatedAdminDirectoryRoute
   '/_authenticated/admin-listings': typeof AuthenticatedAdminListingsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/messages': typeof AuthenticatedMessagesRoute
+  '/_authenticated/service-profile': typeof AuthenticatedServiceProfileRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/legal/$doc': typeof LegalDocRoute
   '/properties/$id': typeof PropertiesIdRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/properties/': typeof PropertiesIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/_authenticated/listings/$id/edit': typeof AuthenticatedListingsIdEditRoute
@@ -232,13 +270,17 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
+    | '/admin-directory'
     | '/admin-listings'
     | '/dashboard'
     | '/messages'
+    | '/service-profile'
     | '/checkout/return'
     | '/legal/$doc'
     | '/properties/$id'
+    | '/services/$slug'
     | '/properties/'
+    | '/services/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/listings/$id/edit'
@@ -255,13 +297,17 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
+    | '/admin-directory'
     | '/admin-listings'
     | '/dashboard'
     | '/messages'
+    | '/service-profile'
     | '/checkout/return'
     | '/legal/$doc'
     | '/properties/$id'
+    | '/services/$slug'
     | '/properties'
+    | '/services'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/listings/$id/edit'
@@ -279,13 +325,17 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/admin'
+    | '/_authenticated/admin-directory'
     | '/_authenticated/admin-listings'
     | '/_authenticated/dashboard'
     | '/_authenticated/messages'
+    | '/_authenticated/service-profile'
     | '/checkout/return'
     | '/legal/$doc'
     | '/properties/$id'
+    | '/services/$slug'
     | '/properties/'
+    | '/services/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/_authenticated/listings/$id/edit'
@@ -306,7 +356,9 @@ export interface RootRouteChildren {
   CheckoutReturnRoute: typeof CheckoutReturnRoute
   LegalDocRoute: typeof LegalDocRoute
   PropertiesIdRoute: typeof PropertiesIdRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
   PropertiesIndexRoute: typeof PropertiesIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
@@ -391,6 +443,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin-directory': {
+      id: '/_authenticated/admin-directory'
+      path: '/admin-directory'
+      fullPath: '/admin-directory'
+      preLoaderRoute: typeof AuthenticatedAdminDirectoryRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin-listings': {
       id: '/_authenticated/admin-listings'
       path: '/admin-listings'
@@ -410,6 +469,13 @@ declare module '@tanstack/react-router' {
       path: '/messages'
       fullPath: '/messages'
       preLoaderRoute: typeof AuthenticatedMessagesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/service-profile': {
+      id: '/_authenticated/service-profile'
+      path: '/service-profile'
+      fullPath: '/service-profile'
+      preLoaderRoute: typeof AuthenticatedServiceProfileRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/checkout/return': {
@@ -438,6 +504,20 @@ declare module '@tanstack/react-router' {
       path: '/properties/$id'
       fullPath: '/properties/$id'
       preLoaderRoute: typeof PropertiesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.lovable/oauth/consent': {
@@ -473,17 +553,21 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedAdminDirectoryRoute: typeof AuthenticatedAdminDirectoryRoute
   AuthenticatedAdminListingsRoute: typeof AuthenticatedAdminListingsRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedMessagesRoute: typeof AuthenticatedMessagesRoute
+  AuthenticatedServiceProfileRoute: typeof AuthenticatedServiceProfileRoute
   AuthenticatedListingsIdEditRoute: typeof AuthenticatedListingsIdEditRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedAdminDirectoryRoute: AuthenticatedAdminDirectoryRoute,
   AuthenticatedAdminListingsRoute: AuthenticatedAdminListingsRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedMessagesRoute: AuthenticatedMessagesRoute,
+  AuthenticatedServiceProfileRoute: AuthenticatedServiceProfileRoute,
   AuthenticatedListingsIdEditRoute: AuthenticatedListingsIdEditRoute,
 }
 
@@ -505,7 +589,9 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutReturnRoute: CheckoutReturnRoute,
   LegalDocRoute: LegalDocRoute,
   PropertiesIdRoute: PropertiesIdRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
   PropertiesIndexRoute: PropertiesIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,

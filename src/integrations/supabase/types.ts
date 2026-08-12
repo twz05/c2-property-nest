@@ -14,6 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
+      adverts: {
+        Row: {
+          active: boolean
+          body: string | null
+          clicks: number
+          created_at: string
+          ends_at: string | null
+          id: string
+          image_url: string | null
+          impressions: number
+          placement: Database["public"]["Enums"]["advert_placement"]
+          starts_at: string | null
+          target_url: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          body?: string | null
+          clicks?: number
+          created_at?: string
+          ends_at?: string | null
+          id?: string
+          image_url?: string | null
+          impressions?: number
+          placement?: Database["public"]["Enums"]["advert_placement"]
+          starts_at?: string | null
+          target_url: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          body?: string | null
+          clicks?: number
+          created_at?: string
+          ends_at?: string | null
+          id?: string
+          image_url?: string | null
+          impressions?: number
+          placement?: Database["public"]["Enums"]["advert_placement"]
+          starts_at?: string | null
+          target_url?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       enquiries: {
         Row: {
           created_at: string
@@ -405,6 +453,110 @@ export type Database = {
           },
         ]
       }
+      service_enquiries: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          message: string
+          name: string
+          phone: string | null
+          provider_id: string
+          sender_id: string | null
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          message: string
+          name: string
+          phone?: string | null
+          provider_id: string
+          sender_id?: string | null
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string
+          name?: string
+          phone?: string | null
+          provider_id?: string
+          sender_id?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "service_enquiries_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "service_providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      service_providers: {
+        Row: {
+          category: Database["public"]["Enums"]["service_category"]
+          company_name: string
+          created_at: string
+          description: string | null
+          email: string | null
+          featured: boolean
+          id: string
+          logo_url: string | null
+          owner_id: string | null
+          phone: string | null
+          regions: string[]
+          services: string[]
+          slug: string
+          status: Database["public"]["Enums"]["directory_status"]
+          tagline: string | null
+          updated_at: string
+          website: string | null
+        }
+        Insert: {
+          category?: Database["public"]["Enums"]["service_category"]
+          company_name: string
+          created_at?: string
+          description?: string | null
+          email?: string | null
+          featured?: boolean
+          id?: string
+          logo_url?: string | null
+          owner_id?: string | null
+          phone?: string | null
+          regions?: string[]
+          services?: string[]
+          slug: string
+          status?: Database["public"]["Enums"]["directory_status"]
+          tagline?: string | null
+          updated_at?: string
+          website?: string | null
+        }
+        Update: {
+          category?: Database["public"]["Enums"]["service_category"]
+          company_name?: string
+          created_at?: string
+          description?: string | null
+          email?: string | null
+          featured?: boolean
+          id?: string
+          logo_url?: string | null
+          owner_id?: string | null
+          phone?: string | null
+          regions?: string[]
+          services?: string[]
+          slug?: string
+          status?: Database["public"]["Enums"]["directory_status"]
+          tagline?: string | null
+          updated_at?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
       subscriptions: {
         Row: {
           cancel_at_period_end: boolean
@@ -521,6 +673,7 @@ export type Database = {
     }
     Enums: {
       account_type: "operator" | "advertiser"
+      advert_placement: "homepage" | "search" | "listing" | "directory"
       app_role: "admin" | "operator" | "advertiser"
       c2_status:
         | "c2_approved"
@@ -529,6 +682,12 @@ export type Database = {
         | "former_childrens_home"
         | "former_care_home"
         | "existing_operational"
+      directory_status:
+        | "draft"
+        | "pending"
+        | "published"
+        | "rejected"
+        | "archived"
       listing_status:
         | "draft"
         | "pending"
@@ -548,6 +707,16 @@ export type Database = {
         | "seller_professional"
         | "seller_unlimited"
         | "professional_directory"
+      service_category:
+        | "solicitor"
+        | "planning_consultant"
+        | "architect"
+        | "finance_broker"
+        | "surveyor"
+        | "accountant"
+        | "insurance"
+        | "compliance"
+        | "other"
       transaction_type: "sale" | "lease"
     }
     CompositeTypes: {
@@ -677,6 +846,7 @@ export const Constants = {
   public: {
     Enums: {
       account_type: ["operator", "advertiser"],
+      advert_placement: ["homepage", "search", "listing", "directory"],
       app_role: ["admin", "operator", "advertiser"],
       c2_status: [
         "c2_approved",
@@ -685,6 +855,13 @@ export const Constants = {
         "former_childrens_home",
         "former_care_home",
         "existing_operational",
+      ],
+      directory_status: [
+        "draft",
+        "pending",
+        "published",
+        "rejected",
+        "archived",
       ],
       listing_status: [
         "draft",
@@ -706,6 +883,17 @@ export const Constants = {
         "seller_professional",
         "seller_unlimited",
         "professional_directory",
+      ],
+      service_category: [
+        "solicitor",
+        "planning_consultant",
+        "architect",
+        "finance_broker",
+        "surveyor",
+        "accountant",
+        "insurance",
+        "compliance",
+        "other",
       ],
       transaction_type: ["sale", "lease"],
     },

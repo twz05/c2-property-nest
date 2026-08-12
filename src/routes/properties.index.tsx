@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { SlidersHorizontal, X } from "lucide-react";
+import { AdvertSlot } from "@/components/site/advert-slot";
 import { EmptyState } from "@/components/site/empty-state";
 import { ListingCard } from "@/components/site/listing-card";
 import { Button } from "@/components/ui/button";
@@ -208,7 +209,9 @@ function PropertiesPage() {
             </div>
           ) : null}
 
-          <div className="mt-6">
+          <AdvertSlot placement="search" className="mb-6 px-0" />
+
+        <div className="mt-6">
             {isLoading ? (
               <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {[0, 1, 2].map((i) => (
