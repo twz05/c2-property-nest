@@ -213,6 +213,16 @@ function Dashboard() {
               </Link>
             </Button>
           ) : null}
+          {isAdmin.data ? (
+            <Button asChild size="sm" variant="outline">
+              <Link to="/admin-directory">
+                <ShieldCheck className="size-4" /> Directory & ads
+              </Link>
+            </Button>
+          ) : null}
+          <Button asChild size="sm" variant="outline">
+            <Link to="/service-profile">Directory profile</Link>
+          </Button>
           <Button asChild size="sm" variant="outline">
             <Link to="/messages">
               <MessageSquare className="size-4" /> Messages
