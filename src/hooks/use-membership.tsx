@@ -73,11 +73,15 @@ const directoryLevels: MembershipLevel[] = [
   "complimentary",
 ];
 
+/**
+ * Listings are now pay-per-listing (£20 one-off) or unlimited on the £89.99
+ * monthly plan, so no plan caps how many listings a member may create.
+ */
 const listingLimits: Partial<Record<MembershipLevel, number | null>> = {
-  seller_professional: 3,
   seller_unlimited: null,
   complimentary: null,
 };
+
 
 export function useMembership(): MembershipAccess {
   const { user } = useAuth();
