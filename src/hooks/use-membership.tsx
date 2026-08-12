@@ -24,6 +24,8 @@ export type MembershipAccess = {
   canEnquire: boolean;
   /** AI Deal Calculator and advanced analysis. */
   canUseDealTools: boolean;
+  /** Create / submit a professional services directory profile. */
+  canListServices: boolean;
   /** Maximum active listings; null means unlimited. */
   listingLimit: number | null;
   expiresAt: string | null;
@@ -58,6 +60,15 @@ const connectLevels: MembershipLevel[] = [
 const proLevels: MembershipLevel[] = [
   "pro_insights",
   "professional",
+  "seller_unlimited",
+  "complimentary",
+];
+
+/** Plans that unlock a professional services directory profile. */
+const directoryLevels: MembershipLevel[] = [
+  "professional_directory",
+  "professional",
+  "pro_insights",
   "seller_unlimited",
   "complimentary",
 ];
@@ -106,6 +117,7 @@ export function useMembership(): MembershipAccess {
     canEnquire: isAdmin || connectLevels.includes(level),
     // Admins always keep the deal tools, including while access is still loading.
     canUseDealTools: isAdmin || loading || proLevels.includes(level),
+    canListServices: isAdmin || directoryLevels.includes(level),
     listingLimit: isAdmin ? null : (listingLimits[level] ?? 1),
     expiresAt,
     label: isAdmin ? "Admin" : (labels[level] ?? "Free"),
