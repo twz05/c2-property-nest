@@ -216,7 +216,7 @@ function PropertyDetail() {
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-border bg-background p-3 lg:hidden">
-        {unlocked ? (
+        {canEnquire && !isOwner ? (
           <Button asChild className="flex-1 min-h-11">
             <a href="#enquire">Enquire</a>
           </Button>
