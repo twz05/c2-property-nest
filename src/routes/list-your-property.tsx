@@ -204,15 +204,33 @@ function ListPropertyPage() {
               </p>
             ) : null}
           </section>
+        ) : draftParam ? (
+          <div className="mt-10 panel p-5">
+            <h2 className="font-display text-xl font-semibold">
+              {resumed.isLoading
+                ? "Loading your draft…"
+                : resumed.data
+                  ? "This listing has already been submitted"
+                  : "Draft not found"}
+            </h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {resumed.data
+                ? "It is with our review team now — you can track it from your dashboard."
+                : "We couldn't find that draft on your account."}
+            </p>
+            <Button asChild className="mt-4">
+              <Link to="/dashboard">Go to dashboard</Link>
+            </Button>
+          </div>
         ) : (
-
           <PropertyForm
             userId={session.data.id}
             createStatus="draft"
             submitLabel="Save draft and choose a package"
-            onSaved={(id) => setPropertyId(id)}
+            onSaved={(id) => setCreatedId(id)}
           />
         )}
+
       </div>
     </>
   );
