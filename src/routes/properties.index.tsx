@@ -88,9 +88,10 @@ function PropertiesPage() {
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[280px_1fr]">
         <aside className="panel h-fit p-5">
-          <p className="flex items-center gap-2 font-display text-sm font-semibold">
+          <h2 className="flex items-center gap-2 font-display text-sm font-semibold">
             <SlidersHorizontal className="size-4" /> Filters
-          </p>
+          </h2>
+
 
           <div className="mt-4 space-y-4">
             <div>
