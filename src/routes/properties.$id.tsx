@@ -125,13 +125,13 @@ function PropertyDetail() {
           </dl>
 
           {property.summary || property.description ? (
-            <section className="mt-6">
-              <h2 className="font-display text-lg font-semibold">Description</h2>
-              <p className="mt-2 whitespace-pre-line text-sm text-muted-foreground">
+            <section className="mt-8">
+              <h2 className="font-display text-xl font-semibold">Description</h2>
+              <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-muted-foreground">
                 {unlocked
                   ? (property.description ?? property.summary)
                   : (property.summary ??
-                    `${(property.description ?? "").slice(0, 220).trimEnd()}…`)}
+                    `${(property.description ?? "").slice(0, 260).trimEnd()}…`)}
               </p>
               {!unlocked ? (
                 <div className="mt-4">
@@ -148,8 +148,8 @@ function PropertyDetail() {
           <AdvertSlot placement="listing" className="mt-8 px-0" />
 
           <section className="mt-8">
-            <h2 className="font-display text-lg font-semibold">Accommodation and features</h2>
-            <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+            <h2 className="font-display text-xl font-semibold">Accommodation and features</h2>
+            <ul className="mt-3 grid gap-2 text-base sm:grid-cols-2">
               {[
                 ["Staff sleeping accommodation", property.staff_accommodation],
                 ["Annex / self-contained space", property.annex],
@@ -160,7 +160,7 @@ function PropertyDetail() {
                 ["EPC available", property.epc_available],
                 ["Planning documents available", property.planning_docs_available],
               ].map(([label, on]) => (
-                <li key={label as string} className="flex justify-between border-b border-border py-1.5">
+                <li key={label as string} className="flex justify-between border-b border-border py-2">
                   <span>{label as string}</span>
                   <span className="text-muted-foreground">{on ? "Yes" : "Not stated"}</span>
                 </li>
@@ -169,8 +169,8 @@ function PropertyDetail() {
           </section>
 
           <section className="mt-8 panel p-5">
-            <h2 className="font-display text-lg font-semibold">C2 and planning</h2>
-            <p className="mt-2 text-sm">
+            <h2 className="font-display text-xl font-semibold">C2 and planning</h2>
+            <p className="mt-3 text-base">
               Declared status: <strong>{property.c2_status.replaceAll("_", " ")}</strong>
               {property.planning_reference
                 ? unlocked
@@ -178,7 +178,7 @@ function PropertyDetail() {
                   : " · Planning reference available to members"
                 : ""}
             </p>
-            <p className="mt-3 text-xs text-muted-foreground">{site.disclaimer}</p>
+            <p className="mt-3 text-sm text-muted-foreground">{site.disclaimer}</p>
           </section>
 
           {grossYield ? (
