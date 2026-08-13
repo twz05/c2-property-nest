@@ -51,7 +51,7 @@ export function PropertyGallery({ images, title, isLoading }: Props) {
         <img
           src={current.url}
           alt={`${title} — photo ${index + 1} of ${count}`}
-          className="size-full object-contain"
+          className="size-full object-cover"
         />
 
         {count > 1 ? (
