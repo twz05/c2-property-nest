@@ -95,9 +95,10 @@ function PropertyDetail() {
             </span>
           </div>
 
-          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+          <h1 className="mt-3 break-words font-display text-3xl font-bold tracking-tight sm:text-4xl">
             {property.title}
           </h1>
+
           <p className="mt-2 flex items-center gap-1.5 text-base text-muted-foreground">
             <MapPin className="size-4" /> {property.town}, {property.outward_postcode}
             {property.local_authority ? ` · ${property.local_authority}` : ""}
