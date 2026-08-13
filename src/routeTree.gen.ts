@@ -16,7 +16,6 @@ import { Route as DealCalculatorRouteImport } from './routes/deal-calculator'
 import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as ListYourPropertyRouteImport } from './routes/list-your-property'
 import { Route as McpRouteImport } from './routes/mcp'
-import { Route as OperatorsRouteImport } from './routes/operators'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
@@ -73,11 +72,6 @@ const ListYourPropertyRoute = ListYourPropertyRouteImport.update({
 const McpRoute = McpRouteImport.update({
   id: '/mcp',
   path: '/mcp',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OperatorsRoute = OperatorsRouteImport.update({
-  id: '/operators',
-  path: '/operators',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -212,7 +206,6 @@ export interface FileRoutesByFullPath {
   '/guides': typeof GuidesRoute
   '/list-your-property': typeof ListYourPropertyRoute
   '/mcp': typeof McpRoute
-  '/operators': typeof OperatorsRoute
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -244,7 +237,6 @@ export interface FileRoutesByTo {
   '/guides': typeof GuidesRoute
   '/list-your-property': typeof ListYourPropertyRoute
   '/mcp': typeof McpRoute
-  '/operators': typeof OperatorsRoute
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -278,7 +270,6 @@ export interface FileRoutesById {
   '/guides': typeof GuidesRoute
   '/list-your-property': typeof ListYourPropertyRoute
   '/mcp': typeof McpRoute
-  '/operators': typeof OperatorsRoute
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -312,7 +303,6 @@ export interface FileRouteTypes {
     | '/guides'
     | '/list-your-property'
     | '/mcp'
-    | '/operators'
     | '/pricing'
     | '/reset-password'
     | '/.mcp/list-tools'
@@ -344,7 +334,6 @@ export interface FileRouteTypes {
     | '/guides'
     | '/list-your-property'
     | '/mcp'
-    | '/operators'
     | '/pricing'
     | '/reset-password'
     | '/.mcp/list-tools'
@@ -377,7 +366,6 @@ export interface FileRouteTypes {
     | '/guides'
     | '/list-your-property'
     | '/mcp'
-    | '/operators'
     | '/pricing'
     | '/reset-password'
     | '/.mcp/list-tools'
@@ -411,7 +399,6 @@ export interface RootRouteChildren {
   GuidesRoute: typeof GuidesRoute
   ListYourPropertyRoute: typeof ListYourPropertyRoute
   McpRoute: typeof McpRoute
-  OperatorsRoute: typeof OperatorsRoute
   PricingRoute: typeof PricingRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
@@ -478,13 +465,6 @@ declare module '@tanstack/react-router' {
       path: '/mcp'
       fullPath: '/mcp'
       preLoaderRoute: typeof McpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/operators': {
-      id: '/operators'
-      path: '/operators'
-      fullPath: '/operators'
-      preLoaderRoute: typeof OperatorsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -684,7 +664,6 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesRoute: GuidesRoute,
   ListYourPropertyRoute: ListYourPropertyRoute,
   McpRoute: McpRoute,
-  OperatorsRoute: OperatorsRoute,
   PricingRoute: PricingRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,

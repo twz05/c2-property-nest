@@ -32,9 +32,29 @@ export const Route = createFileRoute("/pricing")({
 });
 
 type Interval = "monthly" | "yearly";
+type Audience = "investor" | "advertiser" | "professional";
+
+const audiences = [
+  {
+    id: "investor" as const,
+    label: "I'm an investor or operator",
+    blurb: "Search, analyse and enquire on C2 property.",
+  },
+  {
+    id: "advertiser" as const,
+    label: "I'm advertising a property",
+    blurb: "Landlords, deal sourcers and agents listing stock.",
+  },
+  {
+    id: "professional" as const,
+    label: "I'm a professional service",
+    blurb: "Advisers and suppliers to the care-property market.",
+  },
+];
 
 function PricingPage() {
   const [interval, setInterval] = useState<Interval>("monthly");
+  const [audience, setAudience] = useState<Audience>("investor");
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-14">
@@ -73,54 +93,98 @@ function PricingPage() {
         </div>
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center gap-3">
-        <span className="text-sm font-semibold">Show subscription prices:</span>
-        <div className="inline-flex rounded-full border border-border bg-card p-1">
-          {(["monthly", "yearly"] as Interval[]).map((i) => (
+      <div className="mt-10">
+        <p className="text-sm font-semibold">First, tell us who you are:</p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+          {audiences.map((a) => (
             <button
-              key={i}
+              key={a.id}
               type="button"
-              onClick={() => setInterval(i)}
-              className={`rounded-full px-5 py-2 text-sm font-semibold capitalize transition-colors ${
-                interval === i ? "surface-navy" : "text-muted-foreground hover:text-foreground"
+              onClick={() => setAudience(a.id)}
+              className={`rounded-2xl border p-4 text-left transition-colors ${
+                audience === a.id
+                  ? "border-[color:var(--yield)] bg-secondary/60"
+                  : "border-border bg-card hover:border-primary/40"
               }`}
             >
-              {i === "yearly" ? "Billed yearly" : "Billed monthly"}
+              <p className="font-display text-base font-bold">{a.label}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{a.blurb}</p>
             </button>
           ))}
         </div>
       </div>
 
+      {audience !== "advertiser" ? (
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <span className="text-sm font-semibold">Show subscription prices:</span>
+          <div className="inline-flex rounded-full border border-border bg-card p-1">
+            {(["monthly", "yearly"] as Interval[]).map((i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => setInterval(i)}
+                className={`rounded-full px-5 py-2 text-sm font-semibold capitalize transition-colors ${
+                  interval === i ? "surface-navy" : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {i === "yearly" ? "Billed yearly" : "Billed monthly"}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
-      <Section
-        eyebrow="Investors & operators"
-        heading="Find and analyse opportunities"
-        tiers={investorTiers}
-        interval={interval}
-      />
+      {audience === "investor" ? (
+        <>
+          <Section
+            eyebrow="Investors & operators"
+            heading="Find and analyse opportunities"
+            tiers={investorTiers}
+            interval={interval}
+          />
 
-      <div className="mt-10 rounded-xl border border-[color:var(--yield)] bg-secondary/50 p-5">
-        <p className="eyebrow text-[color:var(--yield-foreground)]">Launch offer</p>
-        <p className="mt-1 font-display text-lg font-bold">{foundingOffer.label}</p>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Until {foundingOffer.limit} listings have been approved, advertising a property costs
-          nothing. Standard listing membership applies afterwards.
-        </p>
-      </div>
+          <div className="mt-14 rounded-2xl border border-border bg-card p-6">
+            <h2 className="font-display text-xl font-bold">Register a requirement</h2>
+            <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+              Tell us the region, capacity and rent ceiling you're working to. We'll match it
+              against new listings and off-market stock before it goes public — and approach
+              landlords in your target area on your behalf.
+            </p>
+            <Button asChild className="mt-5">
+              <a href={`mailto:${site.contact.email}`}>Talk to the team</a>
+            </Button>
+          </div>
+        </>
+      ) : null}
 
-      <Section
-        eyebrow="Deal sourcers & landlords"
-        heading="Advertise your opportunities — £20 once, or £89.99 a month for unlimited"
-        tiers={sellerTiers}
-        interval={interval}
-      />
+      {audience === "advertiser" ? (
+        <>
+          <div className="mt-10 rounded-xl border border-[color:var(--yield)] bg-secondary/50 p-5">
+            <p className="eyebrow text-[color:var(--yield-foreground)]">Launch offer</p>
+            <p className="mt-1 font-display text-lg font-bold">{foundingOffer.label}</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Until {foundingOffer.limit} listings have been approved, advertising a property costs
+              nothing. Standard listing membership applies afterwards.
+            </p>
+          </div>
 
-      <Section
-        eyebrow="Professional services"
-        heading="Reach the specialist care-property market"
-        tiers={professionalTiers}
-        interval={interval}
-      />
+          <Section
+            eyebrow="Deal sourcers & landlords"
+            heading="Advertise your opportunities — £20 once, or £89.99 a month for unlimited"
+            tiers={sellerTiers}
+            interval={interval}
+          />
+        </>
+      ) : null}
+
+      {audience === "professional" ? (
+        <Section
+          eyebrow="Professional services"
+          heading="Reach the specialist care-property market"
+          tiers={professionalTiers}
+          interval={interval}
+        />
+      ) : null}
 
       <p className="mt-14 text-xs leading-relaxed text-muted-foreground">
         {site.vatNote} {legal.checkout} All memberships are recurring subscriptions that renew
