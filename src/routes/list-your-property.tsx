@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { useState } from "react";
@@ -8,7 +8,9 @@ import { PaymentTestModeBanner } from "@/components/site/payment-test-mode-banne
 import { Button } from "@/components/ui/button";
 import { billingTerms, foundingOffer, listingPackages } from "@/config/payments";
 import { site } from "@/config/site";
+import { useMembership } from "@/hooks/use-membership";
 import { useStripeCheckout } from "@/hooks/use-stripe-checkout";
+import { draftQuery, submitDraftForReview } from "@/lib/drafts";
 import { foundingStatusQuery } from "@/lib/founding";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -18,6 +20,9 @@ const description =
   "Advertise your house, former care home or development to UK children's home operators and C2 investors. Add unlimited photos to your listing.";
 
 export const Route = createFileRoute("/list-your-property")({
+  validateSearch: (search: Record<string, unknown>): { draft?: string | undefined } => ({
+    draft: typeof search["draft"] === "string" ? search["draft"] : undefined,
+  }),
   head: () => ({
     meta: [
       { title },
@@ -30,9 +35,12 @@ export const Route = createFileRoute("/list-your-property")({
 });
 
 function ListPropertyPage() {
-  const [propertyId, setPropertyId] = useState<string | null>(null);
+  const { draft: draftParam } = Route.useSearch();
+  const [createdId, setCreatedId] = useState<string | null>(null);
   const { openCheckout, isOpen, checkoutElement } = useStripeCheckout();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const membership = useMembership();
 
   const session = useQuery({
     queryKey: ["session-user"],
@@ -40,24 +48,28 @@ function ListPropertyPage() {
   });
 
   const founding = useQuery(foundingStatusQuery());
+  const resumed = useQuery(draftQuery(draftParam));
 
-  const claimFree = useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase.from("properties").update({ status: "pending" }).eq("id", id);
-      if (error) throw error;
-    },
+  // Either a draft just created here, or one resumed from the dashboard /
+  // after an upgrade — so an interrupted submission never loses its data.
+  const propertyId = createdId ?? (resumed.data?.status === "draft" ? resumed.data.id : null);
+  /** Unlimited plans (and admins) can publish a saved draft with no extra payment. */
+  const canSubmitWithoutPayment = membership.listingLimit === null;
+
+  const submitDraft = useMutation({
+    mutationFn: submitDraftForReview,
     onSuccess: () => {
-      toast.success("Listing submitted for review — free under the founding offer.");
+      toast.success("Listing submitted for review.");
+      void queryClient.invalidateQueries({ queryKey: ["founding-slots"] });
       navigate({ to: "/dashboard" });
     },
     onError: (e: Error) =>
-      toast.error(e.message || "The free founding listings have all been claimed."),
+      toast.error(e.message || "This listing needs payment before it can be submitted."),
   });
-
-
-
+  const claimFree = submitDraft;
 
   if (session.isLoading) {
+
     return <p className="mx-auto max-w-3xl px-4 py-16 text-sm text-muted-foreground">Loading…</p>;
   }
 
@@ -99,7 +111,35 @@ function ListPropertyPage() {
 
         {propertyId ? (
           <section className="mt-10">
-            {founding.data?.open ? (
+            {draftParam ? (
+              <p className="mb-6 rounded-lg border border-border bg-secondary/50 px-4 py-3 text-sm">
+                Picking up where you left off:{" "}
+                <span className="font-semibold">{resumed.data?.title}</span> — everything you
+                entered is still saved.
+              </p>
+            ) : null}
+
+            {canSubmitWithoutPayment ? (
+              <div className="rounded-xl border border-primary bg-card p-5 shadow-lg">
+                <span className="inline-flex w-fit rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-primary">
+                  {membership.isAdmin ? "Admin" : `${membership.label} plan`} · included
+                </span>
+                <h2 className="mt-3 font-display text-xl font-semibold">
+                  Submit this listing now
+                </h2>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Your plan includes unlimited listings, so there is nothing more to pay. Submitting
+                  sends this property straight into our review queue.
+                </p>
+                <Button
+                  className="mt-4"
+                  disabled={submitDraft.isPending}
+                  onClick={() => submitDraft.mutate(propertyId)}
+                >
+                  {submitDraft.isPending ? "Submitting…" : "Submit for review"}
+                </Button>
+              </div>
+            ) : founding.data?.open ? (
               <div className="rounded-xl border border-primary bg-card p-5 shadow-lg">
                 <span className="inline-flex w-fit rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-primary">
                   Founding offer · free
@@ -123,8 +163,13 @@ function ListPropertyPage() {
             ) : null}
 
             <h2 className="mt-10 font-display text-xl font-semibold">
-              {founding.data?.open ? "Or pay to list" : "Choose how you want to pay"}
+              {canSubmitWithoutPayment
+                ? "Other listing options"
+                : founding.data?.open
+                  ? "Or pay to list"
+                  : "Choose how you want to pay"}
             </h2>
+
             <p className="mt-2 text-sm text-muted-foreground">
               Your property is saved as a draft. Payment sends it for review. {site.vatNote}
 
@@ -168,10 +213,19 @@ function ListPropertyPage() {
                     <Button
                       className="mt-5"
                       variant={"highlight" in p && p.highlight ? "default" : "outline"}
-                      onClick={() => openCheckout({ priceId: p.priceId, propertyId })}
+                      onClick={() =>
+                        openCheckout({
+                          priceId: p.priceId,
+                          propertyId,
+                          // Carry the draft through checkout so the return page can
+                          // submit it immediately, even if the webhook is delayed.
+                          returnUrl: `${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}&draft=${propertyId}`,
+                        })
+                      }
                     >
                       {recurring ? `Subscribe — ${p.price}/month` : `Pay ${p.price} once`}
                     </Button>
+
                     <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
                       {recurring ? billingTerms.recurring : billingTerms.oneOff}
                     </p>
@@ -192,15 +246,33 @@ function ListPropertyPage() {
               </p>
             ) : null}
           </section>
+        ) : draftParam ? (
+          <div className="mt-10 panel p-5">
+            <h2 className="font-display text-xl font-semibold">
+              {resumed.isLoading
+                ? "Loading your draft…"
+                : resumed.data
+                  ? "This listing has already been submitted"
+                  : "Draft not found"}
+            </h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {resumed.data
+                ? "It is with our review team now — you can track it from your dashboard."
+                : "We couldn't find that draft on your account."}
+            </p>
+            <Button asChild className="mt-4">
+              <Link to="/dashboard">Go to dashboard</Link>
+            </Button>
+          </div>
         ) : (
-
           <PropertyForm
             userId={session.data.id}
             createStatus="draft"
             submitLabel="Save draft and choose a package"
-            onSaved={(id) => setPropertyId(id)}
+            onSaved={(id) => setCreatedId(id)}
           />
         )}
+
       </div>
     </>
   );

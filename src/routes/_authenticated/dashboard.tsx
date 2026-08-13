@@ -283,11 +283,19 @@ function Dashboard() {
                     <span className="rounded-md border border-border bg-secondary px-2 py-1 text-xs font-semibold capitalize">
                       {p.status === "pending" ? "Awaiting review" : p.status.replaceAll("_", " ")}
                     </span>
+                    {p.status === "draft" ? (
+                      <Button asChild size="sm">
+                        <Link to="/list-your-property" search={{ draft: p.id }}>
+                          Finish &amp; publish
+                        </Link>
+                      </Button>
+                    ) : null}
                     <Button asChild size="sm" variant="outline">
                       <Link to="/listings/$id/edit" params={{ id: p.id }}>
                         Edit
                       </Link>
                     </Button>
+
                   </div>
 
                   {p.review_note ? (
