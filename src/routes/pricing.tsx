@@ -186,6 +186,7 @@ function PricingPage() {
             heading="Advertise your opportunities — £20 once, or £89.99 a month for unlimited"
             tiers={sellerTiers}
             interval={interval}
+            onCheckout={startCheckout}
           />
         </>
       ) : null}
@@ -196,8 +197,23 @@ function PricingPage() {
           heading="Reach the specialist care-property market"
           tiers={professionalTiers}
           interval={interval}
+          onCheckout={startCheckout}
         />
       ) : null}
+
+      <div id="pricing-checkout" className="scroll-mt-24">
+        {isOpen ? (
+          <section className="mt-12 rounded-2xl border border-border bg-card p-6">
+            <div className="flex items-center justify-between gap-4">
+              <h2 className="font-display text-xl font-bold">Secure checkout</h2>
+              <Button variant="outline" size="sm" onClick={closeCheckout}>
+                Cancel
+              </Button>
+            </div>
+            {checkoutElement}
+          </section>
+        ) : null}
+      </div>
 
       <p className="mt-14 text-xs leading-relaxed text-muted-foreground">
         {site.vatNote} {legal.checkout} All memberships are recurring subscriptions that renew
@@ -213,11 +229,13 @@ function Section({
   heading,
   tiers,
   interval,
+  onCheckout,
 }: {
   eyebrow: string;
   heading: string;
   tiers: PlanTier[];
   interval: Interval;
+  onCheckout: (priceId: string) => void;
 }) {
   return (
     <section className="mt-14">
@@ -229,7 +247,7 @@ function Section({
         }`}
       >
         {tiers.map((t) => (
-          <TierCard key={t.id} tier={t} interval={interval} />
+          <TierCard key={t.id} tier={t} interval={interval} onCheckout={onCheckout} />
         ))}
       </div>
     </section>
