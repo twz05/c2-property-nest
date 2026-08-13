@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, Lock, RefreshCw, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { useStripeCheckout } from "@/hooks/use-stripe-checkout";
 import {
   annualSaving,
   billingTerms,
@@ -55,6 +56,17 @@ const audiences = [
 function PricingPage() {
   const [interval, setInterval] = useState<Interval>("monthly");
   const [audience, setAudience] = useState<Audience>("investor");
+  const { openCheckout, closeCheckout, isOpen, checkoutElement } = useStripeCheckout();
+
+  const startCheckout = (priceId: string) => {
+    openCheckout({
+      priceId,
+      returnUrl: `${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}`,
+    });
+    requestAnimationFrame(() => {
+      document.getElementById("pricing-checkout")?.scrollIntoView({ behavior: "smooth" });
+    });
+  };
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-14">
@@ -141,6 +153,7 @@ function PricingPage() {
             heading="Find and analyse opportunities"
             tiers={investorTiers}
             interval={interval}
+            onCheckout={startCheckout}
           />
 
           <div className="mt-14 rounded-2xl border border-border bg-card p-6">
@@ -173,6 +186,7 @@ function PricingPage() {
             heading="Advertise your opportunities — £20 once, or £89.99 a month for unlimited"
             tiers={sellerTiers}
             interval={interval}
+            onCheckout={startCheckout}
           />
         </>
       ) : null}
@@ -183,8 +197,23 @@ function PricingPage() {
           heading="Reach the specialist care-property market"
           tiers={professionalTiers}
           interval={interval}
+          onCheckout={startCheckout}
         />
       ) : null}
+
+      <div id="pricing-checkout" className="scroll-mt-24">
+        {isOpen ? (
+          <section className="mt-12 rounded-2xl border border-border bg-card p-6">
+            <div className="flex items-center justify-between gap-4">
+              <h2 className="font-display text-xl font-bold">Secure checkout</h2>
+              <Button variant="outline" size="sm" onClick={closeCheckout}>
+                Cancel
+              </Button>
+            </div>
+            {checkoutElement}
+          </section>
+        ) : null}
+      </div>
 
       <p className="mt-14 text-xs leading-relaxed text-muted-foreground">
         {site.vatNote} {legal.checkout} All memberships are recurring subscriptions that renew
@@ -200,11 +229,13 @@ function Section({
   heading,
   tiers,
   interval,
+  onCheckout,
 }: {
   eyebrow: string;
   heading: string;
   tiers: PlanTier[];
   interval: Interval;
+  onCheckout: (priceId: string) => void;
 }) {
   return (
     <section className="mt-14">
@@ -216,18 +247,31 @@ function Section({
         }`}
       >
         {tiers.map((t) => (
-          <TierCard key={t.id} tier={t} interval={interval} />
+          <TierCard key={t.id} tier={t} interval={interval} onCheckout={onCheckout} />
         ))}
       </div>
     </section>
   );
 }
 
-function TierCard({ tier, interval }: { tier: PlanTier; interval: Interval }) {
+function TierCard({
+  tier,
+  interval,
+  onCheckout,
+}: {
+  tier: PlanTier;
+  interval: Interval;
+  onCheckout: (priceId: string) => void;
+}) {
   const oneOff = tier.billing === "one-off";
   const amount = oneOff ? tier.monthly : interval === "monthly" ? tier.monthly : tier.yearly;
   const saving = oneOff ? 0 : annualSaving(tier);
   const free = amount === 0;
+  const priceId = oneOff
+    ? tier.monthlyPriceId
+    : interval === "monthly"
+      ? tier.monthlyPriceId
+      : tier.yearlyPriceId;
 
   return (
     <div
@@ -306,15 +350,23 @@ function TierCard({ tier, interval }: { tier: PlanTier; interval: Interval }) {
         ))}
       </ul>
 
-      <Button asChild className="mt-6" variant={tier.highlight ? "default" : "outline"}>
-        <Link to={tier.audience === "seller" ? "/list-your-property" : "/auth"}>
-          {free
-            ? "Create a free account"
-            : oneOff
-              ? `Pay ${formatGbp(amount)} per listing`
-              : `Subscribe — ${formatGbp(amount)}/${interval === "monthly" ? "month" : "year"}`}
-        </Link>
-      </Button>
+      {free || !priceId ? (
+        <Button asChild className="mt-6" variant={tier.highlight ? "default" : "outline"}>
+          <Link to="/auth">Create a free account</Link>
+        </Button>
+      ) : oneOff ? (
+        <Button asChild className="mt-6" variant={tier.highlight ? "default" : "outline"}>
+          <Link to="/list-your-property">Pay {formatGbp(amount)} per listing</Link>
+        </Button>
+      ) : (
+        <Button
+          className="mt-6"
+          variant={tier.highlight ? "default" : "outline"}
+          onClick={() => onCheckout(priceId)}
+        >
+          Subscribe — {formatGbp(amount)}/{interval === "monthly" ? "month" : "year"}
+        </Button>
+      )}
     </div>
   );
 }
