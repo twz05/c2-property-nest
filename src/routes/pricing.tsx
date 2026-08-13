@@ -32,9 +32,29 @@ export const Route = createFileRoute("/pricing")({
 });
 
 type Interval = "monthly" | "yearly";
+type Audience = "investor" | "advertiser" | "professional";
+
+const audiences = [
+  {
+    id: "investor" as const,
+    label: "I'm an investor or operator",
+    blurb: "Search, analyse and enquire on C2 property.",
+  },
+  {
+    id: "advertiser" as const,
+    label: "I'm advertising a property",
+    blurb: "Landlords, deal sourcers and agents listing stock.",
+  },
+  {
+    id: "professional" as const,
+    label: "I'm a professional service",
+    blurb: "Advisers and suppliers to the care-property market.",
+  },
+];
 
 function PricingPage() {
   const [interval, setInterval] = useState<Interval>("monthly");
+  const [audience, setAudience] = useState<Audience>("investor");
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-14">
