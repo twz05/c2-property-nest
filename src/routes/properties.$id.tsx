@@ -183,11 +183,11 @@ function PropertyDetail() {
 
           {grossYield ? (
             <section className="mt-6 panel p-5">
-              <h2 className="font-display text-lg font-semibold">Investment summary</h2>
-              <p className="mt-2 text-sm">
+              <h2 className="font-display text-xl font-semibold">Investment summary</h2>
+              <p className="mt-3 text-base">
                 Annual rent {gbp(annualRent!)} · Illustrative gross yield {grossYield.toFixed(1)}%
               </p>
-              <p className="mt-2 text-xs text-muted-foreground">
+              <p className="mt-2 text-sm text-muted-foreground">
                 Illustrative only. Not financial advice.
               </p>
             </section>
@@ -233,10 +233,10 @@ function Fact({
 }) {
   return (
     <div>
-      <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
-        <Icon className="size-3.5" /> {label}
+      <dt className="flex items-center gap-1.5 text-sm text-muted-foreground">
+        <Icon className="size-4" /> {label}
       </dt>
-      <dd className="mt-1 text-sm font-semibold">{value}</dd>
+      <dd className="mt-1 text-base font-semibold">{value}</dd>
     </div>
   );
 }
