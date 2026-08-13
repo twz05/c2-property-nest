@@ -74,13 +74,23 @@ const directoryLevels: MembershipLevel[] = [
 ];
 
 /**
- * Listings are now pay-per-listing (£20 one-off) or unlimited on the £89.99
- * monthly plan, so no plan caps how many listings a member may create.
+ * Listings are pay-per-listing (£20 one-off) or unlimited on the £89.99
+ * monthly plan. The Free plan carries no listing allowance of its own — the
+ * only free listings are the site-wide founding launch slots (see
+ * `@/lib/founding`).
  */
 const listingLimits: Partial<Record<MembershipLevel, number | null>> = {
+  free: 0,
+  starter: 0,
+  connect: 0,
+  pro_insights: 0,
+  professional: 0,
+  professional_directory: 0,
+  seller_professional: 0,
   seller_unlimited: null,
   complimentary: null,
 };
+
 
 
 export function useMembership(): MembershipAccess {

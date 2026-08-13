@@ -19,6 +19,7 @@ import { site } from "@/config/site";
 import { useMembership } from "@/hooks/use-membership";
 import { supabase } from "@/integrations/supabase/client";
 import { getStripeEnvironment } from "@/lib/stripe";
+import { foundingStatusQuery } from "@/lib/founding";
 import { priceLabel } from "@/lib/properties";
 import { createPortalSession } from "@/utils/payments.functions";
 
@@ -36,6 +37,8 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 function Dashboard() {
   const { user } = Route.useRouteContext();
   const navigate = useNavigate();
+
+  const founding = useQuery(foundingStatusQuery());
 
   const profile = useQuery({
     queryKey: ["profile", user.id],
@@ -354,12 +357,15 @@ function Dashboard() {
           <span className="font-semibold">
             {membership.listingLimit === null
               ? "Unlimited listings"
-              : `${listings.data?.length ?? 0} of ${membership.listingLimit} active listings used`}
+              : founding.data?.open
+                ? `Free while our founding offer lasts — ${founding.data.remaining} of ${founding.data.limit} free listings left site-wide`
+                : "£20 per listing, or £89.99 a month for unlimited listings"}
           </span>
           {membership.canViewFullDetails
             ? " · Full listing detail and direct contact unlocked."
             : " · Upgrade to Connect to unlock full listing detail and direct contact."}
         </p>
+
         <div className="mt-4 flex flex-wrap gap-2">
           <Button asChild variant="outline" size="sm">
             <Link to="/pricing">View packages</Link>

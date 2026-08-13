@@ -1,14 +1,17 @@
-import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 import { PropertyForm } from "@/components/site/property-form";
 import { PaymentTestModeBanner } from "@/components/site/payment-test-mode-banner";
 import { Button } from "@/components/ui/button";
 import { billingTerms, foundingOffer, listingPackages } from "@/config/payments";
 import { site } from "@/config/site";
 import { useStripeCheckout } from "@/hooks/use-stripe-checkout";
+import { foundingStatusQuery } from "@/lib/founding";
 import { supabase } from "@/integrations/supabase/client";
+
 
 const title = `List your property for C2 lease or sale | ${site.brand.name}`;
 const description =
@@ -29,11 +32,29 @@ export const Route = createFileRoute("/list-your-property")({
 function ListPropertyPage() {
   const [propertyId, setPropertyId] = useState<string | null>(null);
   const { openCheckout, isOpen, checkoutElement } = useStripeCheckout();
+  const navigate = useNavigate();
 
   const session = useQuery({
     queryKey: ["session-user"],
     queryFn: async () => (await supabase.auth.getUser()).data.user,
   });
+
+  const founding = useQuery(foundingStatusQuery());
+
+  const claimFree = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("properties").update({ status: "pending" }).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Listing submitted for review — free under the founding offer.");
+      navigate({ to: "/dashboard" });
+    },
+    onError: (e: Error) =>
+      toast.error(e.message || "The free founding listings have all been claimed."),
+  });
+
+
 
 
   if (session.isLoading) {
@@ -63,20 +84,50 @@ function ListPropertyPage() {
         <p className="eyebrow text-primary">Landlords · Investors · Agents</p>
         <h1 className="mt-2 text-3xl font-bold sm:text-4xl">List your property</h1>
         <p className="mt-3 text-muted-foreground">
-          Tell us about the property and add your photos, then choose how you want to pay: £20 once
-          for this single listing, or £89.99 a month for unlimited listings. Once paid, your listing
-          goes straight into our review queue.
+          {founding.data?.open
+            ? `We are still in our founding launch, so the first ${foundingOffer.limit} listings on the whole site are free — no card needed. After that it is £20 once per listing, or £89.99 a month for unlimited listings.`
+            : "Tell us about the property and add your photos, then choose how you want to pay: £20 once for this single listing, or £89.99 a month for unlimited listings. Once paid, your listing goes straight into our review queue."}
         </p>
 
         <p className="mt-3 rounded-lg border border-dashed border-border bg-secondary/50 px-4 py-3 text-sm font-semibold">
-          {foundingOffer.label}
+          {founding.data
+            ? founding.data.open
+              ? `${foundingOffer.label} — ${founding.data.remaining} of ${foundingOffer.limit} free listings left`
+              : `All ${foundingOffer.limit} free founding listings have been claimed. Listings are now paid.`
+            : foundingOffer.label}
         </p>
 
         {propertyId ? (
           <section className="mt-10">
-            <h2 className="font-display text-xl font-semibold">Choose how you want to pay</h2>
+            {founding.data?.open ? (
+              <div className="rounded-xl border border-primary bg-card p-5 shadow-lg">
+                <span className="inline-flex w-fit rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-primary">
+                  Founding offer · free
+                </span>
+                <h2 className="mt-3 font-display text-xl font-semibold">
+                  Publish this listing free
+                </h2>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {founding.data.remaining} of the first {foundingOffer.limit} listings on{" "}
+                  {site.brand.name} are still free. No payment and no card required — your listing
+                  goes straight into our review queue.
+                </p>
+                <Button
+                  className="mt-4"
+                  disabled={claimFree.isPending}
+                  onClick={() => claimFree.mutate(propertyId)}
+                >
+                  {claimFree.isPending ? "Submitting…" : "Submit for review — free"}
+                </Button>
+              </div>
+            ) : null}
+
+            <h2 className="mt-10 font-display text-xl font-semibold">
+              {founding.data?.open ? "Or pay to list" : "Choose how you want to pay"}
+            </h2>
             <p className="mt-2 text-sm text-muted-foreground">
               Your property is saved as a draft. Payment sends it for review. {site.vatNote}
+
             </p>
 
             <div className="mt-6 grid gap-5 sm:grid-cols-2">

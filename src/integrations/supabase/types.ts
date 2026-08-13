@@ -739,6 +739,7 @@ export type Database = {
         Args: { _enquiry_id: string; _user_id: string }
         Returns: boolean
       }
+      founding_slots_used: { Args: never; Returns: number }
       has_active_subscription: {
         Args: { check_env?: string; user_uuid: string }
         Returns: boolean
