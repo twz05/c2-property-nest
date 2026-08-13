@@ -26,10 +26,10 @@ export const site = {
    * presented as factual claims. Set a value to "" to show the placeholder text.
    */
   stats: [
-    { label: "Active properties", value: "200+" },
-    { label: "Registered operators", value: "150+" },
-    { label: "Introductions completed", value: "£10m+" },
-    { label: "UK regions covered", value: "Across the UK" },
+    { label: "Active properties", value: "" },
+    { label: "Registered operators", value: "" },
+    { label: "Introductions completed", value: "" },
+    { label: "UK regions covered", value: "" },
   ] as { label: string; value: string }[],
 
   statsPlaceholder: "Nothing added yet",
