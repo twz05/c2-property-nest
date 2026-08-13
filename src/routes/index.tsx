@@ -3,13 +3,11 @@ import { toast } from "sonner";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowRight,
-  BadgeCheck,
   Calculator,
   Info,
   Mail,
   Search,
   ShieldCheck,
-  Sparkles,
   Users,
 } from "lucide-react";
 import { useId, useState } from "react";
