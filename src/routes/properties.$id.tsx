@@ -30,15 +30,17 @@ export const Route = createFileRoute("/properties/$id")({
   },
   head: ({ params, loaderData }) => {
     const p = loaderData?.property;
+    const place = p ? [p.town, p.county].filter(Boolean).join(", ") : "";
     const t = p
-      ? `${p.title} — ${p.location ?? "UK"} | ${site.brand.name}`.slice(0, 65)
+      ? `${p.title}${place ? ` — ${place}` : ""} | ${site.brand.name}`.slice(0, 65)
       : `Property ${params.id} — ${site.brand.name}`;
     const d = p
-      ? `${p.title}${p.location ? ` in ${p.location}` : ""}. ${p.transaction_type === "lease" ? "Available to lease" : "For sale"}${p.bedrooms ? `, ${p.bedrooms} bedrooms` : ""}${p.capacity ? `, ${p.capacity} places` : ""}. ${(p.summary ?? p.description ?? "").replace(/\s+/g, " ").trim()}`.slice(
+      ? `${p.title}${place ? ` in ${place}` : ""}. ${p.transaction === "lease" ? "Available to lease" : "For sale"}${p.bedrooms ? `, ${p.bedrooms} bedrooms` : ""}${p.capacity ? `, ${p.capacity} places` : ""}. ${(p.summary ?? p.description ?? "").replace(/\s+/g, " ").trim()}`.slice(
           0,
           158,
         )
       : site.brand.proposition;
+
     const url = `https://c2propertyconnect.co.uk/properties/${params.id}`;
     return {
       meta: [
