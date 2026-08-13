@@ -61,14 +61,14 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="mx-auto hidden items-center gap-1 lg:flex">
+        <nav className="mx-auto hidden items-center gap-2 lg:flex">
           {nav.map((item) => (
             <Link
               key={item.label}
               to={item.to}
               {...("search" in item ? { search: item.search as never } : {})}
-              className="relative rounded-md px-2.5 py-2 text-[12.5px] font-semibold tracking-[0.03em] whitespace-nowrap text-muted-foreground transition-colors after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-[var(--yield)] after:transition-transform hover:text-foreground hover:after:scale-x-100"
-              activeProps={{ className: "text-foreground after:scale-x-100" }}
+              className="rounded-full border border-border bg-background px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.04em] uppercase whitespace-nowrap text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground aria-[current=page]:border-primary/60 aria-[current=page]:bg-primary/[0.06] aria-[current=page]:text-foreground"
+              activeProps={{ className: "border-primary/60 bg-primary/[0.06] text-foreground" }}
             >
               {item.label}
             </Link>
