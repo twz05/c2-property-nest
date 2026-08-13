@@ -71,13 +71,14 @@ function PropertyDetail() {
 
   const isOwner = Boolean(user && property.owner_id && property.owner_id === user.id);
   const unlocked = membership.canViewFullDetails || isOwner;
+  const canEnquire = membership.canEnquire && !membership.loading;
 
   const annualRent = property.rent_pcm ? Number(property.rent_pcm) * 12 : null;
   const grossYield =
     annualRent && property.price ? (annualRent / Number(property.price)) * 100 : null;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 pb-24 lg:pb-10">
+    <div className="mx-auto w-full max-w-6xl overflow-x-hidden px-4 py-10 pb-24 lg:pb-10">
       <nav className="text-sm text-muted-foreground">
         <Link to="/properties" className="hover:underline">
           Properties
@@ -85,8 +86,9 @@ function PropertyDetail() {
         / <span>{property.town}</span>
       </nav>
 
-      <div className="mt-4 grid gap-8 lg:grid-cols-[1.45fr_1fr]">
-        <div>
+      <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,22rem)]">
+        <div className="min-w-0">
+
           <div className="flex flex-wrap items-center gap-2">
             <StatusBadge status={property.c2_status} />
             <span className="rounded-md border border-border bg-secondary px-2 py-1 text-xs font-semibold">
@@ -94,9 +96,10 @@ function PropertyDetail() {
             </span>
           </div>
 
-          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+          <h1 className="mt-3 break-words font-display text-3xl font-bold tracking-tight sm:text-4xl">
             {property.title}
           </h1>
+
           <p className="mt-2 flex items-center gap-1.5 text-base text-muted-foreground">
             <MapPin className="size-4" /> {property.town}, {property.outward_postcode}
             {property.local_authority ? ` · ${property.local_authority}` : ""}
@@ -194,8 +197,12 @@ function PropertyDetail() {
           ) : null}
         </div>
 
-        <aside className="space-y-4 lg:sticky lg:top-24 lg:h-fit">
-          {unlocked ? (
+        <aside className="min-w-0 space-y-4 lg:sticky lg:top-24 lg:h-fit">
+          {isOwner ? (
+            <div className="panel p-5 text-sm text-muted-foreground">
+              This is your listing. Enquiries from members arrive in your Messages inbox.
+            </div>
+          ) : canEnquire ? (
             <EnquiryForm propertyId={property.id} />
           ) : (
             <UpgradeGate
@@ -205,10 +212,11 @@ function PropertyDetail() {
             />
           )}
         </aside>
+
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-border bg-background p-3 lg:hidden">
-        {unlocked ? (
+        {canEnquire && !isOwner ? (
           <Button asChild className="flex-1 min-h-11">
             <a href="#enquire">Enquire</a>
           </Button>
