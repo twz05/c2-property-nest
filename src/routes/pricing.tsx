@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, Lock, RefreshCw, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { useStripeCheckout } from "@/hooks/use-stripe-checkout";
 import {
   annualSaving,
   billingTerms,
