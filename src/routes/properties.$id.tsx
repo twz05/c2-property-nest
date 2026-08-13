@@ -77,7 +77,7 @@ function PropertyDetail() {
     annualRent && property.price ? (annualRent / Number(property.price)) * 100 : null;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 pb-24 lg:pb-10">
+    <div className="mx-auto w-full max-w-6xl overflow-x-hidden px-4 py-10 pb-24 lg:pb-10">
       <nav className="text-sm text-muted-foreground">
         <Link to="/properties" className="hover:underline">
           Properties
@@ -85,8 +85,9 @@ function PropertyDetail() {
         / <span>{property.town}</span>
       </nav>
 
-      <div className="mt-4 grid gap-8 lg:grid-cols-[1.45fr_1fr]">
-        <div>
+      <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,22rem)]">
+        <div className="min-w-0">
+
           <div className="flex flex-wrap items-center gap-2">
             <StatusBadge status={property.c2_status} />
             <span className="rounded-md border border-border bg-secondary px-2 py-1 text-xs font-semibold">
