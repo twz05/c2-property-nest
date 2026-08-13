@@ -202,6 +202,18 @@ function Home() {
         </form>
       </section>
 
+      {/* New marketplace disclaimer */}
+      {newest.length > 0 && newest.length < 20 ? (
+        <section className="mx-auto mt-10 max-w-7xl px-4">
+          <div className="flex items-start gap-3 rounded-lg border border-[color:var(--yield)]/30 bg-[color:var(--yield)]/10 p-4 text-sm text-[color:var(--yield-foreground)]">
+            <Info className="mt-0.5 size-5 shrink-0" />
+            <p>
+              <strong>We&apos;re building our database.</strong> Properties are being added every
+              day. Please check back soon as more specialist opportunities go live.
+            </p>
+          </div>
+        </section>
+      ) : null}
 
       {/* Featured */}
       <section className="mx-auto max-w-7xl px-4 py-14">
