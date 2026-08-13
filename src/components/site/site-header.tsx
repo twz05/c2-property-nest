@@ -13,7 +13,7 @@ const nav = [
   { to: "/properties", label: "Buy", search: { transaction: "sale" } },
   { to: "/properties", label: "Lease", search: { transaction: "lease" } },
   { to: "/list-your-property", label: "List Property" },
-  { to: "/operators", label: "For Operators" },
+  
   { to: "/services", label: "Services" },
   { to: "/deal-calculator", label: "Deal Calculator" },
   { to: "/guides", label: "Resources" },

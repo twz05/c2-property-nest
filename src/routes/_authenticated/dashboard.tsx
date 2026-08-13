@@ -379,7 +379,7 @@ function Dashboard() {
             <Link to="/pricing">View packages</Link>
           </Button>
           <Button asChild size="sm">
-            <Link to="/operators">
+            <Link to="/pricing">
               {subscription.data ? "Change membership" : "Upgrade membership"}
             </Link>
           </Button>

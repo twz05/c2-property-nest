@@ -16,7 +16,7 @@ const columns = [
   {
     heading: "Members",
     links: [
-      { to: "/operators", label: "For operators", search: undefined },
+      
       { to: "/list-your-property", label: "List a property", search: undefined },
       { to: "/pricing", label: "Membership & pricing", search: undefined },
       { to: "/guides", label: "Guides", search: undefined },
