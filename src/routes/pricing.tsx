@@ -350,15 +350,23 @@ function TierCard({
         ))}
       </ul>
 
-      <Button asChild className="mt-6" variant={tier.highlight ? "default" : "outline"}>
-        <Link to={tier.audience === "seller" ? "/list-your-property" : "/auth"}>
-          {free
-            ? "Create a free account"
-            : oneOff
-              ? `Pay ${formatGbp(amount)} per listing`
-              : `Subscribe — ${formatGbp(amount)}/${interval === "monthly" ? "month" : "year"}`}
-        </Link>
-      </Button>
+      {free || !priceId ? (
+        <Button asChild className="mt-6" variant={tier.highlight ? "default" : "outline"}>
+          <Link to="/auth">Create a free account</Link>
+        </Button>
+      ) : oneOff ? (
+        <Button asChild className="mt-6" variant={tier.highlight ? "default" : "outline"}>
+          <Link to="/list-your-property">Pay {formatGbp(amount)} per listing</Link>
+        </Button>
+      ) : (
+        <Button
+          className="mt-6"
+          variant={tier.highlight ? "default" : "outline"}
+          onClick={() => onCheckout(priceId)}
+        >
+          Subscribe — {formatGbp(amount)}/{interval === "monthly" ? "month" : "year"}
+        </Button>
+      )}
     </div>
   );
 }
