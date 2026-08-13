@@ -71,6 +71,7 @@ function PropertyDetail() {
 
   const isOwner = Boolean(user && property.owner_id && property.owner_id === user.id);
   const unlocked = membership.canViewFullDetails || isOwner;
+  const canEnquire = membership.canEnquire && !membership.loading;
 
   const annualRent = property.rent_pcm ? Number(property.rent_pcm) * 12 : null;
   const grossYield =
