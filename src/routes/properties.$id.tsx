@@ -282,7 +282,7 @@ function EnquiryForm({ propertyId }: { propertyId: string }) {
         mutation.mutate();
       }}
     >
-      <h2 className="font-display text-base font-semibold">Enquire about this property</h2>
+      <h2 className="font-display text-lg font-semibold">Enquire about this property</h2>
       <div className="mt-4 space-y-3">
         {(
           [
@@ -318,12 +318,12 @@ function EnquiryForm({ propertyId }: { propertyId: string }) {
             className="mt-1.5"
           />
         </div>
-        <label className="flex items-start gap-2 text-xs text-muted-foreground">
+        <label className="flex items-start gap-2 text-sm text-muted-foreground">
           <input
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
-            className="mt-0.5"
+            className="mt-1"
             required
           />
           I consent to my details being shared with the advertiser for this enquiry.
