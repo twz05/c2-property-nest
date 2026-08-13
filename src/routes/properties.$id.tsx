@@ -78,32 +78,36 @@ function PropertyDetail() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 pb-24 lg:pb-10">
-      <nav className="text-xs text-muted-foreground">
+      <nav className="text-sm text-muted-foreground">
         <Link to="/properties" className="hover:underline">
           Properties
         </Link>{" "}
         / <span>{property.town}</span>
       </nav>
 
-      <div className="mt-4 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
+      <div className="mt-4 grid gap-8 lg:grid-cols-[1.45fr_1fr]">
         <div>
-          <Gallery propertyId={property.id} title={property.title} />
-
-          <div className="mt-6 flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <StatusBadge status={property.c2_status} />
-            <span className="rounded-md border border-border bg-secondary px-2 py-1 text-[11px] font-semibold">
+            <span className="rounded-md border border-border bg-secondary px-2 py-1 text-xs font-semibold">
               {property.transaction === "lease" ? "To lease" : "For sale"}
             </span>
           </div>
 
-          <h1 className="mt-3 font-display text-2xl font-bold sm:text-3xl">{property.title}</h1>
-          <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
+          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+            {property.title}
+          </h1>
+          <p className="mt-2 flex items-center gap-1.5 text-base text-muted-foreground">
             <MapPin className="size-4" /> {property.town}, {property.outward_postcode}
             {property.local_authority ? ` · ${property.local_authority}` : ""}
           </p>
-          <p className="mt-4 font-display text-2xl font-bold text-primary">
+          <p className="mt-3 font-display text-3xl font-bold text-primary sm:text-4xl">
             {priceLabel(property)}
           </p>
+
+          <div className="mt-5">
+            <Gallery propertyId={property.id} title={property.title} />
+          </div>
 
           <dl className="mt-6 grid grid-cols-2 gap-4 border-y border-border py-5 sm:grid-cols-4">
             <Fact icon={BedDouble} label="Bedrooms" value={String(property.bedrooms)} />
