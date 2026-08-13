@@ -216,7 +216,7 @@ function Home() {
       ) : null}
 
       {/* Featured */}
-      <section className="mx-auto max-w-7xl px-4 py-14">
+      <section className="mx-auto max-w-7xl border-b border-border px-4 py-14">
         <SectionHead
           eyebrow="Featured"
           heading="Featured opportunities"
@@ -246,7 +246,7 @@ function Home() {
       </section>
 
       {/* Latest */}
-      <section className="border-y border-border bg-secondary/40">
+      <section className="border-b border-border bg-secondary/40">
         <div className="mx-auto max-w-7xl px-4 py-14">
           <SectionHead
             eyebrow="Latest"
