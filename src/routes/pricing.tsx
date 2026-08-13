@@ -254,11 +254,24 @@ function Section({
   );
 }
 
-function TierCard({ tier, interval }: { tier: PlanTier; interval: Interval }) {
+function TierCard({
+  tier,
+  interval,
+  onCheckout,
+}: {
+  tier: PlanTier;
+  interval: Interval;
+  onCheckout: (priceId: string) => void;
+}) {
   const oneOff = tier.billing === "one-off";
   const amount = oneOff ? tier.monthly : interval === "monthly" ? tier.monthly : tier.yearly;
   const saving = oneOff ? 0 : annualSaving(tier);
   const free = amount === 0;
+  const priceId = oneOff
+    ? tier.monthlyPriceId
+    : interval === "monthly"
+      ? tier.monthlyPriceId
+      : tier.yearlyPriceId;
 
   return (
     <div
