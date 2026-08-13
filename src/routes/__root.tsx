@@ -112,7 +112,39 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              name: "C2 Property Connect",
+              url: "https://c2propertyconnect.co.uk",
+              logo: "https://c2propertyconnect.co.uk/favicon.png",
+              description:
+                "The UK's specialist marketplace for C2 children's home properties to buy or lease.",
+            },
+            {
+              "@type": "WebSite",
+              name: "C2 Property Connect",
+              url: "https://c2propertyconnect.co.uk",
+              description:
+                "The UK's specialist marketplace for C2 children's home properties to buy or lease.",
+              potentialAction: {
+                "@type": "SearchAction",
+                target:
+                  "https://c2propertyconnect.co.uk/properties?q={search_term_string}",
+                "query-input": "required name=search_term_string",
+              },
+            },
+          ],
+        }),
+      },
+    ],
   }),
+
 
   shellComponent: RootShell,
   component: RootComponent,
