@@ -5,6 +5,7 @@ import {
   ArrowRight,
   BadgeCheck,
   Calculator,
+  Info,
   Mail,
   Search,
   ShieldCheck,
