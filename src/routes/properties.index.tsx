@@ -264,11 +264,12 @@ function Field({
   onChange: (v: string) => void;
   options: [string, string][];
 }) {
+  const id = useId();
   return (
     <div>
-      <Label>{label}</Label>
+      <Label htmlFor={id}>{label}</Label>
       <Select value={value} onValueChange={onChange}>
-        <SelectTrigger className="mt-1.5 w-full capitalize">
+        <SelectTrigger id={id} aria-label={label} className="mt-1.5 w-full capitalize">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
