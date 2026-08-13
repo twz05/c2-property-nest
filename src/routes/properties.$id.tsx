@@ -62,7 +62,17 @@ export const Route = createFileRoute("/properties/$id")({
                 name: p.title,
                 description: d,
                 url,
-                ...(p.location ? { address: { "@type": "PostalAddress", addressLocality: p.location, addressCountry: "GB" } } : {}),
+                ...(place
+                  ? {
+                      address: {
+                        "@type": "PostalAddress",
+                        addressLocality: p.town,
+                        addressRegion: p.county ?? undefined,
+                        addressCountry: "GB",
+                      },
+                    }
+                  : {}),
+
                 ...(p.price
                   ? {
                       offers: {
