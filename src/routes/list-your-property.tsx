@@ -1,14 +1,17 @@
-import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 import { PropertyForm } from "@/components/site/property-form";
 import { PaymentTestModeBanner } from "@/components/site/payment-test-mode-banner";
 import { Button } from "@/components/ui/button";
 import { billingTerms, foundingOffer, listingPackages } from "@/config/payments";
 import { site } from "@/config/site";
 import { useStripeCheckout } from "@/hooks/use-stripe-checkout";
+import { foundingStatusQuery } from "@/lib/founding";
 import { supabase } from "@/integrations/supabase/client";
+
 
 const title = `List your property for C2 lease or sale | ${site.brand.name}`;
 const description =
