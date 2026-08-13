@@ -201,17 +201,6 @@ function Home() {
         </form>
       </section>
 
-      {/* Stats */}
-      <section className="mt-14 border-y border-border bg-secondary/60">
-        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 sm:grid-cols-4">
-          {site.stats.map((s) => (
-            <div key={s.label}>
-              <dt className="text-xs text-muted-foreground">{s.label}</dt>
-              <dd className="font-display text-xl font-bold">{s.value || site.statsPlaceholder}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
 
       {/* Featured */}
       <section className="mx-auto max-w-7xl px-4 py-14">
