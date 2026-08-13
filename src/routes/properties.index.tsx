@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { useId } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { SlidersHorizontal, X } from "lucide-react";
 import { AdvertSlot } from "@/components/site/advert-slot";
@@ -25,7 +26,7 @@ import {
   type TransactionType,
 } from "@/lib/properties";
 
-const title = `Search C2 properties for sale and to lease — ${site.brand.name}`;
+const title = `Search C2 properties | ${site.brand.name}`;
 const description =
   "Filter C2-approved and C2-potential children's home properties across the UK by location, transaction, status, bedrooms and budget.";
 
@@ -88,9 +89,10 @@ function PropertiesPage() {
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[280px_1fr]">
         <aside className="panel h-fit p-5">
-          <p className="flex items-center gap-2 font-display text-sm font-semibold">
+          <h2 className="flex items-center gap-2 font-display text-sm font-semibold">
             <SlidersHorizontal className="size-4" /> Filters
-          </p>
+          </h2>
+
 
           <div className="mt-4 space-y-4">
             <div>
@@ -172,11 +174,15 @@ function PropertiesPage() {
           </div>
         </aside>
 
-        <section>
+        <section aria-labelledby="results-heading">
+          <h2 id="results-heading" className="sr-only">
+            Search results
+          </h2>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-muted-foreground">
               {isLoading ? "Searching…" : `${data?.length ?? 0} properties`}
             </p>
+
             <div className="w-48">
               <Field
                 label="Sort"
@@ -259,11 +265,12 @@ function Field({
   onChange: (v: string) => void;
   options: [string, string][];
 }) {
+  const id = useId();
   return (
     <div>
-      <Label>{label}</Label>
+      <Label htmlFor={id}>{label}</Label>
       <Select value={value} onValueChange={onChange}>
-        <SelectTrigger className="mt-1.5 w-full capitalize">
+        <SelectTrigger id={id} aria-label={label} className="mt-1.5 w-full capitalize">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

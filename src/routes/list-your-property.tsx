@@ -15,7 +15,7 @@ import { foundingStatusQuery } from "@/lib/founding";
 import { supabase } from "@/integrations/supabase/client";
 
 
-const title = `List your property for C2 lease or sale | ${site.brand.name}`;
+const title = `List your C2 property | ${site.brand.name}`;
 const description =
   "Advertise your house, former care home or development to UK children's home operators and C2 investors. Add unlimited photos to your listing.";
 

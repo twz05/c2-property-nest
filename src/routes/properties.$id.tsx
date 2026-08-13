@@ -20,19 +20,79 @@ import { gbp, priceLabel, propertyBySlugQuery } from "@/lib/properties";
 import { propertyImagesQuery } from "@/lib/property-images";
 
 export const Route = createFileRoute("/properties/$id")({
-  head: ({ params }) => {
-    const t = `Property ${params.id} — ${site.brand.name}`;
+  loader: async ({ context, params }) => {
+    try {
+      const property = await context.queryClient.ensureQueryData(propertyBySlugQuery(params.id));
+      return { property };
+    } catch {
+      return { property: null };
+    }
+  },
+  head: ({ params, loaderData }) => {
+    const p = loaderData?.property;
+    const place = p ? [p.town, p.county].filter(Boolean).join(", ") : "";
+    const t = p
+      ? `${p.title}${place ? ` — ${place}` : ""} | ${site.brand.name}`.slice(0, 65)
+      : `Property ${params.id} — ${site.brand.name}`;
+    const d = p
+      ? `${p.title}${place ? ` in ${place}` : ""}. ${p.transaction === "lease" ? "Available to lease" : "For sale"}${p.bedrooms ? `, ${p.bedrooms} bedrooms` : ""}${p.capacity ? `, ${p.capacity} places` : ""}. ${(p.summary ?? p.description ?? "").replace(/\s+/g, " ").trim()}`.slice(
+          0,
+          158,
+        )
+      : site.brand.proposition;
+
+    const url = `https://c2propertyconnect.co.uk/properties/${params.id}`;
     return {
       meta: [
         { title: t },
-        { name: "description", content: site.brand.proposition },
+        { name: "description", content: d },
         { property: "og:title", content: t },
-        { property: "og:description", content: site.brand.proposition },
+        { property: "og:description", content: d },
+        { property: "og:type", content: "product" },
+        { property: "og:url", content: url },
       ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: p
+        ? [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "RealEstateListing",
+                name: p.title,
+                description: d,
+                url,
+                ...(place
+                  ? {
+                      address: {
+                        "@type": "PostalAddress",
+                        addressLocality: p.town,
+                        addressRegion: p.county ?? undefined,
+                        addressCountry: "GB",
+                      },
+                    }
+                  : {}),
+
+                ...(p.price
+                  ? {
+                      offers: {
+                        "@type": "Offer",
+                        price: p.price,
+                        priceCurrency: "GBP",
+                        availability: "https://schema.org/InStock",
+                      },
+                    }
+                  : {}),
+                ...(p.bedrooms ? { numberOfRooms: p.bedrooms } : {}),
+              }),
+            },
+          ]
+        : [],
     };
   },
   component: PropertyDetail,
 });
+
 
 function Gallery({ propertyId, title }: { propertyId: string; title: string }) {
   const images = useQuery(propertyImagesQuery(propertyId));
