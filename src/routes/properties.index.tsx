@@ -173,11 +173,15 @@ function PropertiesPage() {
           </div>
         </aside>
 
-        <section>
+        <section aria-labelledby="results-heading">
+          <h2 id="results-heading" className="sr-only">
+            Search results
+          </h2>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-muted-foreground">
               {isLoading ? "Searching…" : `${data?.length ?? 0} properties`}
             </p>
+
             <div className="w-48">
               <Field
                 label="Sort"
