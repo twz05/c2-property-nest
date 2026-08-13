@@ -350,41 +350,6 @@ function Home() {
         </div>
       </section>
 
-      {/* Membership benefits */}
-      <section className="mx-auto max-w-7xl px-4 py-14">
-        <SectionHead
-          eyebrow="Membership"
-          heading="Membership benefits"
-          action={{ to: "/pricing", label: "Compare all plans" }}
-        />
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[...investorTiers, sellerTiers[1]!].map((t) => (
-            <div key={t.id} className="panel p-5">
-              {t.highlight ? (
-                <p className="eyebrow flex items-center gap-1.5 text-[color:var(--yield-foreground)]">
-                  <Sparkles className="size-3.5" /> Popular
-                </p>
-              ) : null}
-              <h3 className="mt-1 font-display text-base font-bold">{t.name}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{t.tagline}</p>
-              <p className="mt-3 font-display text-2xl font-bold">
-                £{t.monthly}
-                <span className="text-sm font-medium text-muted-foreground">
-                  {t.monthly === 0 ? "" : "/mo"}
-                </span>
-              </p>
-              <ul className="mt-3 space-y-1.5 text-xs text-muted-foreground">
-                {t.features.slice(0, 4).map((f) => (
-                  <li key={f} className="flex gap-2">
-                    <BadgeCheck className="mt-0.5 size-3.5 shrink-0 text-[color:var(--yield)]" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
 
       {/* Newsletter */}
       <section className="border-y border-border bg-secondary/40">
