@@ -113,14 +113,14 @@ function PricingPage() {
               key={a.id}
               type="button"
               onClick={() => setAudience(a.id)}
-              className={`rounded-2xl border p-4 text-left transition-colors ${
+              className={`rounded-full border px-5 py-3 text-left transition-colors ${
                 audience === a.id
-                  ? "border-[color:var(--yield)] bg-secondary/60"
-                  : "border-border bg-card hover:border-primary/40"
+                  ? "border-primary/60 bg-primary/[0.06]"
+                  : "border-border bg-background hover:border-primary/40 hover:bg-secondary/50"
               }`}
             >
-              <p className="font-display text-base font-bold">{a.label}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{a.blurb}</p>
+              <p className="font-display text-sm font-bold">{a.label}</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">{a.blurb}</p>
             </button>
           ))}
         </div>
