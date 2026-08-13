@@ -180,10 +180,19 @@ function ListPropertyPage() {
                     <Button
                       className="mt-5"
                       variant={"highlight" in p && p.highlight ? "default" : "outline"}
-                      onClick={() => openCheckout({ priceId: p.priceId, propertyId })}
+                      onClick={() =>
+                        openCheckout({
+                          priceId: p.priceId,
+                          propertyId,
+                          // Carry the draft through checkout so the return page can
+                          // submit it immediately, even if the webhook is delayed.
+                          returnUrl: `${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}&draft=${propertyId}`,
+                        })
+                      }
                     >
                       {recurring ? `Subscribe — ${p.price}/month` : `Pay ${p.price} once`}
                     </Button>
+
                     <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
                       {recurring ? billingTerms.recurring : billingTerms.oneOff}
                     </p>
