@@ -153,6 +153,7 @@ function PricingPage() {
             heading="Find and analyse opportunities"
             tiers={investorTiers}
             interval={interval}
+            onCheckout={startCheckout}
           />
 
           <div className="mt-14 rounded-2xl border border-border bg-card p-6">
