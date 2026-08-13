@@ -32,11 +32,29 @@ export const Route = createFileRoute("/list-your-property")({
 function ListPropertyPage() {
   const [propertyId, setPropertyId] = useState<string | null>(null);
   const { openCheckout, isOpen, checkoutElement } = useStripeCheckout();
+  const navigate = useNavigate();
 
   const session = useQuery({
     queryKey: ["session-user"],
     queryFn: async () => (await supabase.auth.getUser()).data.user,
   });
+
+  const founding = useQuery(foundingStatusQuery());
+
+  const claimFree = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("properties").update({ status: "pending" }).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Listing submitted for review — free under the founding offer.");
+      navigate({ to: "/dashboard" });
+    },
+    onError: (e: Error) =>
+      toast.error(e.message || "The free founding listings have all been claimed."),
+  });
+
+
 
 
   if (session.isLoading) {
