@@ -56,6 +56,17 @@ const audiences = [
 function PricingPage() {
   const [interval, setInterval] = useState<Interval>("monthly");
   const [audience, setAudience] = useState<Audience>("investor");
+  const { openCheckout, closeCheckout, isOpen, checkoutElement } = useStripeCheckout();
+
+  const startCheckout = (priceId: string) => {
+    openCheckout({
+      priceId,
+      returnUrl: `${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}`,
+    });
+    requestAnimationFrame(() => {
+      document.getElementById("pricing-checkout")?.scrollIntoView({ behavior: "smooth" });
+    });
+  };
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-14">
