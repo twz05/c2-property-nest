@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { useId } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { SlidersHorizontal, X } from "lucide-react";
 import { AdvertSlot } from "@/components/site/advert-slot";
@@ -25,7 +26,7 @@ import {
   type TransactionType,
 } from "@/lib/properties";
 
-const title = `Search C2 properties for sale and to lease — ${site.brand.name}`;
+const title = `Search C2 properties | ${site.brand.name}`;
 const description =
   "Filter C2-approved and C2-potential children's home properties across the UK by location, transaction, status, bedrooms and budget.";
 

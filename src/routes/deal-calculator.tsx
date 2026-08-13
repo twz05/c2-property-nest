@@ -21,7 +21,7 @@ import {
 import { interpretDeal } from "@/lib/deal.functions";
 import { gbp } from "@/lib/properties";
 
-const title = `C2 deal calculator — yields, cashflow & stress tests | ${site.brand.name}`;
+const title = `C2 deal calculator | ${site.brand.name}`;
 const description =
   "Appraise a UK children's home property in seconds: gross and net yield, cash-on-cash return, debt service cover, break-even rent and interest-rate stress tests.";
 

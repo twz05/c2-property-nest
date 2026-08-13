@@ -6,7 +6,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const title = "C2 planning guides for children's home property | C2 Property Exchange";
+const title = `C2 planning guides | ${site.brand.name}`;
 const description =
   "Plain-English guides to C2 use class, change of use for children's homes, what rent a children's home can pay, and how operators assess a property.";
 

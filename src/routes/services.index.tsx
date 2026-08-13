@@ -23,7 +23,7 @@ import {
 } from "@/lib/directory";
 import { ukRegions } from "@/lib/properties";
 
-const title = `Professional services directory | ${site.brand.name}`;
+const title = `Professional services | ${site.brand.name}`;
 const description =
   "Find specialist solicitors, planning consultants, architects, surveyors, brokers and compliance advisers who work with UK children's home and supported-living property.";
 

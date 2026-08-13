@@ -12,7 +12,7 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import { useState } from "react";
+import { useId, useState } from "react";
 import heroImage from "@/assets/hero-property.jpg";
 import { AdvertSlot } from "@/components/site/advert-slot";
 import { EmptyState } from "@/components/site/empty-state";
@@ -37,7 +37,7 @@ import {
 } from "@/lib/newsletter";
 import { c2StatusLabels, propertiesQuery, propertyTypes } from "@/lib/properties";
 
-const title = `${site.brand.name} — Specialist Property Opportunities Across the UK`;
+const title = `C2 Property Connect — UK Children's Home Property`;
 const description =
   "Discover specialist care and supported-housing property, operators, sourcers, landlords and professional services in one UK marketplace.";
 
