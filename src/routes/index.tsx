@@ -25,7 +25,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { investorTiers, sellerTiers } from "@/config/payments";
 import { legal } from "@/config/legal";
 import { site } from "@/config/site";
 import {
