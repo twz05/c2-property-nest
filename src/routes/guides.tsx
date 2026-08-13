@@ -5,6 +5,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { site } from "@/config/site";
+
 
 const title = `C2 planning guides | ${site.brand.name}`;
 const description =
