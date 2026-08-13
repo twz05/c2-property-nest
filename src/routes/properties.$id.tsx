@@ -196,8 +196,12 @@ function PropertyDetail() {
           ) : null}
         </div>
 
-        <aside className="space-y-4 lg:sticky lg:top-24 lg:h-fit">
-          {unlocked ? (
+        <aside className="min-w-0 space-y-4 lg:sticky lg:top-24 lg:h-fit">
+          {isOwner ? (
+            <div className="panel p-5 text-sm text-muted-foreground">
+              This is your listing. Enquiries from members arrive in your Messages inbox.
+            </div>
+          ) : canEnquire ? (
             <EnquiryForm propertyId={property.id} />
           ) : (
             <UpgradeGate
@@ -207,6 +211,7 @@ function PropertyDetail() {
             />
           )}
         </aside>
+
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-border bg-background p-3 lg:hidden">
