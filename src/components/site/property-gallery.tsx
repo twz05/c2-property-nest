@@ -31,12 +31,12 @@ export function PropertyGallery({ images, title, isLoading }: Props) {
   }, [fullscreen, go]);
 
   if (isLoading) {
-    return <div className="panel aspect-[16/10] animate-pulse bg-secondary/60" />;
+    return <div className="panel aspect-[4/3] md:aspect-[3/2] animate-pulse bg-secondary/60" />;
   }
 
   if (count === 0) {
     return (
-      <div className="panel flex aspect-[16/10] flex-col items-center justify-center gap-2 bg-secondary text-muted-foreground">
+      <div className="panel flex aspect-[4/3] md:aspect-[3/2] flex-col items-center justify-center gap-2 bg-secondary text-muted-foreground">
         <ImageOff className="size-7" />
         <span className="text-sm">No photos added yet</span>
       </div>
@@ -47,7 +47,7 @@ export function PropertyGallery({ images, title, isLoading }: Props) {
 
   return (
     <div>
-      <div className="panel relative aspect-[16/10] overflow-hidden bg-secondary">
+      <div className="panel relative aspect-[4/3] md:aspect-[3/2] max-h-[55vh] overflow-hidden bg-secondary">
         <img
           src={current.url}
           alt={`${title} — photo ${index + 1} of ${count}`}

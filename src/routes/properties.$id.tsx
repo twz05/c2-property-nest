@@ -78,32 +78,36 @@ function PropertyDetail() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 pb-24 lg:pb-10">
-      <nav className="text-xs text-muted-foreground">
+      <nav className="text-sm text-muted-foreground">
         <Link to="/properties" className="hover:underline">
           Properties
         </Link>{" "}
         / <span>{property.town}</span>
       </nav>
 
-      <div className="mt-4 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
+      <div className="mt-4 grid gap-8 lg:grid-cols-[1.45fr_1fr]">
         <div>
-          <Gallery propertyId={property.id} title={property.title} />
-
-          <div className="mt-6 flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <StatusBadge status={property.c2_status} />
-            <span className="rounded-md border border-border bg-secondary px-2 py-1 text-[11px] font-semibold">
+            <span className="rounded-md border border-border bg-secondary px-2 py-1 text-xs font-semibold">
               {property.transaction === "lease" ? "To lease" : "For sale"}
             </span>
           </div>
 
-          <h1 className="mt-3 font-display text-2xl font-bold sm:text-3xl">{property.title}</h1>
-          <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
+          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+            {property.title}
+          </h1>
+          <p className="mt-2 flex items-center gap-1.5 text-base text-muted-foreground">
             <MapPin className="size-4" /> {property.town}, {property.outward_postcode}
             {property.local_authority ? ` · ${property.local_authority}` : ""}
           </p>
-          <p className="mt-4 font-display text-2xl font-bold text-primary">
+          <p className="mt-3 font-display text-3xl font-bold text-primary sm:text-4xl">
             {priceLabel(property)}
           </p>
+
+          <div className="mt-5">
+            <Gallery propertyId={property.id} title={property.title} />
+          </div>
 
           <dl className="mt-6 grid grid-cols-2 gap-4 border-y border-border py-5 sm:grid-cols-4">
             <Fact icon={BedDouble} label="Bedrooms" value={String(property.bedrooms)} />
@@ -121,13 +125,13 @@ function PropertyDetail() {
           </dl>
 
           {property.summary || property.description ? (
-            <section className="mt-6">
-              <h2 className="font-display text-lg font-semibold">Description</h2>
-              <p className="mt-2 whitespace-pre-line text-sm text-muted-foreground">
+            <section className="mt-8">
+              <h2 className="font-display text-xl font-semibold">Description</h2>
+              <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-muted-foreground">
                 {unlocked
                   ? (property.description ?? property.summary)
                   : (property.summary ??
-                    `${(property.description ?? "").slice(0, 220).trimEnd()}…`)}
+                    `${(property.description ?? "").slice(0, 260).trimEnd()}…`)}
               </p>
               {!unlocked ? (
                 <div className="mt-4">
@@ -144,8 +148,8 @@ function PropertyDetail() {
           <AdvertSlot placement="listing" className="mt-8 px-0" />
 
           <section className="mt-8">
-            <h2 className="font-display text-lg font-semibold">Accommodation and features</h2>
-            <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+            <h2 className="font-display text-xl font-semibold">Accommodation and features</h2>
+            <ul className="mt-3 grid gap-2 text-base sm:grid-cols-2">
               {[
                 ["Staff sleeping accommodation", property.staff_accommodation],
                 ["Annex / self-contained space", property.annex],
@@ -156,7 +160,7 @@ function PropertyDetail() {
                 ["EPC available", property.epc_available],
                 ["Planning documents available", property.planning_docs_available],
               ].map(([label, on]) => (
-                <li key={label as string} className="flex justify-between border-b border-border py-1.5">
+                <li key={label as string} className="flex justify-between border-b border-border py-2">
                   <span>{label as string}</span>
                   <span className="text-muted-foreground">{on ? "Yes" : "Not stated"}</span>
                 </li>
@@ -165,8 +169,8 @@ function PropertyDetail() {
           </section>
 
           <section className="mt-8 panel p-5">
-            <h2 className="font-display text-lg font-semibold">C2 and planning</h2>
-            <p className="mt-2 text-sm">
+            <h2 className="font-display text-xl font-semibold">C2 and planning</h2>
+            <p className="mt-3 text-base">
               Declared status: <strong>{property.c2_status.replaceAll("_", " ")}</strong>
               {property.planning_reference
                 ? unlocked
@@ -174,16 +178,16 @@ function PropertyDetail() {
                   : " · Planning reference available to members"
                 : ""}
             </p>
-            <p className="mt-3 text-xs text-muted-foreground">{site.disclaimer}</p>
+            <p className="mt-3 text-sm text-muted-foreground">{site.disclaimer}</p>
           </section>
 
           {grossYield ? (
             <section className="mt-6 panel p-5">
-              <h2 className="font-display text-lg font-semibold">Investment summary</h2>
-              <p className="mt-2 text-sm">
+              <h2 className="font-display text-xl font-semibold">Investment summary</h2>
+              <p className="mt-3 text-base">
                 Annual rent {gbp(annualRent!)} · Illustrative gross yield {grossYield.toFixed(1)}%
               </p>
-              <p className="mt-2 text-xs text-muted-foreground">
+              <p className="mt-2 text-sm text-muted-foreground">
                 Illustrative only. Not financial advice.
               </p>
             </section>
@@ -229,10 +233,10 @@ function Fact({
 }) {
   return (
     <div>
-      <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
-        <Icon className="size-3.5" /> {label}
+      <dt className="flex items-center gap-1.5 text-sm text-muted-foreground">
+        <Icon className="size-4" /> {label}
       </dt>
-      <dd className="mt-1 text-sm font-semibold">{value}</dd>
+      <dd className="mt-1 text-base font-semibold">{value}</dd>
     </div>
   );
 }
@@ -278,7 +282,7 @@ function EnquiryForm({ propertyId }: { propertyId: string }) {
         mutation.mutate();
       }}
     >
-      <h2 className="font-display text-base font-semibold">Enquire about this property</h2>
+      <h2 className="font-display text-lg font-semibold">Enquire about this property</h2>
       <div className="mt-4 space-y-3">
         {(
           [
@@ -314,12 +318,12 @@ function EnquiryForm({ propertyId }: { propertyId: string }) {
             className="mt-1.5"
           />
         </div>
-        <label className="flex items-start gap-2 text-xs text-muted-foreground">
+        <label className="flex items-start gap-2 text-sm text-muted-foreground">
           <input
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
-            className="mt-0.5"
+            className="mt-1"
             required
           />
           I consent to my details being shared with the advertiser for this enquiry.
