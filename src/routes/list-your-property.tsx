@@ -111,7 +111,35 @@ function ListPropertyPage() {
 
         {propertyId ? (
           <section className="mt-10">
-            {founding.data?.open ? (
+            {draftParam ? (
+              <p className="mb-6 rounded-lg border border-border bg-secondary/50 px-4 py-3 text-sm">
+                Picking up where you left off:{" "}
+                <span className="font-semibold">{resumed.data?.title}</span> — everything you
+                entered is still saved.
+              </p>
+            ) : null}
+
+            {canSubmitWithoutPayment ? (
+              <div className="rounded-xl border border-primary bg-card p-5 shadow-lg">
+                <span className="inline-flex w-fit rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-primary">
+                  {membership.isAdmin ? "Admin" : `${membership.label} plan`} · included
+                </span>
+                <h2 className="mt-3 font-display text-xl font-semibold">
+                  Submit this listing now
+                </h2>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Your plan includes unlimited listings, so there is nothing more to pay. Submitting
+                  sends this property straight into our review queue.
+                </p>
+                <Button
+                  className="mt-4"
+                  disabled={submitDraft.isPending}
+                  onClick={() => submitDraft.mutate(propertyId)}
+                >
+                  {submitDraft.isPending ? "Submitting…" : "Submit for review"}
+                </Button>
+              </div>
+            ) : founding.data?.open ? (
               <div className="rounded-xl border border-primary bg-card p-5 shadow-lg">
                 <span className="inline-flex w-fit rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-primary">
                   Founding offer · free
@@ -135,8 +163,13 @@ function ListPropertyPage() {
             ) : null}
 
             <h2 className="mt-10 font-display text-xl font-semibold">
-              {founding.data?.open ? "Or pay to list" : "Choose how you want to pay"}
+              {canSubmitWithoutPayment
+                ? "Other listing options"
+                : founding.data?.open
+                  ? "Or pay to list"
+                  : "Choose how you want to pay"}
             </h2>
+
             <p className="mt-2 text-sm text-muted-foreground">
               Your property is saved as a draft. Payment sends it for review. {site.vatNote}
 
