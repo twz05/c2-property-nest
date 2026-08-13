@@ -19,6 +19,7 @@ import { site } from "@/config/site";
 import { useMembership } from "@/hooks/use-membership";
 import { supabase } from "@/integrations/supabase/client";
 import { getStripeEnvironment } from "@/lib/stripe";
+import { foundingStatusQuery } from "@/lib/founding";
 import { priceLabel } from "@/lib/properties";
 import { createPortalSession } from "@/utils/payments.functions";
 
@@ -36,6 +37,8 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 function Dashboard() {
   const { user } = Route.useRouteContext();
   const navigate = useNavigate();
+
+  const founding = useQuery(foundingStatusQuery());
 
   const profile = useQuery({
     queryKey: ["profile", user.id],
