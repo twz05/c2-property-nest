@@ -17,6 +17,7 @@ import {
 import { site } from "@/config/site";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
+import { notifyListingSubmitted } from "@/lib/notifications.functions";
 import { c2StatusLabels, propertyTypes, type PropertyRow, ukRegions } from "@/lib/properties";
 import { PROPERTY_IMAGE_BUCKET, propertyImagesQuery, uploadPropertyImages } from "@/lib/property-images";
 
@@ -214,6 +215,12 @@ export function PropertyForm({
           .single();
         if (error) throw error;
         propertyId = data.id;
+        // Tell the C2 inbox a new listing needs verifying (never blocks the save).
+        try {
+          await notifyListingSubmitted({ data: { propertyId } });
+        } catch (notifyError) {
+          console.error("Listing notification failed", notifyError);
+        }
       }
 
       if (files.length > 0) {
