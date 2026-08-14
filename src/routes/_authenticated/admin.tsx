@@ -31,12 +31,33 @@ type Member = {
   created_at: string;
 };
 
-const MEMBERSHIPS = [
-  { value: "free", label: "Free" },
-  { value: "starter", label: "Starter (£49/mo)" },
-  { value: "professional", label: "Professional (£149/mo)" },
-  { value: "complimentary", label: "Complimentary (free membership)" },
+/**
+ * Current live plans. Anything an admin sets here is granted free of charge —
+ * "Complimentary" entries are the same access with no payment attached.
+ */
+const MEMBERSHIPS: { value: string; label: string }[] = [
+  { value: "free", label: "Free — browse only, no listings" },
+  { value: "connect", label: "Connect — £29/mo (free when set here)" },
+  { value: "pro_insights", label: "Pro Insights — £49/mo (free when set here)" },
+  { value: "seller_unlimited", label: "Unlimited Listings — £89.99/mo (free when set here)" },
+  {
+    value: "professional_directory",
+    label: "Professional Directory — £49/mo (free when set here)",
+  },
+  { value: "complimentary", label: "Complimentary — full access, unlimited listings" },
 ];
+
+const MEMBERSHIP_LABELS: Record<string, string> = {
+  free: "Free",
+  starter: "Starter (legacy)",
+  connect: "Connect",
+  professional: "Professional (legacy)",
+  pro_insights: "Pro Insights",
+  seller_professional: "Seller Professional (legacy)",
+  seller_unlimited: "Unlimited Listings",
+  professional_directory: "Professional Directory",
+  complimentary: "Complimentary",
+};
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -79,16 +100,24 @@ function AdminPage() {
 
   const updateMembership = useMutation({
     mutationFn: async ({ id, membership }: { id: string; membership: string }) => {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("profiles")
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        .update({ membership } as any)
-        .eq("id", id);
+        .update({ membership, membership_expires_at: null } as any)
+        .eq("id", id)
+        .select("id, membership")
+        .maybeSingle();
       if (error) throw error;
+      // A silent no-op (no row returned) means the change did not persist.
+      if (!data || data.membership !== membership) {
+        throw new Error("Membership did not save — the change was rejected.");
+      }
+      return data;
     },
     onSuccess: () => {
       toast.success("Membership updated");
       void queryClient.invalidateQueries({ queryKey: ["admin-members"] });
+      void queryClient.invalidateQueries({ queryKey: ["membership"] });
     },
     onError: (error: Error) => toast.error(error.message),
   });
@@ -191,6 +220,11 @@ function AdminPage() {
                           {p.label}
                         </SelectItem>
                       ))}
+                      {MEMBERSHIPS.every((p) => p.value !== m.membership) ? (
+                        <SelectItem value={m.membership}>
+                          {MEMBERSHIP_LABELS[m.membership] ?? m.membership}
+                        </SelectItem>
+                      ) : null}
                     </SelectContent>
                   </Select>
                 </td>
