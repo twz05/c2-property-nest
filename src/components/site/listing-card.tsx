@@ -2,19 +2,24 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Bath, BedDouble, ImageOff, MapPin, Users } from "lucide-react";
 import { StatusBadge } from "@/components/site/status-badge";
+import { useAuth } from "@/hooks/use-auth";
 import { priceLabel, type PropertyRow } from "@/lib/properties";
 import { propertyImagesQuery } from "@/lib/property-images";
 
 export function ListingCard({ property }: { property: PropertyRow }) {
   const images = useQuery(propertyImagesQuery(property.id));
+  const { user } = useAuth();
   const cover = property.cover_image_url ?? images.data?.[0]?.url ?? null;
   const photoCount = images.data?.length ?? 0;
+
+  const linkProps = user
+    ? ({ to: "/properties/$id", params: { id: property.slug } } as const)
+    : ({ to: "/auth", search: { next: `/properties/${property.slug}` } } as const);
 
   return (
     <article className="panel group overflow-hidden transition-shadow hover:shadow-md">
       <Link
-        to="/properties/$id"
-        params={{ id: property.slug }}
+        {...linkProps}
         className="block focus-visible:outline-2 focus-visible:outline-ring"
       >
         <div className="relative aspect-[4/3] bg-secondary">
