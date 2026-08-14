@@ -100,7 +100,7 @@ function AdminPage() {
 
   const updateMembership = useMutation({
     mutationFn: async ({ id, membership }: { id: string; membership: string }) => {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("profiles")
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         .update({ membership, membership_expires_at: null } as any)
