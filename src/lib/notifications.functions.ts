@@ -24,15 +24,20 @@ export const notifyListingSubmitted = createServerFn({ method: "POST" })
       .maybeSingle();
     if (!property) return { sent: false };
 
-    const { data: owner } = await supabase
+    const { data: profile } = await supabase
       .from("profiles")
-      .select("first_name, last_name, email")
+      .select("first_name, last_name, full_name")
       .eq("id", userId)
       .maybeSingle();
+    const owner = {
+      first_name: profile?.first_name ?? profile?.full_name ?? null,
+      last_name: profile?.last_name ?? null,
+      email: (context.claims as { email?: string } | undefined)?.email ?? null,
+    };
 
     const { notifyAdminNewListing } = await import("@/lib/notifications.server");
     try {
-      await notifyAdminNewListing(property as any, owner as any);
+      await notifyAdminNewListing(property as any, owner);
       return { sent: true };
     } catch (error) {
       console.error("Failed to send new-listing notification", error);
