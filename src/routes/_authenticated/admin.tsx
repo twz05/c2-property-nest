@@ -220,6 +220,11 @@ function AdminPage() {
                           {p.label}
                         </SelectItem>
                       ))}
+                      {MEMBERSHIPS.every((p) => p.value !== m.membership) ? (
+                        <SelectItem value={m.membership}>
+                          {MEMBERSHIP_LABELS[m.membership] ?? m.membership}
+                        </SelectItem>
+                      ) : null}
                     </SelectContent>
                   </Select>
                 </td>
