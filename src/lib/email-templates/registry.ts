@@ -1,4 +1,6 @@
 import type { ComponentType } from 'react'
+import { template as adminNewListing } from './admin-new-listing'
+import { template as adminNewSubscription } from './admin-new-subscription'
 
 export interface TemplateEntry {
   component: ComponentType<any>
