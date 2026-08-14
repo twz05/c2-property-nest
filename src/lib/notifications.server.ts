@@ -1,0 +1,84 @@
+import { sendTemplateEmail } from "@/lib/email-templates/send-email";
+
+const SITE_URL = "https://www.c2propertyconnect.co.uk";
+
+const money = (value: number | null | undefined, suffix = "") =>
+  typeof value === "number" && value > 0
+    ? `£${value.toLocaleString("en-GB")}${suffix}`
+    : null;
+
+type PropertyRecord = {
+  id: string;
+  slug: string | null;
+  title: string | null;
+  town: string | null;
+  county: string | null;
+  region: string | null;
+  transaction: string | null;
+  status: string | null;
+  price: number | null;
+  rent_pcm: number | null;
+};
+
+type OwnerRecord = {
+  first_name?: string | null;
+  last_name?: string | null;
+  email?: string | null;
+} | null;
+
+/** Emails the C2 inbox when a new listing is submitted for verification. */
+export async function notifyAdminNewListing(
+  property: PropertyRecord,
+  owner: OwnerRecord,
+) {
+  const location =
+    [property.town, property.county ?? property.region].filter(Boolean).join(", ") ||
+    "Location not provided";
+  const price =
+    property.transaction === "lease"
+      ? money(property.rent_pcm, " pcm")
+      : money(property.price);
+
+  return sendTemplateEmail("admin-new-listing", "contact@c2propertyconnect.co.uk", {
+    idempotencyKey: `admin-new-listing-${property.id}`,
+    templateData: {
+      title: property.title ?? "Untitled property",
+      location,
+      transaction: property.transaction ?? "sale",
+      price: price ?? "Not provided",
+      status: property.status ?? "pending",
+      ownerName:
+        [owner?.first_name, owner?.last_name].filter(Boolean).join(" ") || "Unknown",
+      ownerEmail: owner?.email ?? "Unknown",
+      url: `${SITE_URL}/properties/${property.slug ?? property.id}`,
+    },
+  });
+}
+
+/** Emails the C2 inbox when someone starts a paid subscription. */
+export async function notifyAdminNewSubscription(input: {
+  subscriptionId: string;
+  planName: string;
+  amount: string;
+  interval: string;
+  status: string;
+  customerName: string;
+  customerEmail: string;
+}) {
+  return sendTemplateEmail(
+    "admin-new-subscription",
+    "contact@c2propertyconnect.co.uk",
+    {
+      idempotencyKey: `admin-new-subscription-${input.subscriptionId}`,
+      templateData: {
+        planName: input.planName,
+        amount: input.amount,
+        interval: input.interval,
+        status: input.status,
+        customerName: input.customerName,
+        customerEmail: input.customerEmail,
+        url: `${SITE_URL}/dashboard/admin`,
+      },
+    },
+  );
+}
