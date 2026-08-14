@@ -7,8 +7,12 @@ import { useAuth } from "@/hooks/use-auth";
 /** Routes anyone can view without an account. */
 const PUBLIC_PREFIXES = ["/auth", "/reset-password", "/legal", "/.lovable", "/.mcp", "/mcp", "/.well-known"];
 
+/** Routes public at this exact path only (children stay gated). */
+const PUBLIC_EXACT = ["/properties"];
+
 function isPublicPath(pathname: string) {
   if (pathname === "/") return true;
+  if (PUBLIC_EXACT.includes(pathname)) return true;
   return PUBLIC_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
