@@ -79,7 +79,7 @@ async function handleListingPayment(session: any, env: StripeEnv) {
     .eq("id", propertyId);
 }
 
-async function upsertSubscription(subscription: any, env: StripeEnv) {
+async function upsertSubscription(subscription: any, env: StripeEnv, isNew = false) {
   const userId = subscription.metadata?.userId;
   if (!userId) return;
 
@@ -111,6 +111,35 @@ async function upsertSubscription(subscription: any, env: StripeEnv) {
 
   const active = ["active", "trialing", "past_due"].includes(subscription.status);
   const plan = membershipByPriceId[priceId];
+
+  if (isNew && active) {
+    try {
+      const { data: user } = await supabase.auth.admin.getUserById(userId);
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("first_name, last_name, full_name")
+        .eq("id", userId)
+        .maybeSingle();
+      const amount = item?.price?.unit_amount
+        ? `£${(item.price.unit_amount / 100).toFixed(2)}`
+        : "Not provided";
+      const { notifyAdminNewSubscription } = await import("@/lib/notifications.server");
+      await notifyAdminNewSubscription({
+        subscriptionId: subscription.id,
+        planName: plan ?? priceId,
+        amount,
+        interval: item?.price?.recurring?.interval ?? "month",
+        status: subscription.status,
+        customerName:
+          [profile?.first_name, profile?.last_name].filter(Boolean).join(" ") ||
+          profile?.full_name ||
+          "Unknown",
+        customerEmail: user?.user?.email ?? "Unknown",
+      });
+    } catch (e) {
+      console.error("Subscription notification failed", e);
+    }
+  }
   if (plan) {
     await supabase
       .from("profiles")
@@ -141,6 +170,8 @@ async function handleWebhook(req: Request, env: StripeEnv) {
 
   switch (event.type) {
     case "customer.subscription.created":
+      await upsertSubscription(event.data.object, env, true);
+      break;
     case "customer.subscription.updated":
       await upsertSubscription(event.data.object, env);
       break;
