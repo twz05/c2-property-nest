@@ -31,12 +31,44 @@ type Member = {
   created_at: string;
 };
 
-const MEMBERSHIPS = [
-  { value: "free", label: "Free" },
-  { value: "starter", label: "Starter (£49/mo)" },
-  { value: "professional", label: "Professional (£149/mo)" },
-  { value: "complimentary", label: "Complimentary (free membership)" },
+/**
+ * Current live plans. Anything an admin sets here is granted free of charge —
+ * "Complimentary" entries are the same access with no payment attached.
+ */
+const MEMBERSHIP_GROUPS: { label: string; options: { value: string; label: string }[] }[] = [
+  {
+    label: "Paid plans",
+    options: [
+      { value: "free", label: "Free (browse only, no listings)" },
+      { value: "connect", label: "Connect — £29/mo" },
+      { value: "pro_insights", label: "Pro Insights — £49/mo" },
+      { value: "seller_unlimited", label: "Unlimited Listings — £89.99/mo" },
+      { value: "professional_directory", label: "Professional Directory — £49/mo" },
+    ],
+  },
+  {
+    label: "Complimentary grants (no charge)",
+    options: [
+      { value: "complimentary", label: "Complimentary — full access, unlimited listings" },
+      { value: "connect", label: "Complimentary Connect" },
+      { value: "pro_insights", label: "Complimentary Pro Insights" },
+      { value: "seller_unlimited", label: "Complimentary Unlimited Listings" },
+      { value: "professional_directory", label: "Complimentary Professional Directory" },
+    ],
+  },
 ];
+
+const MEMBERSHIP_LABELS: Record<string, string> = {
+  free: "Free",
+  starter: "Starter (legacy)",
+  connect: "Connect",
+  professional: "Professional (legacy)",
+  pro_insights: "Pro Insights",
+  seller_professional: "Seller Professional (legacy)",
+  seller_unlimited: "Unlimited Listings",
+  professional_directory: "Professional Directory",
+  complimentary: "Complimentary",
+};
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
