@@ -103,13 +103,21 @@ function AdminPage() {
       const { error } = await supabase
         .from("profiles")
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        .update({ membership } as any)
-        .eq("id", id);
+        .update({ membership, membership_expires_at: null } as any)
+        .eq("id", id)
+        .select("id, membership")
+        .maybeSingle();
       if (error) throw error;
+      // A silent no-op (no row returned) means the change did not persist.
+      if (!data || data.membership !== membership) {
+        throw new Error("Membership did not save — the change was rejected.");
+      }
+      return data;
     },
     onSuccess: () => {
       toast.success("Membership updated");
       void queryClient.invalidateQueries({ queryKey: ["admin-members"] });
+      void queryClient.invalidateQueries({ queryKey: ["membership"] });
     },
     onError: (error: Error) => toast.error(error.message),
   });
