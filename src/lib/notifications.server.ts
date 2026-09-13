@@ -82,3 +82,52 @@ export async function notifyAdminNewSubscription(input: {
     },
   );
 }
+
+type RequestRecord = {
+  id: string;
+  headline: string | null;
+  transaction: string | null;
+  region: string | null;
+  areas: string | null;
+  property_type: string | null;
+  bedrooms_min: number | null;
+  capacity_min: number | null;
+  budget_max: number | null;
+  details: string | null;
+};
+
+/** Emails the C2 inbox when a member posts a wanted request. */
+export async function notifyAdminNewRequest(
+  request: RequestRecord,
+  member: OwnerRecord,
+) {
+  const size =
+    [
+      request.bedrooms_min ? `From ${request.bedrooms_min} bedrooms` : null,
+      request.capacity_min ? `capacity ${request.capacity_min}+` : null,
+    ]
+      .filter(Boolean)
+      .join(" · ") || "Not specified";
+
+  return sendTemplateEmail("admin-new-request", "contact@c2propertyconnect.co.uk", {
+    idempotencyKey: `admin-new-request-${request.id}`,
+    templateData: {
+      headline: request.headline ?? "Property request",
+      transaction: request.transaction ?? "sale",
+      location:
+        [request.areas, request.region].filter(Boolean).join(" — ") || "Not provided",
+      propertyType: request.property_type ?? "Any",
+      requirements: size,
+      budget:
+        money(
+          request.budget_max,
+          request.transaction === "lease" ? " pcm" : "",
+        ) ?? "Not provided",
+      details: request.details ?? "",
+      memberName:
+        [member?.first_name, member?.last_name].filter(Boolean).join(" ") || "Unknown",
+      memberEmail: member?.email ?? "Unknown",
+      url: `${SITE_URL}/wanted`,
+    },
+  });
+}
