@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import { template as adminNewListing } from './admin-new-listing'
+import { template as adminNewRequest } from './admin-new-request'
 import { template as adminNewSubscription } from './admin-new-subscription'
 
 export interface TemplateEntry {
@@ -21,5 +22,6 @@ export interface TemplateEntry {
  */
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'admin-new-listing': adminNewListing,
+  'admin-new-request': adminNewRequest,
   'admin-new-subscription': adminNewSubscription,
 }
