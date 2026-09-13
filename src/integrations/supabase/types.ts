@@ -533,6 +533,60 @@ export type Database = {
           },
         ]
       }
+      property_requests: {
+        Row: {
+          areas: string | null
+          bedrooms_min: number | null
+          budget_max: number | null
+          capacity_min: number | null
+          created_at: string
+          details: string | null
+          display_name: string | null
+          headline: string
+          id: string
+          property_type: string | null
+          region: string | null
+          status: string
+          transaction: Database["public"]["Enums"]["transaction_type"]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          areas?: string | null
+          bedrooms_min?: number | null
+          budget_max?: number | null
+          capacity_min?: number | null
+          created_at?: string
+          details?: string | null
+          display_name?: string | null
+          headline: string
+          id?: string
+          property_type?: string | null
+          region?: string | null
+          status?: string
+          transaction?: Database["public"]["Enums"]["transaction_type"]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          areas?: string | null
+          bedrooms_min?: number | null
+          budget_max?: number | null
+          capacity_min?: number | null
+          created_at?: string
+          details?: string | null
+          display_name?: string | null
+          headline?: string
+          id?: string
+          property_type?: string | null
+          region?: string | null
+          status?: string
+          transaction?: Database["public"]["Enums"]["transaction_type"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       service_enquiries: {
         Row: {
           created_at: string
