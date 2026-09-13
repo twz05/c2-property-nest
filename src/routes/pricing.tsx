@@ -156,17 +156,6 @@ function PricingPage() {
             onCheckout={startCheckout}
           />
 
-          <div className="mt-14 rounded-2xl border border-border bg-card p-6">
-            <h2 className="font-display text-xl font-bold">Register a requirement</h2>
-            <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-              Tell us the region, capacity and rent ceiling you're working to. We'll match it
-              against new listings and off-market stock before it goes public — and approach
-              landlords in your target area on your behalf.
-            </p>
-            <Button asChild className="mt-5">
-              <a href={`mailto:${site.contact.email}`}>Talk to the team</a>
-            </Button>
-          </div>
         </>
       ) : null}
 

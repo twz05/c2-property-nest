@@ -8,7 +8,7 @@ import { useAuth } from "@/hooks/use-auth";
 const PUBLIC_PREFIXES = ["/auth", "/reset-password", "/legal", "/.lovable", "/.mcp", "/mcp", "/.well-known"];
 
 /** Routes public at this exact path only (children stay gated). */
-const PUBLIC_EXACT = ["/properties"];
+const PUBLIC_EXACT = ["/properties", "/wanted"];
 
 function isPublicPath(pathname: string) {
   if (pathname === "/") return true;
