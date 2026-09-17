@@ -24,6 +24,7 @@ import { priceLabel } from "@/lib/properties";
 import { createPortalSession } from "@/utils/payments.functions";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: `Dashboard — ${site.brand.name}` },

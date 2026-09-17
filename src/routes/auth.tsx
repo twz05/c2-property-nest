@@ -26,6 +26,7 @@ function safeNext(v: unknown): string | undefined {
 }
 
 export const Route = createFileRoute("/auth")({
+  staticData: { sitemap: false },
   validateSearch: (s: Record<string, unknown>): { next?: string } => {
     const next = safeNext(s['next']);
     return next ? { next } : {};

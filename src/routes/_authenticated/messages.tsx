@@ -11,6 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/messages")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: `Messages — ${site.brand.name}` },

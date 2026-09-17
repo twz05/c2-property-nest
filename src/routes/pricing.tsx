@@ -21,6 +21,7 @@ const description =
   "List one property for £20 as a one-off, or £89.99 a month for unlimited listings. Investor memberships from £29/month. Recurring until cancelled, never any commission.";
 
 export const Route = createFileRoute("/pricing")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title },

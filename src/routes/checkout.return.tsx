@@ -10,6 +10,7 @@ const title = `Payment complete | ${site.brand.name}`;
 const description = "Your payment has been received.";
 
 export const Route = createFileRoute("/checkout/return")({
+  staticData: { sitemap: false },
   validateSearch: (
     search: Record<string, unknown>,
   ): { session_id?: string | undefined; draft?: string | undefined } => ({

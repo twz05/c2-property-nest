@@ -3,6 +3,7 @@ import { legalDocBySlug, legalDocs, type LegalDoc } from "@/config/legal";
 import { site } from "@/config/site";
 
 export const Route = createFileRoute("/legal/$doc")({
+  staticData: { sitemap: true },
   loader: ({ params }) => {
     const doc = legalDocBySlug[params.doc];
     if (!doc) throw notFound();

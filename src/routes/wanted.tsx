@@ -26,6 +26,7 @@ const description =
   "See what C2 operators, investors and landlords are actively looking for across the UK — and post your own requirement for sourcers and agents to match.";
 
 export const Route = createFileRoute("/wanted")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title },

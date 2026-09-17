@@ -13,6 +13,7 @@ const description =
   "Plain-English guides to C2 use class, change of use for children's homes, what rent a children's home can pay, and how operators assess a property.";
 
 export const Route = createFileRoute("/guides")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title },

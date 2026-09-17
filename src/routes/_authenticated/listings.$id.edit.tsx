@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { PropertyRow } from "@/lib/properties";
 
 export const Route = createFileRoute("/_authenticated/listings/$id/edit")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: `Edit listing — ${site.brand.name}` },
