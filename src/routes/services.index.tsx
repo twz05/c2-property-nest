@@ -28,6 +28,7 @@ const description =
   "Find specialist solicitors, planning consultants, architects, surveyors, brokers and compliance advisers who work with UK children's home and supported-living property.";
 
 export const Route = createFileRoute("/services/")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title },

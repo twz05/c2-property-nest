@@ -32,6 +32,7 @@ const title = `Directory & advertising admin | ${site.brand.name}`;
 const description = "Review professional profiles and manage paid advertising placements.";
 
 export const Route = createFileRoute("/_authenticated/admin-directory")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title },

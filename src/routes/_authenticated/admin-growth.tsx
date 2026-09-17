@@ -12,6 +12,7 @@ import { useMembership } from "@/hooks/use-membership";
 import { newsletterSegments, segmentLabel } from "@/lib/newsletter";
 
 export const Route = createFileRoute("/_authenticated/admin-growth")({
+  staticData: { sitemap: false },
   component: AdminGrowthPage,
 });
 

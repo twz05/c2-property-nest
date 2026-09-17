@@ -15,6 +15,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { providerBySlugQuery, serviceCategoryLabels } from "@/lib/directory";
 
 export const Route = createFileRoute("/services/$slug")({
+  staticData: { sitemap: false },
   head: ({ params }) => {
     const name = params.slug.replace(/-/g, " ");
     const title = `${name} — professional services | ${site.brand.name}`;

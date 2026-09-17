@@ -47,6 +47,7 @@ const TABS: { key: ListingStatus | "all"; label: string }[] = [
 ];
 
 export const Route = createFileRoute("/_authenticated/admin-listings")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: `Listings admin — ${site.brand.name}` },

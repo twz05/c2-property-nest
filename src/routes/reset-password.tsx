@@ -12,6 +12,7 @@ const title = `Set a new password — ${site.brand.name}`;
 const description = "Choose a new password for your C2 Property Connect account.";
 
 export const Route = createFileRoute("/reset-password")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title },

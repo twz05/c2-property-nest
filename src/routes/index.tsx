@@ -39,6 +39,7 @@ const description =
   "Discover specialist care and supported-housing property, operators, sourcers, landlords and professional services in one UK marketplace.";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title },

@@ -34,6 +34,7 @@ const description =
   "Create and manage your professional services profile so operators, investors and landlords can find your firm.";
 
 export const Route = createFileRoute("/_authenticated/service-profile")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title },

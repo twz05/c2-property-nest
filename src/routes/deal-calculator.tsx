@@ -26,6 +26,7 @@ const description =
   "Appraise a UK children's home property in seconds: gross and net yield, cash-on-cash return, debt service cover, break-even rent and interest-rate stress tests.";
 
 export const Route = createFileRoute("/deal-calculator")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title },

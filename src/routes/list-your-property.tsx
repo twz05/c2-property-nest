@@ -20,6 +20,7 @@ const description =
   "Advertise your house, former care home or development to UK children's home operators and C2 investors. Add unlimited photos to your listing.";
 
 export const Route = createFileRoute("/list-your-property")({
+  staticData: { sitemap: false },
   validateSearch: (search: Record<string, unknown>): { draft?: string | undefined } => ({
     draft: typeof search["draft"] === "string" ? search["draft"] : undefined,
   }),

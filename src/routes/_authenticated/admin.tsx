@@ -60,6 +60,7 @@ const MEMBERSHIP_LABELS: Record<string, string> = {
 };
 
 export const Route = createFileRoute("/_authenticated/admin")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: `Member admin — ${site.brand.name}` },

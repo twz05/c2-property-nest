@@ -33,6 +33,7 @@ const description =
 type Search = PropertyFilters;
 
 export const Route = createFileRoute("/properties/")({
+  staticData: { sitemap: true },
   validateSearch: (raw: Record<string, unknown>): Search => {
     const sort = raw["sort"];
     const transaction = raw["transaction"];

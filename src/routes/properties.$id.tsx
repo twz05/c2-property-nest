@@ -20,6 +20,7 @@ import { gbp, priceLabel, propertyBySlugQuery } from "@/lib/properties";
 import { propertyImagesQuery } from "@/lib/property-images";
 
 export const Route = createFileRoute("/properties/$id")({
+  staticData: { sitemap: true },
   loader: async ({ context, params }) => {
     try {
       const property = await context.queryClient.ensureQueryData(propertyBySlugQuery(params.id));
