@@ -1,4 +1,4 @@
 # Roadmap
 
-- [ ] Set up Google Search Console (connector link → META verification → add site → submit sitemap). Finding `gsc:gsc`. Blocker: connect card was interrupted; resume connection flow.
-- [ ] Add /sitemap.xml listing public pages + reference from robots.txt. Finding `http:sitemap`.
+- [x] Add /sitemap.xml listing public pages + reference from robots.txt. Finding `http:sitemap` marked fixed; goes live on next publish.
+- [ ] Set up Google Search Console (connector link → META verification → add site → submit sitemap). Finding `gsc:gsc`. Blocker: user declined the Search Console connection card — needs the connection approved to continue.
