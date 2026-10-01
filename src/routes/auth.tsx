@@ -297,7 +297,7 @@ function RegisterForm({ next }: { next?: string | undefined }) {
         }
         const fullName = `${firstName} ${lastName}`;
         setLoading(true);
-        const { error } = await supabase.auth.signUp({
+        const { data, error } = await supabase.auth.signUp({
           email: form.email,
           password: form.password,
           options: {
@@ -312,12 +312,26 @@ function RegisterForm({ next }: { next?: string | undefined }) {
             },
           },
         });
-        setLoading(false);
         if (error) {
+          setLoading(false);
           toast.error(error.message);
           return;
         }
+        if (!data.session) {
+          const signIn = await supabase.auth.signInWithPassword({
+            email: form.email,
+            password: form.password,
+          });
+          if (signIn.error) {
+            setLoading(false);
+            toast.error(signIn.error.message);
+            return;
+          }
+        }
+        setLoading(false);
         setSent(true);
+        window.location.href = next ?? "/dashboard";
+
       }}
     >
       <div>
