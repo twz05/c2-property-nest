@@ -271,14 +271,14 @@ function RegisterForm({ next }: { next?: string | undefined }) {
   if (sent) {
     return (
       <div className="panel mt-4 p-5 text-sm">
-        <p className="font-semibold">Check your email</p>
+        <p className="font-semibold">Account created</p>
         <p className="mt-2 text-muted-foreground">
-          We've sent a confirmation link to {form.email}. Confirm your address to activate your
-          membership.
+          Your membership for {form.email} is active. Taking you to your dashboard…
         </p>
       </div>
     );
   }
+
 
   return (
     <form
