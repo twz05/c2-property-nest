@@ -18,11 +18,12 @@ export const notifyListingSubmitted = createServerFn({ method: "POST" })
     const { data: property } = await supabase
       .from("properties")
       .select(
-        "id, slug, title, town, county, region, transaction, status, price, rent_pcm",
+        "id, slug, title, town, county, region, transaction, status, price, rent_pcm, updated_at",
       )
       .eq("id", data.propertyId)
       .maybeSingle();
-    if (!property) return { sent: false };
+    // Only listings actually awaiting review trigger the email — drafts are silent.
+    if (!property || property.status !== "pending") return { sent: false };
 
     const { data: profile } = await supabase
       .from("profiles")
