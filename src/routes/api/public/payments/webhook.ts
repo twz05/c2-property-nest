@@ -77,6 +77,18 @@ async function handleListingPayment(session: any, env: StripeEnv) {
       updated_at: new Date().toISOString(),
     })
     .eq("id", propertyId);
+
+  await notifyListingNeedsReview(propertyId);
+}
+
+/** Emails the C2 inbox that this listing needs reviewing (never fails the webhook). */
+async function notifyListingNeedsReview(propertyId: string) {
+  try {
+    const { notifyAdminListingNeedsReviewById } = await import("@/lib/notifications.server");
+    await notifyAdminListingNeedsReviewById(propertyId);
+  } catch (error) {
+    console.error("Listing review notification failed", error);
+  }
 }
 
 async function upsertSubscription(subscription: any, env: StripeEnv, isNew = false) {
@@ -186,10 +198,12 @@ async function handleWebhook(req: Request, env: StripeEnv) {
       // An unlimited-listings subscription bought from the listing wizard also
       // sends the draft it was started from into the review queue.
       if (session.mode === "subscription" && session.metadata?.propertyId) {
+        const propertyId = session.metadata.propertyId as string;
         await getSupabase()
           .from("properties")
           .update({ status: "pending", updated_at: new Date().toISOString() })
-          .eq("id", session.metadata.propertyId);
+          .eq("id", propertyId);
+        await notifyListingNeedsReview(propertyId);
       }
       break;
     }

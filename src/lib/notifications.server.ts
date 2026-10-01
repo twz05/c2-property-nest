@@ -18,6 +18,8 @@ type PropertyRecord = {
   status: string | null;
   price: number | null;
   rent_pcm: number | null;
+  owner_id?: string | null;
+  updated_at?: string | null;
 };
 
 type OwnerRecord = {
@@ -40,7 +42,7 @@ export async function notifyAdminNewListing(
       : money(property.price);
 
   return sendTemplateEmail("admin-new-listing", "contact@c2propertyconnect.co.uk", {
-    idempotencyKey: `admin-new-listing-${property.id}`,
+    idempotencyKey: `admin-new-listing-${property.id}-${property.updated_at ?? "initial"}`,
     templateData: {
       title: property.title ?? "Untitled property",
       location,
@@ -53,6 +55,41 @@ export async function notifyAdminNewListing(
       url: `${SITE_URL}/properties/${property.slug ?? property.id}`,
     },
   });
+}
+
+/**
+ * Emails the C2 inbox whenever a listing enters the review queue, whichever
+ * path put it there: created straight as pending, a draft submitted for
+ * review, a one-off listing payment, or an unlimited subscription upgrade.
+ */
+export async function notifyAdminListingNeedsReviewById(propertyId: string) {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+  const { data: property } = await supabaseAdmin
+    .from("properties")
+    .select(
+      "id, slug, title, town, county, region, transaction, status, price, rent_pcm, owner_id, updated_at",
+    )
+    .eq("id", propertyId)
+    .maybeSingle();
+  if (!property || property.status !== "pending") return { sent: false as const };
+
+  let owner: OwnerRecord = null;
+  if (property.owner_id) {
+    const { data: profile } = await supabaseAdmin
+      .from("profiles")
+      .select("first_name, last_name, full_name")
+      .eq("id", property.owner_id)
+      .maybeSingle();
+    const { data: user } = await supabaseAdmin.auth.admin.getUserById(property.owner_id);
+    owner = {
+      first_name: profile?.first_name ?? profile?.full_name ?? null,
+      last_name: profile?.last_name ?? null,
+      email: user?.user?.email ?? null,
+    };
+  }
+
+  return notifyAdminNewListing(property, owner);
 }
 
 /** Emails the C2 inbox when someone starts a paid subscription. */

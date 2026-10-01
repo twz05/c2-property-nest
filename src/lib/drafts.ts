@@ -1,5 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { notifyListingSubmitted } from "@/lib/notifications.functions";
 
 export type DraftSummary = {
   id: string;
@@ -37,4 +38,10 @@ export const draftQuery = (id: string | undefined) =>
 export async function submitDraftForReview(id: string): Promise<void> {
   const { error } = await supabase.from("properties").update({ status: "pending" }).eq("id", id);
   if (error) throw error;
+  // Tell the C2 inbox this listing now needs reviewing (never blocks the submission).
+  try {
+    await notifyListingSubmitted({ data: { propertyId: id } });
+  } catch (notifyError) {
+    console.error("Listing notification failed", notifyError);
+  }
 }
