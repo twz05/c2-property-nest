@@ -161,7 +161,7 @@ function WantedPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <p className="eyebrow text-primary">Wanted</p>
-      <h1 className="mt-2 font-display text-3xl font-bold">What buyers and tenants are after</h1>
+      <h1 className="mt-2 font-display text-3xl font-bold">Property requirements</h1>
       <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
         Operators, investors and providers post the properties they are actively looking for. If
         you have something that fits, get in touch with us and we'll connect you.
@@ -186,7 +186,7 @@ function WantedPage() {
 
       {user && open ? (
         <form
-          className="panel mt-6 grid gap-4 p-6 sm:grid-cols-2"
+          className="mt-6 grid gap-5 border-y border-border py-6 sm:grid-cols-2"
           onSubmit={(e) => {
             e.preventDefault();
             post.mutate();
@@ -327,7 +327,7 @@ function WantedPage() {
             {requests.data.map((r) => (
               <li key={r.id} className="panel p-6">
                 <div className="flex items-start justify-between gap-3">
-                  <span className="rounded-full border border-border bg-secondary px-2.5 py-1 text-[11px] font-semibold tracking-[0.04em] uppercase">
+                  <span className="rounded-md border border-border bg-secondary px-2.5 py-1 text-[11px] font-semibold tracking-normal uppercase">
                     {r.transaction === "lease" ? "Wants to lease" : "Wants to buy"}
                   </span>
                   {user?.id === r.user_id ? (
@@ -400,6 +400,6 @@ function WantedPage() {
 
 function Chip({ children }: { children: React.ReactNode }) {
   return (
-    <li className="rounded-full border border-border bg-background px-2.5 py-1">{children}</li>
+    <li className="rounded-md border border-border bg-background px-2.5 py-1">{children}</li>
   );
 }

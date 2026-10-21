@@ -12,7 +12,9 @@ export const Route = createFileRoute("/legal/$doc")({
   head: ({ loaderData }) => {
     if (!loaderData) {
       return {
-        meta: [{ title: "Unavailable" }, { name: "robots", content: "noindex" }],
+        meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },{ title: "Unavailable" }, { name: "robots", content: "noindex" }],
       };
     }
     const title = `${loaderData.doc.title} | ${site.brand.name}`;
@@ -22,6 +24,8 @@ export const Route = createFileRoute("/legal/$doc")({
         { name: "description", content: loaderData.doc.intro.slice(0, 155) },
         { property: "og:title", content: title },
         { property: "og:description", content: loaderData.doc.intro.slice(0, 155) },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
       ],
     };
   },

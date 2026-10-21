@@ -10,10 +10,10 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="panel flex flex-col items-center px-6 py-14 text-center">
+    <div className="flex flex-col items-start border-y border-border px-0 py-9 text-left">
       <h3 className="font-display text-lg font-semibold">{title}</h3>
       <p className="mt-2 max-w-md text-sm text-muted-foreground">{body}</p>
-      {action ? <div className="mt-6">{action}</div> : null}
+      {action ? <div className="mt-4">{action}</div> : null}
     </div>
   );
 }

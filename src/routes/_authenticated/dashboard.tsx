@@ -27,8 +27,12 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
   staticData: { sitemap: false },
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: `Dashboard — ${site.brand.name}` },
       { name: "description", content: "Manage your listings, favourites and enquiries." },
+      { property: "og:title", content: `Dashboard — ${site.brand.name}` },
+      { property: "og:description", content: "Manage your listings, favourites and enquiries." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -182,7 +186,7 @@ function Dashboard() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-6">
         <div>
           <h1 className="font-display text-2xl font-bold">
             Welcome{profile.data?.full_name ? `, ${profile.data.full_name}` : ""}
@@ -258,7 +262,7 @@ function Dashboard() {
         </div>
       </div>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-8 grid grid-cols-2 gap-0 border-y border-border lg:grid-cols-4">
         <Kpi icon={Building2} label="My listings" value={listings.data?.length ?? 0} />
         <Kpi icon={Inbox} label="Enquiries" value={enquiries.data?.length ?? 0} />
         <Kpi icon={MessageSquare} label="Unread messages" value={unread.data ?? 0} />
@@ -424,7 +428,7 @@ function Kpi({
   value: number;
 }) {
   return (
-    <div className="panel p-5">
+    <div className="border-r border-border px-4 py-5 last:border-r-0">
       <p className="flex items-center gap-2 text-xs text-muted-foreground">
         <Icon className="size-4" /> {label}
       </p>

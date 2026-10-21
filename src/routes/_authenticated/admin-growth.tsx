@@ -13,6 +13,15 @@ import { newsletterSegments, segmentLabel } from "@/lib/newsletter";
 
 export const Route = createFileRoute("/_authenticated/admin-growth")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [
+    { title: "Audience and growth — C2 Property Connect" },
+    { name: "description", content: "Manage C2 Property Connect newsletter subscribers and audience segments." },
+    { property: "og:title", content: "Audience and growth — C2 Property Connect" },
+    { property: "og:description", content: "Manage C2 Property Connect newsletter subscribers and audience segments." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: AdminGrowthPage,
 });
 

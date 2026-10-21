@@ -37,6 +37,8 @@ export const Route = createFileRoute("/_authenticated/service-profile")({
   staticData: { sitemap: false },
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
@@ -188,7 +190,7 @@ function ServiceProfilePage() {
         </div>
       ) : (
       <form
-        className="mt-8 space-y-5 rounded-xl border border-border bg-card p-6"
+        className="mt-8 space-y-5 border-t border-border pt-6"
         onSubmit={(e) => {
           e.preventDefault();
           save.mutate(true);
@@ -299,7 +301,7 @@ function ServiceProfilePage() {
           <legend className="text-sm font-medium">Coverage areas</legend>
           <div className="flex flex-wrap gap-2">
             {ukRegions.map((r) => (
-              <button
+              <Button variant="outline" size="sm"
                 key={r}
                 type="button"
                 onClick={() => toggleRegion(r)}
@@ -311,7 +313,7 @@ function ServiceProfilePage() {
                 }
               >
                 {r}
-              </button>
+              </Button>
             ))}
           </div>
         </fieldset>

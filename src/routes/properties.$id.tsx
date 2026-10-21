@@ -50,6 +50,11 @@ export const Route = createFileRoute("/properties/$id")({
         { property: "og:title", content: t },
         { property: "og:description", content: d },
         { property: "og:type", content: "product" },
+        { name: "twitter:card", content: "summary_large_image" },
+        ...(p?.cover_image_url?.startsWith("https://") ? [
+          { property: "og:image", content: p.cover_image_url },
+          { name: "twitter:image", content: p.cover_image_url },
+        ] : []),
         { property: "og:url", content: url },
       ],
       links: [{ rel: "canonical", href: url }],
@@ -157,7 +162,7 @@ function PropertyDetail() {
             </span>
           </div>
 
-          <h1 className="mt-3 break-words font-display text-3xl font-bold tracking-tight sm:text-4xl">
+          <h1 className="mt-3 break-words font-display text-2xl font-semibold sm:text-3xl">
             {property.title}
           </h1>
 
@@ -165,7 +170,7 @@ function PropertyDetail() {
             <MapPin className="size-4" /> {property.town}, {property.outward_postcode}
             {property.local_authority ? ` · ${property.local_authority}` : ""}
           </p>
-          <p className="mt-3 font-display text-3xl font-bold text-primary sm:text-4xl">
+          <p className="mt-3 font-display text-2xl font-semibold text-primary sm:text-3xl">
             {priceLabel(property)}
           </p>
 
@@ -249,7 +254,7 @@ function PropertyDetail() {
             <section className="mt-6 panel p-5">
               <h2 className="font-display text-xl font-semibold">Investment summary</h2>
               <p className="mt-3 text-base">
-                Annual rent {gbp(annualRent!)} · Illustrative gross yield {grossYield.toFixed(1)}%
+                Annual rent {gbp(annualRent ?? 0)} · Illustrative gross yield {grossYield.toFixed(1)}%
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
                 Illustrative only. Not financial advice.

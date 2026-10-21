@@ -258,7 +258,7 @@ export function PropertyForm({
 
   return (
     <form
-      className="mt-10 space-y-8 rounded-xl border border-border bg-card p-6"
+      className="mt-8 space-y-8 border-t border-border pt-8"
       onSubmit={(e) => {
         e.preventDefault();
         save.mutate();
@@ -267,7 +267,7 @@ export function PropertyForm({
       <section className="space-y-5">
         <h2 className="font-display text-lg font-semibold">The property</h2>
         <div>
-          <Label htmlFor="title">Listing title</Label>
+          <Label htmlFor="title">Listing title (required)</Label>
           <Input
             id="title"
             required
@@ -364,7 +364,7 @@ export function PropertyForm({
       </section>
 
       <section className="space-y-5">
-        <h2 className="font-display text-lg font-semibold">Numbers</h2>
+        <h2 className="font-display text-lg font-semibold">Price and accommodation</h2>
         <div className="grid gap-5 sm:grid-cols-2">
           {form.transaction === "sale" ? (
             <div>

@@ -33,6 +33,8 @@ export const Route = createFileRoute("/auth")({
   },
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
@@ -61,10 +63,9 @@ function AuthPage() {
   return (
     <div className="mx-auto flex max-w-md flex-col px-4 py-14">
       <BrandLogo className="mb-4 size-12" />
-      <h1 className="font-display text-2xl font-bold">Membership area</h1>
+      <h1 className="font-display text-2xl font-bold">Your account</h1>
       <p className="mt-2 text-sm text-muted-foreground">
-        Advertisers and operators sign in here to manage listings, favourites and enquiries.
-        Registering takes your full name, email and a password — or continue with Google.
+        Sign in to manage your properties, saved listings and enquiries.
       </p>
 
       <Tabs defaultValue="login" className="mt-8">
@@ -139,7 +140,7 @@ function LoginForm({ next }: { next?: string | undefined }) {
   if (reset) {
     return (
       <form
-        className="panel mt-4 space-y-4 p-5"
+        className="mt-4 space-y-5 py-4"
         onSubmit={async (e) => {
           e.preventDefault();
           setLoading(true);
@@ -183,23 +184,23 @@ function LoginForm({ next }: { next?: string | undefined }) {
             </Button>
           </>
         )}
-        <button
+        <Button variant="link"
           type="button"
-          className="text-sm text-muted-foreground underline"
+          className="h-auto p-0 text-sm text-muted-foreground underline"
           onClick={() => {
             setReset(false);
             setResetSent(false);
           }}
         >
           Back to sign in
-        </button>
+        </Button>
       </form>
     );
   }
 
   return (
     <form
-      className="panel mt-4 space-y-4 p-5"
+      className="mt-4 space-y-5 py-4"
       onSubmit={async (e) => {
         e.preventDefault();
         setLoading(true);
@@ -230,13 +231,13 @@ function LoginForm({ next }: { next?: string | undefined }) {
       <div>
         <div className="flex items-center justify-between">
           <Label htmlFor="login-password">Password</Label>
-          <button
+          <Button variant="link"
             type="button"
-            className="text-xs text-muted-foreground underline"
+            className="h-auto p-0 text-xs text-muted-foreground underline"
             onClick={() => setReset(true)}
           >
             Forgot password?
-          </button>
+          </Button>
         </div>
         <Input
           id="login-password"
@@ -282,7 +283,7 @@ function RegisterForm({ next }: { next?: string | undefined }) {
 
   return (
     <form
-      className="panel mt-4 space-y-4 p-5"
+      className="mt-4 space-y-5 py-4"
       onSubmit={async (e) => {
         e.preventDefault();
         const firstName = form.first_name.trim();

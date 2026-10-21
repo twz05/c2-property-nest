@@ -1,3 +1,5 @@
+import { useQuery } from "@tanstack/react-query";
+import { foundingStatusQuery } from "@/lib/founding";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, Lock, RefreshCw, Sparkles } from "lucide-react";
 import { useState } from "react";
@@ -7,7 +9,6 @@ import {
   annualSaving,
   billingTerms,
   formatGbp,
-  foundingOffer,
   investorTiers,
   professionalTiers,
   sellerTiers,
@@ -24,6 +25,8 @@ export const Route = createFileRoute("/pricing")({
   staticData: { sitemap: false },
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
@@ -55,6 +58,7 @@ const audiences = [
 ];
 
 function PricingPage() {
+  const founding = useQuery(foundingStatusQuery());
   const [interval, setInterval] = useState<Interval>("monthly");
   const [audience, setAudience] = useState<Audience>("investor");
   const { openCheckout, closeCheckout, isOpen, checkoutElement } = useStripeCheckout();
@@ -72,18 +76,18 @@ function PricingPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-14">
       <p className="eyebrow text-muted-foreground">Membership</p>
-      <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Simple membership pricing</h1>
+      <h1 className="mt-2 text-3xl font-semibold sm:text-4xl">Membership and property advertising</h1>
       <div className="gold-rule mt-4" />
       <p className="mt-5 max-w-2xl text-muted-foreground">
         One membership fee — never a percentage. {site.brand.name} does not take commission from any
         transaction agreed between users.
       </p>
 
-      <div className="mt-8 grid gap-4 rounded-2xl border border-border bg-card p-6 sm:grid-cols-2">
+      <div className="mt-8 grid gap-6 border-y border-border py-6 sm:grid-cols-2">
         <div className="flex gap-3">
           <RefreshCw className="mt-0.5 size-5 shrink-0 text-primary" />
           <div>
-            <p className="font-display text-base font-bold">Memberships renew automatically</p>
+            <p className="font-display text-base font-semibold">Memberships renew automatically</p>
             <p className="mt-1 text-sm text-muted-foreground">
               Every membership below is a recurring subscription. Your card is charged the same
               amount each month (or each year) until you cancel. Cancel any time in your dashboard —
@@ -94,7 +98,7 @@ function PricingPage() {
         <div className="flex gap-3">
           <Check className="mt-0.5 size-5 shrink-0 text-[color:var(--yield)]" />
           <div>
-            <p className="font-display text-base font-bold">
+            <p className="font-display text-base font-semibold">
               Only one thing is a one-off: a single listing
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -110,19 +114,19 @@ function PricingPage() {
         <p className="text-sm font-semibold">First, tell us who you are:</p>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
           {audiences.map((a) => (
-            <button
+            <Button variant="outline"
               key={a.id}
               type="button"
               onClick={() => setAudience(a.id)}
-              className={`rounded-full border px-5 py-3 text-left transition-colors ${
+              className={`rounded-md border px-5 py-3 h-auto flex-col items-start text-left transition-colors ${
                 audience === a.id
                   ? "border-primary/60 bg-primary/[0.06]"
                   : "border-border bg-background hover:border-primary/40 hover:bg-secondary/50"
               }`}
             >
-              <p className="font-display text-sm font-bold">{a.label}</p>
+              <p className="font-display text-sm font-semibold">{a.label}</p>
               <p className="mt-0.5 text-xs text-muted-foreground">{a.blurb}</p>
-            </button>
+            </Button>
           ))}
         </div>
       </div>
@@ -130,18 +134,18 @@ function PricingPage() {
       {audience !== "advertiser" ? (
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <span className="text-sm font-semibold">Show subscription prices:</span>
-          <div className="inline-flex rounded-full border border-border bg-card p-1">
+          <div className="inline-flex rounded-md border border-border bg-card p-1">
             {(["monthly", "yearly"] as Interval[]).map((i) => (
-              <button
+              <Button variant="outline"
                 key={i}
                 type="button"
                 onClick={() => setInterval(i)}
-                className={`rounded-full px-5 py-2 text-sm font-semibold capitalize transition-colors ${
+                className={`rounded-md h-auto px-5 py-2 text-sm font-semibold capitalize transition-colors ${
                   interval === i ? "surface-navy" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {i === "yearly" ? "Billed yearly" : "Billed monthly"}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
@@ -162,14 +166,7 @@ function PricingPage() {
 
       {audience === "advertiser" ? (
         <>
-          <div className="mt-10 rounded-xl border border-[color:var(--yield)] bg-secondary/50 p-5">
-            <p className="eyebrow text-[color:var(--yield-foreground)]">Launch offer</p>
-            <p className="mt-1 font-display text-lg font-bold">{foundingOffer.label}</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Until {foundingOffer.limit} listings have been approved, advertising a property costs
-              nothing. Standard listing membership applies afterwards.
-            </p>
-          </div>
+          {founding.data?.open ? <div className="mt-10 border-l-2 border-primary bg-secondary/50 p-5"><p className="eyebrow text-primary">Founding offer</p><p className="mt-1 text-lg font-semibold">{founding.data.remaining} free listing places remain</p><p className="mt-1 text-sm text-muted-foreground">The first {founding.data.limit} listing places are free across the marketplace. Standard advertising charges apply once they are filled.</p></div> : null}
 
           <Section
             eyebrow="Deal sourcers & landlords"
@@ -195,7 +192,7 @@ function PricingPage() {
         {isOpen ? (
           <section className="mt-12 rounded-2xl border border-border bg-card p-6">
             <div className="flex items-center justify-between gap-4">
-              <h2 className="font-display text-xl font-bold">Secure checkout</h2>
+              <h2 className="font-display text-xl font-semibold">Secure checkout</h2>
               <Button variant="outline" size="sm" onClick={closeCheckout}>
                 Cancel
               </Button>
@@ -205,7 +202,7 @@ function PricingPage() {
         ) : null}
       </div>
 
-      <p className="mt-14 text-xs leading-relaxed text-muted-foreground">
+      <p className="mt-10 text-xs leading-relaxed text-muted-foreground">
         {site.vatNote} {legal.checkout} All memberships are recurring subscriptions that renew
         automatically until you cancel; the £20 single listing is a one-off payment only.
       </p>
@@ -228,9 +225,9 @@ function Section({
   onCheckout: (priceId: string) => void;
 }) {
   return (
-    <section className="mt-14">
+    <section className="mt-10">
       <p className="eyebrow text-muted-foreground">{eyebrow}</p>
-      <h2 className="mt-1 font-display text-2xl font-bold">{heading}</h2>
+      <h2 className="mt-1 font-display text-2xl font-semibold">{heading}</h2>
       <div
         className={`mt-6 grid gap-6 ${
           tiers.length >= 3 ? "lg:grid-cols-3" : tiers.length === 2 ? "sm:grid-cols-2" : "max-w-md"
@@ -267,7 +264,7 @@ function TierCard({
     <div
       className={`flex flex-col rounded-2xl border p-6 ${
         tier.highlight
-          ? "border-[color:var(--yield)] bg-card shadow-[0_24px_60px_-32px_color-mix(in_oklab,var(--navy)_45%,transparent)]"
+          ? "border-primary bg-card"
           : "border-border bg-card"
       }`}
     >
@@ -278,7 +275,7 @@ function TierCard({
       ) : null}
 
       <span
-        className={`mt-1 inline-flex w-fit rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide ${
+        className={`mt-1 inline-flex w-fit rounded-md px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide ${
           free
             ? "bg-secondary text-muted-foreground"
             : oneOff
@@ -289,10 +286,10 @@ function TierCard({
         {free ? "Free forever" : oneOff ? "One-off payment" : "Recurring subscription"}
       </span>
 
-      <h3 className="mt-2 font-display text-lg font-bold">{tier.name}</h3>
+      <h3 className="mt-2 font-display text-lg font-semibold">{tier.name}</h3>
       <p className="mt-1 text-sm text-muted-foreground">{tier.tagline}</p>
       <p className="mt-4">
-        <span className="font-display text-3xl font-bold">{formatGbp(amount)}</span>{" "}
+        <span className="font-display text-3xl font-semibold">{formatGbp(amount)}</span>{" "}
         <span className="text-sm text-muted-foreground">
           {free
             ? "forever"

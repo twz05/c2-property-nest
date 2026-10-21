@@ -10,8 +10,12 @@ export const Route = createFileRoute("/_authenticated/listings/$id/edit")({
   staticData: { sitemap: false },
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: `Edit listing — ${site.brand.name}` },
       { name: "description", content: "Update the details and photos of a property listing." },
+      { property: "og:title", content: `Edit listing — ${site.brand.name}` },
+      { property: "og:description", content: "Update the details and photos of a property listing." },
       { name: "robots", content: "noindex" },
     ],
   }),

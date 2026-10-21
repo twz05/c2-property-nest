@@ -3,12 +3,10 @@ import { toast } from "sonner";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowRight,
-  Calculator,
   Info,
   Mail,
   Search,
   ShieldCheck,
-  Users,
 } from "lucide-react";
 import { useId, useState } from "react";
 import heroImage from "@/assets/hero-property.jpg";
@@ -32,6 +30,7 @@ import {
   subscribeToNewsletter,
   type NewsletterSegment,
 } from "@/lib/newsletter";
+import { foundingStatusQuery } from "@/lib/founding";
 import { c2StatusLabels, propertiesQuery, propertyTypes } from "@/lib/properties";
 
 const title = `C2 Property Connect — UK Children's Home Property`;
@@ -55,6 +54,7 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const navigate = useNavigate();
+  const founding = useQuery(foundingStatusQuery());
   const { data: latest, isLoading } = useQuery(propertiesQuery({ sort: "newest" }));
 
   const [q, setQ] = useState("");
@@ -85,48 +85,42 @@ function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate">
+      <section className="property-hero relative isolate">
         <img
           src={heroImage}
-          alt="Large detached UK property suitable for specialist care use"
+          alt="British residential architecture — illustrative image, not an advertised property"
           width={1920}
           height={1088}
           className="absolute inset-0 size-full object-cover"
         />
-        <div className="absolute inset-0 bg-[color:var(--navy)]/82" />
-        <div className="relative mx-auto max-w-7xl px-4 pb-32 pt-20 text-navy-foreground lg:pb-40 lg:pt-28">
-          <p className="eyebrow text-[color:var(--yield)]">Buy · Sell · Lease · Source</p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
-            Connect with Specialist Property Opportunities Across the UK
+        <div className="property-hero-shade absolute inset-0" />
+        <div className="relative mx-auto max-w-7xl px-4 py-12 text-navy-foreground lg:py-16">
+          <p className="eyebrow text-navy-foreground/80">Specialist UK property</p>
+          <h1 className="mt-4 font-semibold">
+            C2 Property Connect
           </h1>
-          <p className="mt-6 max-w-2xl text-base text-navy-foreground/80 sm:text-lg">
-            Discover properties, investment opportunities, operators, sourcers, landlords and
-            professional services in one specialist marketplace.
+          <p className="mt-5 max-w-xl text-base text-navy-foreground/80 sm:text-lg">
+            The specialist property marketplace for children’s homes. Discover properties for sale or lease and connect with owners, operators and specialist professionals across the UK.
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <Button asChild size="lg">
               <Link to="/properties">
                 <Search className="size-4" /> Browse Properties
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="bg-transparent">
+            <Button asChild size="lg" variant="outline" className="border-navy-foreground/60 bg-transparent text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground">
               <Link to="/list-your-property">List a Property</Link>
             </Button>
-            <Link
-              to="/auth"
-              className="text-sm font-semibold text-[color:var(--yield)] underline-offset-4 hover:underline"
-            >
-              Join {site.brand.name} →
-            </Link>
+
           </div>
         </div>
       </section>
 
       {/* Search panel */}
-      <section className="relative z-10 mx-auto -mt-24 max-w-7xl px-4">
+      <section className="property-search">
         <form
           onSubmit={runSearch}
-          className="panel-elevated p-5 sm:p-7"
+          className="mx-auto max-w-7xl px-4 py-6"
           aria-label="Specialist property search"
         >
           <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-6">
@@ -203,18 +197,17 @@ function Home() {
       {/* New marketplace disclaimer */}
       {newest.length > 0 && newest.length < 20 ? (
         <section className="mx-auto mt-10 max-w-7xl px-4">
-          <div className="flex items-start gap-3 rounded-lg border border-[color:var(--yield)]/30 bg-[color:var(--yield)]/10 p-4 text-sm text-[color:var(--yield-foreground)]">
+          <div className="flex items-start gap-3 border-l-2 border-primary bg-secondary p-4 text-sm text-foreground">
             <Info className="mt-0.5 size-5 shrink-0" />
             <p>
-              <strong>We&apos;re building our database.</strong> Properties are being added every
-              day. Please check back soon as more specialist opportunities go live.
+              <strong>We&apos;re building our database.</strong> New properties are being added. Please check back as more listings go live.
             </p>
           </div>
         </section>
       ) : null}
 
       {/* Featured */}
-      <section className="mx-auto max-w-7xl border-b border-border px-4 py-14">
+      {featured.length > 0 && <section className="mx-auto max-w-7xl border-b border-border px-4 py-10">
         <SectionHead
           eyebrow="Featured"
           heading="Featured opportunities"
@@ -243,9 +236,11 @@ function Home() {
         </div>
       </section>
 
+      }
+
       {/* Latest */}
       <section className="border-b border-border bg-secondary/40">
-        <div className="mx-auto max-w-7xl px-4 py-14">
+        <div className="mx-auto max-w-7xl px-4 py-10">
           <SectionHead
             eyebrow="Latest"
             heading="Recently added properties"
@@ -277,88 +272,31 @@ function Home() {
 
       <AdvertSlot placement="homepage" className="py-4" />
 
-      {/* Professional services + calculator teaser */}
-      <section className="mx-auto grid max-w-7xl gap-6 px-4 py-14 lg:grid-cols-2">
-        <div className="panel p-7">
-          <span className="flex size-10 items-center justify-center rounded-lg bg-accent text-primary">
-            <Users className="size-5" />
-          </span>
-          <h2 className="mt-4 font-display text-xl font-bold">Professional services</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Architects, planning consultants, mortgage and commercial finance brokers, Ofsted and CQC
-            consultants, solicitors, surveyors and more — all specialists in care-sector property.
-          </p>
-          <p className="mt-3 text-xs text-muted-foreground">{legal.professional}</p>
-          <Button asChild variant="outline" className="mt-5">
-            <Link to="/services">Explore the directory</Link>
-          </Button>
-        </div>
-
-        <div className="panel-elevated surface-brand p-7">
-          <span className="flex size-10 items-center justify-center rounded-lg bg-[color:var(--yield)] text-[color:var(--yield-foreground)]">
-            <Calculator className="size-5" />
-          </span>
-          <p className="eyebrow mt-4 text-[color:var(--yield)]">Pro Insights</p>
-          <h2 className="mt-1 font-display text-xl font-bold">AI Deal Calculator</h2>
-          <p className="mt-2 text-sm text-navy-foreground/80">
-            Model acquisition, conversion, finance and cash flow, stress-test every assumption, and
-            get a plain-English review of the risks and the due diligence still outstanding.
-          </p>
-          <p className="mt-3 text-xs text-navy-foreground/60">
-            Estimates only — not financial, investment, planning, tax or legal advice.
-          </p>
-          <Button asChild className="mt-5">
-            <Link to="/pricing">
-              See Pro Insights <ArrowRight className="size-4" />
-            </Link>
-          </Button>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="border-y border-border bg-secondary/40">
-        <div className="mx-auto max-w-7xl px-4 py-14">
-          <SectionHead eyebrow="How it works" heading={`How ${site.brand.name} works`} />
-          <div className="mt-8 grid gap-10 md:grid-cols-3">
-            <Steps
-              heading="Investors & operators"
-              steps={[
-                ["Create an account", "Register free and browse every live listing."],
-                ["Upgrade to Connect", "Unlock full detail, documents and direct contact."],
-                ["Analyse and enquire", "Run the numbers, then speak to the advertiser directly."],
-              ]}
-            />
-            <Steps
-              heading="Sourcers & landlords"
-              steps={[
-                ["Choose a listing membership", "Three listings or unlimited, monthly or annual."],
-                ["Submit your property", "Photos, documents, planning, financials and lease terms."],
-                ["Receive enquiries", "Registered members contact you directly — we take no cut."],
-              ]}
-            />
-            <Steps
-              heading="Professionals"
-              steps={[
-                ["List your firm", "Category, coverage, services and contact details."],
-                ["Appear where it matters", "On relevant listings and in the directory."],
-                ["Take enquiries", "Straight to your inbox, with no referral commission."],
-              ]}
-            />
+      <section className="mx-auto max-w-7xl px-4 py-10">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.6fr]">
+          <div><p className="eyebrow text-muted-foreground">Beyond the listing</p><h2 className="mt-2 text-2xl font-semibold">Specialist support</h2><p className="mt-3 text-sm text-muted-foreground">Property information, professional advice and appraisal tools for the care-property market.</p></div>
+          <div>
+            <Link to="/services" className="editorial-link"><div><h3 className="text-lg font-semibold">Professional services</h3><p className="mt-1 text-sm text-muted-foreground">Find planning consultants, solicitors, surveyors and care-sector advisers.</p></div><ArrowRight className="mt-1 size-5 shrink-0 text-primary" /></Link>
+            <Link to="/guides" className="editorial-link"><div><h3 className="text-lg font-semibold">Planning and property resources</h3><p className="mt-1 text-sm text-muted-foreground">C2 use class, operator requirements and property considerations.</p></div><ArrowRight className="mt-1 size-5 shrink-0 text-primary" /></Link>
+            <Link to="/deal-calculator" className="editorial-link"><div><h3 className="text-lg font-semibold">Deal calculator</h3><p className="mt-1 text-sm text-muted-foreground">Model purchase costs, finance, rental income and cash flow.</p></div><ArrowRight className="mt-1 size-5 shrink-0 text-primary" /></Link>
+            <p className="border-t border-border pt-4 text-xs text-muted-foreground">{legal.professional} Calculator estimates are not financial, tax, planning or legal advice.</p>
           </div>
         </div>
       </section>
-
+      <section className="border-y border-border bg-card">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 lg:grid-cols-[1fr_1.6fr]"><h2 className="text-xl font-semibold">A straightforward marketplace</h2><p className="text-sm leading-relaxed text-muted-foreground">Browse properties for sale or lease. Sign in to open a listing, with full details and enquiry access subject to membership. Advertisers submit property information and photographs for review before publication. Owners and interested members agree any transaction directly.</p></div>
+      </section>
 
       {/* Newsletter */}
       <section className="border-y border-border bg-secondary/40">
-        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-14 lg:grid-cols-[1.2fr_1fr]">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <p className="eyebrow text-muted-foreground">Newsletter</p>
             <h2 className="mt-1 font-display text-2xl font-bold">
-              New opportunities, once a month
+              Property updates
             </h2>
             <p className="mt-3 max-w-xl text-sm text-muted-foreground">
-              New and reduced listings, market insight, new professionals and platform updates.
+              New listings, professional directory additions and platform updates.
               Unsubscribe in one click; we never sell your details.
             </p>
           </div>
@@ -366,32 +304,17 @@ function Home() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="mx-auto max-w-7xl px-4 py-14">
-        <div className="rounded-2xl surface-brand px-6 py-12 text-center sm:px-12">
-          <h2 className="font-display text-2xl font-bold">
-            Got a specialist property opportunity?
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-navy-foreground/75">
-            Create an account, submit your listing and our team reviews it before publication. The
-            first {100} approved listings are free.
-          </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Button asChild size="lg">
-              <Link to="/auth">
-                Create an account <ArrowRight className="size-4" />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="bg-transparent">
-              <Link to="/pricing">View membership</Link>
-            </Button>
-          </div>
+      <section className="border-b border-border">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-4 py-10">
+          <div><h2 className="text-2xl font-semibold">Advertise to a specialist market</h2><p className="mt-2 max-w-2xl text-sm text-muted-foreground">Submit your property for review and reach operators, investors and care-property professionals.</p>
+          {founding.data?.open ? <p className="mt-3 text-sm font-semibold text-primary">Founding offer: {founding.data.remaining} of {founding.data.limit} free listing places remain.</p> : null}</div>
+          <Button asChild><Link to="/list-your-property">List a property <ArrowRight className="size-4" /></Link></Button>
         </div>
       </section>
 
       {/* Trust / disclaimer */}
       <section className="mx-auto max-w-7xl px-4 pb-6">
-        <div className="rounded-xl border border-border bg-card p-6">
+        <div className="border-b border-border py-6">
           <div className="flex items-start gap-3">
             <ShieldCheck className="mt-0.5 size-5 shrink-0 text-primary" />
             <div>
@@ -420,7 +343,7 @@ function NewsletterSignup() {
 
   return (
     <form
-      className="panel p-5"
+      className="space-y-3"
       onSubmit={(e) => {
         e.preventDefault();
         if (email.includes("@")) subscribe.mutate();
@@ -481,7 +404,7 @@ function SectionHead({
       <div>
         <p className="eyebrow text-muted-foreground">{eyebrow}</p>
         <h2 className="mt-1 font-display text-2xl font-bold">{heading}</h2>
-        <div className="gold-rule mt-3" />
+        
       </div>
       {action ? (
         <Link to={action.to} className="text-sm font-semibold text-primary hover:underline">
@@ -533,23 +456,3 @@ function SelectField({
   );
 }
 
-function Steps({ heading, steps }: { heading: string; steps: [string, string][] }) {
-  return (
-    <div>
-      <p className="eyebrow text-primary">{heading}</p>
-      <ol className="mt-4 space-y-4">
-        {steps.map(([t, b], i) => (
-          <li key={t} className="flex gap-4">
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-full surface-gold text-xs font-bold">
-              {i + 1}
-            </span>
-            <span>
-              <span className="block text-sm font-semibold">{t}</span>
-              <span className="block text-sm text-muted-foreground">{b}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}

@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { BrandLogo } from "@/components/site/brand-logo";
 import { openCookiePreferences } from "@/components/site/cookie-consent";
 import { Link } from "@tanstack/react-router";
@@ -29,16 +30,16 @@ const columns = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 surface-brand">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="mt-10 surface-brand">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="flex size-10 items-center justify-center rounded-xl bg-background">
+            <span className="flex size-10 items-center justify-center">
               <BrandLogo className="size-7" />
             </span>
-            <p className="font-display text-base font-bold">{site.brand.name}</p>
+            <p className="font-display text-base font-semibold">{site.brand.name}</p>
           </div>
-          <p className="mt-3 max-w-xs text-sm text-navy-foreground/70">{site.brand.tagline}</p>
+          <p className="mt-3 max-w-xs text-sm text-navy-foreground/70">Properties for sale and lease within the UK children’s residential care market.</p>
           {site.contact.email ? (
             <a
               href={`mailto:${site.contact.email}`}
@@ -75,13 +76,13 @@ export function SiteFooter() {
               </li>
             ))}
             <li>
-              <button
+              <Button variant="link"
                 type="button"
                 onClick={openCookiePreferences}
-                className="hover:underline"
+                className="h-auto justify-start p-0 text-navy-foreground/80 hover:underline"
               >
                 Cookie preferences
-              </button>
+              </Button>
             </li>
           </ul>
         </div>

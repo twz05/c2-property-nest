@@ -26,6 +26,8 @@ export const Route = createFileRoute("/list-your-property")({
   }),
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
@@ -77,7 +79,7 @@ function ListPropertyPage() {
   if (!session.data) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16">
-        <h1 className="font-display text-3xl font-bold">List your property</h1>
+        <h1 className="font-display text-3xl font-bold">Advertise your property</h1>
         <p className="mt-3 text-muted-foreground">
           You need a free {site.brand.name} account to submit a listing and upload photos.
         </p>
@@ -94,8 +96,8 @@ function ListPropertyPage() {
     <>
       <PaymentTestModeBanner />
       <div className="mx-auto max-w-3xl px-4 py-14">
-        <p className="eyebrow text-primary">Landlords · Investors · Agents</p>
-        <h1 className="mt-2 text-3xl font-bold sm:text-4xl">List your property</h1>
+        <p className="eyebrow text-primary">Property advertising</p>
+        <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Advertise your property</h1>
         <p className="mt-3 text-muted-foreground">
           {founding.data?.open
             ? `We are still in our founding launch, so the first ${foundingOffer.limit} listings on the whole site are free — no card needed. After that it is £20 once per listing, or £89.99 a month for unlimited listings.`
@@ -107,7 +109,7 @@ function ListPropertyPage() {
             ? founding.data.open
               ? `${foundingOffer.label} — ${founding.data.remaining} of ${foundingOffer.limit} free listings left`
               : `All ${foundingOffer.limit} free founding listings have been claimed. Listings are now paid.`
-            : foundingOffer.label}
+            : "Checking founding-offer availability…"}
         </p>
 
         {propertyId ? (
