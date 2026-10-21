@@ -94,10 +94,10 @@ function ProviderPage() {
           <img
             src={p.logo_url}
             alt={`${p.company_name} logo`}
-            className="size-16 rounded-xl object-contain"
+            className="size-16 rounded-md object-contain"
           />
         ) : (
-          <span className="flex size-16 items-center justify-center rounded-xl bg-secondary">
+          <span className="flex size-16 items-center justify-center rounded-md bg-secondary">
             <Building2 className="size-7 text-muted-foreground" />
           </span>
         )}
@@ -114,7 +114,7 @@ function ProviderPage() {
       <div className="mt-8 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
         <div className="space-y-6">
           {p.description ? (
-            <section className="rounded-xl border border-border bg-card p-6">
+            <section className="border-t border-border py-6">
               <h2 className="font-display text-lg font-bold">About</h2>
               <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
                 {p.description}
@@ -123,7 +123,7 @@ function ProviderPage() {
           ) : null}
 
           {p.services.length > 0 ? (
-            <section className="rounded-xl border border-border bg-card p-6">
+            <section className="border-t border-border py-6">
               <h2 className="font-display text-lg font-bold">Services</h2>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {p.services.map((s) => (
@@ -136,7 +136,7 @@ function ProviderPage() {
           ) : null}
 
           {p.regions.length > 0 ? (
-            <section className="rounded-xl border border-border bg-card p-6">
+            <section className="border-t border-border py-6">
               <h2 className="font-display text-lg font-bold">Coverage</h2>
               <p className="mt-2 text-sm text-muted-foreground">{p.regions.join(", ")}</p>
             </section>
@@ -144,7 +144,7 @@ function ProviderPage() {
         </div>
 
         <aside className="space-y-6">
-          <section className="rounded-xl border border-border bg-card p-6">
+          <section className="border-t border-border py-6">
             <h2 className="font-display text-lg font-bold">Contact</h2>
             <ul className="mt-3 space-y-2 text-sm">
               {p.website ? (
@@ -180,7 +180,7 @@ function ProviderPage() {
           </section>
 
           <form
-            className="space-y-3 rounded-xl border border-border bg-card p-6"
+            className="space-y-4 border-t border-border py-6"
             onSubmit={(e) => {
               e.preventDefault();
               send.mutate();

@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Calculator, Sparkles } from "lucide-react";
+import { Calculator } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { UpgradeGate } from "@/components/site/upgrade-gate";
@@ -84,7 +84,7 @@ function DealCalculatorPage() {
       <div className="gold-rule mt-5" />
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
-        <div className="panel p-5">
+        <div className="border-t border-border py-5">
           <h2 className="font-display text-lg font-semibold">Your assumptions</h2>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -150,7 +150,7 @@ function DealCalculatorPage() {
             />
           </div>
 
-          <div className="mt-4 flex items-center justify-between rounded-lg border border-border p-3">
+          <div className="mt-4 flex items-center justify-between border-b border-border py-3">
             <Label htmlFor="io" className="text-sm">
               Interest-only facility
             </Label>
@@ -163,7 +163,7 @@ function DealCalculatorPage() {
         </div>
 
         <div className="space-y-6">
-          <div className="panel-elevated p-5">
+          <div className="border-t-2 border-primary bg-card p-5">
             <div className="flex items-center gap-2">
               <Calculator className="size-4 text-primary" />
               <h2 className="font-display text-lg font-semibold">Appraisal</h2>
@@ -183,7 +183,7 @@ function DealCalculatorPage() {
             </p>
           </div>
 
-          <div className="panel p-5">
+          <div className="border-t border-border py-5">
             <h2 className="font-display text-lg font-semibold">Stress tests</h2>
             <div className="mt-3 overflow-x-auto">
               <table className="w-full text-sm">
@@ -212,9 +212,9 @@ function DealCalculatorPage() {
           </div>
 
           {membership.canUseDealTools ? (
-            <div className="panel p-5">
+            <div className="border-t border-border py-5">
               <div className="flex items-center gap-2">
-                <Sparkles className="size-4 text-primary" />
+                
                 <h2 className="font-display text-lg font-semibold">AI interpretation</h2>
               </div>
               <p className="mt-1.5 text-sm text-muted-foreground">
@@ -284,7 +284,7 @@ function Stat({
   highlight?: boolean;
 }) {
   return (
-    <div className="rounded-lg border border-border p-3">
+    <div className="border-b border-border py-3">
       <dt className="text-xs text-muted-foreground">{label}</dt>
       <dd
         className={`mt-0.5 font-display text-lg font-semibold tabular-nums ${highlight ? "text-primary" : ""}`}

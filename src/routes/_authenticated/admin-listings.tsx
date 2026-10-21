@@ -50,8 +50,12 @@ export const Route = createFileRoute("/_authenticated/admin-listings")({
   staticData: { sitemap: false },
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: `Listings admin — ${site.brand.name}` },
       { name: "description", content: "See, edit, publish or remove every listing on the site." },
+      { property: "og:title", content: `Listings admin — ${site.brand.name}` },
+      { property: "og:description", content: "See, edit, publish or remove every listing on the site." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -280,19 +284,19 @@ function ListingAdminPage() {
         {TABS.map((t) => {
           const count = t.key === "all" ? all.length : all.filter((l) => l.status === t.key).length;
           return (
-            <button
+            <Button variant="outline" size="sm"
               key={t.key}
               type="button"
               onClick={() => setTab(t.key)}
               className={cn(
-                "rounded-full border border-border px-3 py-1.5 text-xs font-semibold transition-colors",
+                "rounded-md border border-border px-3 py-1.5 text-xs font-semibold transition-colors",
                 tab === t.key
                   ? "bg-primary text-primary-foreground"
                   : "bg-background text-muted-foreground hover:bg-secondary",
               )}
             >
               {t.label} ({count})
-            </button>
+            </Button>
           );
         })}
       </div>
@@ -326,15 +330,15 @@ function ListingAdminPage() {
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="font-display text-base font-semibold">{l.title}</h3>
-                      <span className="rounded-full border border-border bg-secondary px-2 py-0.5 text-[11px] font-semibold">
+                      <span className="rounded-md border border-border bg-secondary px-2 py-0.5 text-[11px] font-semibold">
                         {STATUS_LABELS[l.status]}
                       </span>
                       {l.featured ? (
-                        <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
+                        <span className="rounded-md bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
                           Featured
                         </span>
                       ) : null}
-                      <span className="inline-flex items-center gap-1 rounded-full border border-border px-2 py-0.5 text-[11px] font-semibold">
+                      <span className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-0.5 text-[11px] font-semibold">
                         <Mail className="size-3" /> {rows.length} enquir
                         {rows.length === 1 ? "y" : "ies"}
                       </span>
@@ -352,7 +356,7 @@ function ListingAdminPage() {
                     <p className="mt-1 text-xs">
                       <span className="text-muted-foreground">Listed by: </span>
                       <span className="font-medium">
-                        {ownerName || (l.owner_id ? "Unnamed member" : "Demo listing")}
+                        {ownerName || (l.owner_id ? "Unnamed member" : "Platform listing")}
                       </span>
                       {owner?.email ? (
                         <>

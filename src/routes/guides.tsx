@@ -16,6 +16,8 @@ export const Route = createFileRoute("/guides")({
   staticData: { sitemap: false },
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },

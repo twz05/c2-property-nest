@@ -59,6 +59,8 @@ export const Route = createFileRoute("/properties/")({
   },
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
@@ -88,8 +90,8 @@ function PropertiesPage() {
         </p>
       </header>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[280px_1fr]">
-        <aside className="panel h-fit p-5">
+      <div className="mt-8 grid gap-8 lg:grid-cols-[250px_minmax(0,1fr)]">
+        <aside className="h-fit border-y border-border py-5 lg:border-y-0 lg:border-r lg:pr-6">
           <h2 className="flex items-center gap-2 font-display text-sm font-semibold">
             <SlidersHorizontal className="size-4" /> Filters
           </h2>
@@ -175,7 +177,7 @@ function PropertiesPage() {
           </div>
         </aside>
 
-        <section aria-labelledby="results-heading">
+        <section className="min-w-0" aria-labelledby="results-heading">
           <h2 id="results-heading" className="sr-only">
             Search results
           </h2>
@@ -220,7 +222,7 @@ function PropertiesPage() {
 
         <div className="mt-6">
             {isLoading ? (
-              <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid gap-5 sm:grid-cols-2">
                 {[0, 1, 2].map((i) => (
                   <div key={i} className="panel h-80 animate-pulse bg-secondary/60" />
                 ))}
@@ -232,7 +234,7 @@ function PropertiesPage() {
                 action={<Button onClick={() => refetch()}>Try again</Button>}
               />
             ) : data && data.length > 0 ? (
-              <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid gap-5 sm:grid-cols-2">
                 {data.map((p) => (
                   <ListingCard key={p.id} property={p} />
                 ))}

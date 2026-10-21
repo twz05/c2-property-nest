@@ -14,8 +14,12 @@ export const Route = createFileRoute("/_authenticated/messages")({
   staticData: { sitemap: false },
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: `Messages — ${site.brand.name}` },
       { name: "description", content: "Your enquiry conversations." },
+      { property: "og:title", content: `Messages — ${site.brand.name}` },
+      { property: "og:description", content: "Your enquiry conversations." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -166,11 +170,11 @@ function MessagesPage() {
               const isOwner = t.properties?.owner_id === user.id;
               return (
                 <li key={t.id}>
-                  <button
+                  <Button variant="ghost"
                     type="button"
                     onClick={() => setActiveId(t.id)}
                     className={cn(
-                      "w-full p-4 text-left transition hover:bg-secondary/60",
+                      "h-auto w-full flex-col items-stretch whitespace-normal p-4 text-left transition hover:bg-secondary/60",
                       activeId === t.id && "bg-secondary",
                     )}
                   >
@@ -191,7 +195,7 @@ function MessagesPage() {
                     <span className="mt-1 block text-[11px] text-muted-foreground">
                       {when(t.created_at)}
                     </span>
-                  </button>
+                  </Button>
                 </li>
               );
             })}
@@ -233,7 +237,7 @@ function MessagesPage() {
                       >
                         <div
                           className={cn(
-                            "max-w-[80%] rounded-lg px-3 py-2 text-sm",
+                            "max-w-[85%] break-words rounded-md px-3 py-2 text-sm",
                             mine
                               ? "bg-primary text-primary-foreground"
                               : "border border-border bg-secondary",

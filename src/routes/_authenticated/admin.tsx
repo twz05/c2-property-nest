@@ -63,8 +63,12 @@ export const Route = createFileRoute("/_authenticated/admin")({
   staticData: { sitemap: false },
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: `Member admin — ${site.brand.name}` },
       { name: "description", content: "Manage member accounts, memberships and admin access." },
+      { property: "og:title", content: `Member admin — ${site.brand.name}` },
+      { property: "og:description", content: "Manage member accounts, memberships and admin access." },
       { name: "robots", content: "noindex" },
     ],
   }),

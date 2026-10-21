@@ -35,6 +35,8 @@ export const Route = createFileRoute("/_authenticated/admin-directory")({
   staticData: { sitemap: false },
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
@@ -208,7 +210,7 @@ function AdminDirectoryPage() {
         <TabsContent value="directory" className="mt-6 space-y-4">
           {providers.data && providers.data.length > 0 ? (
             providers.data.map((p) => (
-              <div key={p.id} className="rounded-xl border border-border bg-card p-5">
+              <div key={p.id} className="rounded-md border border-border bg-card p-5">
                 <div className="flex flex-wrap items-center gap-3">
                   <p className="font-display font-bold">{p.company_name}</p>
                   <Badge variant="secondary">{directoryStatusLabels[p.status]}</Badge>
@@ -266,7 +268,7 @@ function AdminDirectoryPage() {
 
         <TabsContent value="adverts" className="mt-6 space-y-6">
           <form
-            className="space-y-4 rounded-xl border border-border bg-card p-6"
+            className="space-y-4 rounded-md border border-border bg-card p-6"
             onSubmit={(e) => {
               e.preventDefault();
               createAdvert.mutate();
@@ -349,7 +351,7 @@ function AdminDirectoryPage() {
 
           {adverts.data && adverts.data.length > 0 ? (
             adverts.data.map((a) => (
-              <div key={a.id} className="rounded-xl border border-border bg-card p-5">
+              <div key={a.id} className="rounded-md border border-border bg-card p-5">
                 <div className="flex flex-wrap items-center gap-3">
                   <p className="font-display font-bold">{a.title}</p>
                   <Badge variant="secondary">{advertPlacementLabels[a.placement]}</Badge>

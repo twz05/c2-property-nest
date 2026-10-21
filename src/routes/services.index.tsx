@@ -59,7 +59,7 @@ function DirectoryPage() {
     <div className="mx-auto max-w-7xl px-4 py-12">
       <p className="eyebrow text-primary">Professional services</p>
       <h1 className="mt-2 max-w-3xl font-display text-3xl font-bold sm:text-4xl">
-        Specialists who understand C2 and children&apos;s home property
+        Professional services directory
       </h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">{description}</p>
 
@@ -72,7 +72,7 @@ function DirectoryPage() {
         </Button>
       </div>
 
-      <div className="mt-8 grid gap-3 rounded-xl border border-border bg-card p-4 sm:grid-cols-[1fr_auto_auto]">
+      <div className="mt-8 grid gap-3 border-y border-border py-4 sm:grid-cols-[1fr_auto_auto]">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -123,7 +123,7 @@ function DirectoryPage() {
                 key={p.id}
                 to="/services/$slug"
                 params={{ slug: p.slug }}
-                className="group rounded-xl border border-border bg-card p-5 transition-shadow hover:shadow-md"
+                className="group rounded-md border border-border bg-card p-5 transition-colors hover:border-primary"
               >
                 <div className="flex items-start gap-3">
                   {p.logo_url ? (
@@ -139,7 +139,7 @@ function DirectoryPage() {
                     </span>
                   )}
                   <div className="min-w-0">
-                    <p className="truncate font-display font-bold group-hover:text-primary">
+                    <p className="font-display font-semibold group-hover:text-primary">
                       {p.company_name}
                     </p>
                     <p className="text-xs text-muted-foreground">
@@ -162,7 +162,7 @@ function DirectoryPage() {
           </div>
         ) : (
           <EmptyState
-            title="No firms listed yet"
+            title="No published firms at present"
             body="The directory is open for applications. If you advise on C2 property, add your firm and be among the first listed."
           />
         )}

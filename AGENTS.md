@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Frontend architecture
+- Keep the shared visual system in src/styles.css and existing site/UI components so marketplace, dashboard and admin pages stay consistent.
+- Treat visual redesigns as presentation-only: preserve existing route URLs, queries, mutations, auth guards, membership rules and payment/notification integrations to avoid changing live behaviour.

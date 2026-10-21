@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight, ImageOff, Maximize2, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { GalleryImage } from "@/lib/property-images";
 
@@ -43,7 +44,8 @@ export function PropertyGallery({ images, title, isLoading }: Props) {
     );
   }
 
-  const current = images[Math.min(index, count - 1)]!;
+  const current = images[Math.min(index, count - 1)];
+  if (!current) return null;
 
   return (
     <div>
@@ -65,14 +67,14 @@ export function PropertyGallery({ images, title, isLoading }: Props) {
           </>
         ) : null}
 
-        <button
+        <Button variant="outline" size="icon"
           type="button"
           onClick={() => setFullscreen(true)}
           aria-label="View photo full screen"
           className="absolute right-3 top-3 rounded-md bg-background/90 p-2 text-foreground shadow-sm transition hover:bg-background"
         >
           <Maximize2 className="size-4" />
-        </button>
+        </Button>
 
         <span className="absolute bottom-3 right-3 rounded-md bg-foreground/80 px-2 py-1 text-xs font-semibold text-background">
           {index + 1} / {count}
@@ -82,19 +84,19 @@ export function PropertyGallery({ images, title, isLoading }: Props) {
       {count > 1 ? (
         <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
           {images.map((img, i) => (
-            <button
+            <Button variant="ghost"
               key={img.id}
               type="button"
               onClick={() => setIndex(i)}
               aria-label={`Show photo ${i + 1}`}
               aria-current={i === index}
               className={cn(
-                "h-16 w-24 shrink-0 overflow-hidden rounded-md border-2 transition",
+                "h-16 w-24 shrink-0 overflow-hidden p-0 rounded-md border-2 transition",
                 i === index ? "border-primary" : "border-transparent opacity-70 hover:opacity-100",
               )}
             >
               <img src={img.url} alt="" className="size-full object-cover" loading="lazy" />
-            </button>
+            </Button>
           ))}
         </div>
       ) : null}
@@ -106,14 +108,14 @@ export function PropertyGallery({ images, title, isLoading }: Props) {
           aria-modal="true"
           aria-label={`${title} photo gallery`}
         >
-          <button
+          <Button variant="outline" size="icon"
             type="button"
             onClick={() => setFullscreen(false)}
             aria-label="Close gallery"
             className="absolute right-4 top-4 rounded-md bg-background/90 p-2"
           >
             <X className="size-5" />
-          </button>
+          </Button>
           <img
             src={current.url}
             alt={`${title} — photo ${index + 1} of ${count}`}
@@ -147,16 +149,16 @@ function GalleryButton({
   children: React.ReactNode;
 }) {
   return (
-    <button
+    <Button variant="outline" size="icon"
       type="button"
       aria-label={label}
       onClick={onClick}
       className={cn(
-        "absolute top-1/2 z-10 -translate-y-1/2 rounded-full bg-background/90 p-2 text-foreground shadow-sm transition hover:bg-background",
+        "absolute top-1/2 z-10 -translate-y-1/2 rounded-md bg-background/90 p-2 text-foreground shadow-sm transition hover:bg-background",
         className,
       )}
     >
       {children}
-    </button>
+    </Button>
   );
 }

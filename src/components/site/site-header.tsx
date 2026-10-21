@@ -1,7 +1,7 @@
 import { BrandLogo } from "@/components/site/brand-logo";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { LogOut, Menu, Plus, ShieldCheck, User, X } from "lucide-react";
+import { LogOut, Menu, ShieldCheck, User, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
@@ -15,8 +15,7 @@ const nav = [
   { to: "/list-your-property", label: "List Property" },
   { to: "/wanted", label: "Wanted" },
   
-  { to: "/services", label: "Services" },
-  { to: "/deal-calculator", label: "Deal Calculator" },
+  { to: "/services", label: "Professional Services" },
   { to: "/guides", label: "Resources" },
   { to: "/pricing", label: "Pricing" },
 ] as const;
@@ -30,10 +29,11 @@ export function SiteHeader() {
     queryKey: ["is-admin", user?.id],
     enabled: Boolean(user?.id),
     queryFn: async () => {
+      if (!user) return false;
       const { data, error } = await supabase
         .from("user_roles")
         .select("role")
-        .eq("user_id", user!.id)
+        .eq("user_id", user.id)
         .eq("role", "admin")
         .maybeSingle();
       if (error) throw error;
@@ -49,45 +49,40 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4">
+      <div className="mx-auto flex min-h-20 max-w-7xl items-center gap-4 px-4">
         <Link to="/" className="flex min-w-0 shrink-0 items-center gap-2.5">
           <BrandLogo className="size-9 shrink-0" />
           <span className="min-w-0 leading-tight">
-            <span className="block truncate font-display text-[15px] font-bold tracking-tight text-foreground">
+            <span className="block truncate font-display text-base font-semibold text-foreground">
               {site.brand.name}
             </span>
-            <span className="hidden max-w-[13rem] truncate text-[10px] tracking-[0.08em] text-muted-foreground uppercase xl:block">
+            <span className="hidden max-w-[13rem] truncate text-[10px] tracking-normal text-muted-foreground uppercase xl:block">
               {site.brand.subtitle}
             </span>
           </span>
         </Link>
 
-        <nav className="mx-auto hidden items-center gap-2 lg:flex">
+        <nav className="site-navigation mx-auto hidden items-center gap-3 xl:flex">
           {nav.map((item) => (
             <Link
               key={item.label}
               to={item.to}
               {...("search" in item ? { search: item.search as never } : {})}
-              className="rounded-full border border-border bg-background px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.04em] uppercase whitespace-nowrap text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground aria-[current=page]:border-primary/60 aria-[current=page]:bg-primary/[0.06] aria-[current=page]:text-foreground"
-              activeProps={{ className: "border-primary/60 bg-primary/[0.06] text-foreground" }}
+              className="py-2 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
+              activeProps={{ className: "text-foreground" }}
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 lg:ml-0">
-          <Button asChild size="sm" className="hidden sm:inline-flex">
-            <Link to="/list-your-property">
-              <Plus className="size-4" /> Add Property
-            </Link>
-          </Button>
+        <div className="ml-auto flex items-center gap-2 xl:ml-0">
           {user ? (
             <>
               {isAdmin.data ? (
                 <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
                   <Link to="/admin-listings">
-                    <ShieldCheck className="size-4" /> Listings admin
+                    <ShieldCheck className="size-4" /> Admin
                   </Link>
                 </Button>
               ) : null}
@@ -110,14 +105,14 @@ export function SiteHeader() {
           ) : (
             <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
               <Link to="/auth">
-                <User className="size-4" /> Login / Register
+                <User className="size-4" /> Sign in / Register
               </Link>
             </Button>
           )}
           <Button
             variant="outline"
             size="icon"
-            className="lg:hidden"
+            className="xl:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
@@ -127,7 +122,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className={cn("border-t border-border lg:hidden", open ? "block" : "hidden")}>
+      <div className={cn("border-t border-border xl:hidden", open ? "block" : "hidden")}>
         <nav className="mx-auto flex max-w-7xl flex-col p-2">
           {nav.map((item) => (
             <Link
@@ -146,7 +141,7 @@ export function SiteHeader() {
             onClick={() => setOpen(false)}
             className="rounded-md px-3 py-3 text-sm font-semibold text-primary"
           >
-            {user ? "My dashboard" : "Login / Register"}
+            {user ? "My dashboard" : "Sign in / Register"}
           </Link>
           {isAdmin.data ? (
             <Link

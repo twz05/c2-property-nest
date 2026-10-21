@@ -20,11 +20,11 @@ export function UpgradeGate({
     <div
       className={
         compact
-          ? "rounded-lg border border-dashed border-border bg-secondary/50 p-4"
-          : "panel-elevated p-5"
+          ? "border-l-2 border-primary bg-secondary/50 p-4"
+          : "border-t-2 border-primary bg-card p-5"
       }
     >
-      <span className="flex size-9 items-center justify-center rounded-lg surface-gold">
+      <span className="inline-flex text-primary">
         <Lock className="size-4" />
       </span>
       <h3 className="mt-3 font-display text-base font-semibold">{title}</h3>
