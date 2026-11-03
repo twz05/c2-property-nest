@@ -10,6 +10,8 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        homeGold: "bg-home-gold text-home-ink hover:bg-home-gold/90 font-bold",
+        homeTeal: "bg-home-teal text-home-light hover:bg-home-teal/90 font-bold",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
           "border border-input bg-background hover:bg-accent hover:text-accent-foreground",

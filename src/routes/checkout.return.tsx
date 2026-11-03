@@ -7,7 +7,7 @@ import { site } from "@/config/site";
 import { draftQuery, submitDraftForReview } from "@/lib/drafts";
 
 const title = `Payment complete | ${site.brand.name}`;
-const description = "Your payment has been received.";
+const description = "View your C2 Property Connect membership or property advertising payment confirmation.";
 
 export const Route = createFileRoute("/checkout/return")({
   staticData: { sitemap: false },
