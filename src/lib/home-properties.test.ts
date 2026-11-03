@@ -1,4 +1,5 @@
-import { describe, expect, test } from "bun:test";
+import { describe, test } from "node:test";
+import { deepStrictEqual, strictEqual } from "node:assert";
 import { selectHomeProperties } from "./home-properties";
 
 const rows = Array.from({ length: 7 }, (_, i) => ({
@@ -7,15 +8,16 @@ const rows = Array.from({ length: 7 }, (_, i) => ({
 
 describe("homepage property selection", () => {
   test("shows at most five properties", () => {
-    expect(selectHomeProperties(rows)).toHaveLength(5);
+    strictEqual(selectHomeProperties(rows).length, 5);
   });
   test("prioritises featured listings then newest", () => {
-    expect(selectHomeProperties(rows).map(row => row.id)).toEqual([0, 6, 5, 4, 3]);
+    deepStrictEqual(selectHomeProperties(rows).map(row => row.id), [0, 6, 5, 4, 3]);
   });
   test("never shows listings awaiting review", () => {
-    expect(selectHomeProperties([{ ...rows[0], id: 10, status: "pending_review" }])).toEqual([]);
+    const pending = { id: 10, featured: true, created_at: "2026-11-01T00:00:00Z", status: "pending_review" };
+    deepStrictEqual(selectHomeProperties([pending]), []);
   });
   test("shows available properties without inventing missing listings", () => {
-    expect(selectHomeProperties(rows.slice(0, 2))).toHaveLength(2);
+    strictEqual(selectHomeProperties(rows.slice(0, 2)).length, 2);
   });
 });
