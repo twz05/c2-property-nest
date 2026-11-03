@@ -14,3 +14,4 @@
 - Treat visual redesigns as presentation-only: preserve existing route URLs, queries, mutations, auth guards, membership rules and payment/notification integrations to avoid changing live behaviour.
 
 - Scope reference-led homepage styling to `.reference-home` and dedicated semantic home tokens; keep account/admin typography and all behavioural modules unchanged so homepage styling cannot disrupt management tools.
+- Keep homepage property ranking in a browser-safe pure selector with tests; reuse the marketplace query and listing cards to preserve publication visibility and sign-in behaviour.

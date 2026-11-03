@@ -1,17 +1,19 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, House, Scale, Mail, Search } from "lucide-react";
 import { useId, useState } from "react";
 import heroImage from "@/assets/hero-property.jpg";
 import { AdvertSlot } from "@/components/site/advert-slot";
+import { ListingCard } from "@/components/site/listing-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { legal } from "@/config/legal";
 import { newsletterSegments, subscribeToNewsletter, type NewsletterSegment } from "@/lib/newsletter";
-import { c2StatusLabels } from "@/lib/properties";
+import { c2StatusLabels, propertiesQuery } from "@/lib/properties";
+import { selectHomeProperties } from "@/lib/home-properties";
 
 const title = "C2 Property Connect — UK Children's Home Property";
 const description = "Discover properties for sale or lease and connect with owners, operators and specialist professionals across the UK children's home property market.";
@@ -27,6 +29,8 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const navigate = useNavigate();
+  const properties = useQuery(propertiesQuery({ sort: "newest" }));
+  const topProperties = selectHomeProperties(properties.data ?? []);
   const [q, setQ] = useState("");
   const [transaction, setTransaction] = useState("any");
   const [status, setStatus] = useState("any");
@@ -62,6 +66,26 @@ function Home() {
         </form>
         <Link to="/properties" className="home-text-link mt-3 flex items-center justify-end gap-2">More filters and all listings <ArrowRight className="size-4" /></Link>
       </div>
+      <section className="home-container home-section" aria-labelledby="home-properties-heading">
+        <div className="home-section-head">
+          <div><p className="home-eyebrow">From the marketplace</p><h2 id="home-properties-heading">Properties to explore.</h2></div>
+          <Link to="/properties" className="home-text-link justify-self-start md:justify-self-end">View all properties <ArrowRight className="size-4" /></Link>
+        </div>
+        {properties.isPending ? (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading properties" role="status">
+            {[0, 1, 2, 3, 4].map(i => <div key={i} className="h-96 animate-pulse rounded-md bg-home-light" />)}
+          </div>
+        ) : properties.isError ? (
+          <div className="border-y border-border py-6"><p>Properties couldn’t be loaded right now.</p><Button variant="homeTeal" className="mt-3" onClick={() => properties.refetch()}>Try again</Button></div>
+        ) : topProperties.length ? (
+          <>
+            {properties.data && properties.data.length < 20 ? <p className="mb-6 border-l-2 border-home-gold pl-4 text-sm text-muted-foreground">We’re a new marketplace, with properties being added regularly. Check back for new opportunities.</p> : null}
+            <div className="home-listings grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {topProperties.map(property => <ListingCard key={property.id} property={property} />)}
+            </div>
+          </>
+        ) : <p className="border-y border-border py-6 text-muted-foreground">New properties will appear here as listings are published.</p>}
+      </section>
       <section className="home-container home-section home-pathways">
         <div className="home-section-head">
           <div><p className="home-eyebrow">A dedicated marketplace</p><h2>Find your way into<br className="hidden sm:block" /> the market.</h2></div>
