@@ -1,5 +1,6 @@
 # Roadmap
 
+- [ ] Match the homepage to the four supplied references in order; preserve admin/dashboard functionality and verify search and navigation.
 - [x] Redesign the frontend across the marketplace, account dashboard and admin pages; preserve all data, permissions, payments, submissions and integrations.
 - [x] Verify public pages, search, registration/reset forms and mobile navigation at desktop, tablet and mobile widths.
 - [ ] Verify signed-in dashboard, admin actions, submission, payment and calculator flows. Blocker: no requesting-user account matches the preview session; user must sign in or approve an explicit account for testing.
