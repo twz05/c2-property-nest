@@ -50,7 +50,7 @@ export function SiteHeader() {
     <header className="reference-header sticky top-0 z-50 border-b border-home-light/15 bg-home-header text-home-light">
       <div className="mx-auto flex min-h-20 max-w-7xl items-center gap-4 px-4">
         <Link to="/" className="flex min-w-0 shrink-0 items-center gap-2.5">
-          <BrandLogo className="size-12 shrink-0" />
+          <BrandLogo className="size-12 shrink-0 rounded-sm bg-home-light p-1" />
           <span className="min-w-0 leading-tight">
             <span className="header-brand-name block text-xl text-home-light">
               {site.brand.name}
@@ -76,7 +76,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 xl:ml-0">
-          <Button asChild variant="homeGold" className="hidden 2xl:inline-flex"><Link to="/list-your-property">List a property <ArrowUpRight /></Link></Button>
+          <Button asChild variant="homeGold" className="hidden xl:inline-flex"><Link to="/list-your-property">List a property <ArrowUpRight /></Link></Button>
           {user ? (
             <>
               {isAdmin.data ? (
