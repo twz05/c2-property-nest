@@ -16,7 +16,7 @@ import { c2StatusLabels, propertiesQuery } from "@/lib/properties";
 import { selectHomeProperties } from "@/lib/home-properties";
 
 const title = "C2 Property Connect — UK Children's Home Property";
-const description = "Discover properties for sale or lease and connect with owners, operators and specialist professionals across the UK children's home property market.";
+const description = "C2 Property Connect connects people looking to buy or lease children's home property with owners, landlords and agents looking to sell or let it. An advertising and introduction platform — we take no part in the transaction.";
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({ meta: [
@@ -48,12 +48,12 @@ function Home() {
         <img src={heroImage} alt="Illustrative British residential property, not an advertised listing" width={1920} height={1088} className="absolute inset-0 size-full object-cover" />
         <div className="reference-hero-shade absolute inset-0" />
         <div className="home-container relative text-home-light">
-          <p className="home-eyebrow hero-eyebrow">A specialist UK marketplace</p>
-          <h1>Property for the <em>next<br className="hidden sm:block" /> chapter</em> in care.</h1>
-          <p className="hero-description">Discover properties for sale or lease and connect with owners, operators and specialist professionals across the UK children's home property market.</p>
+          <p className="home-eyebrow hero-eyebrow">The UK children's home property marketplace</p>
+          <h1>Care property: <em>to buy, to lease,<br className="hidden sm:block" /> to sell, to let</em>.</h1>
+          <p className="hero-description">We connect people looking to buy or lease a children's home property with the owners, landlords and agents looking to sell or let one. We advertise the properties and make the introduction — we have no part in the deal itself.</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Button variant="homeGold" size="lg" asChild><Link to="/properties">Browse properties <ArrowUpRight /></Link></Button>
-            <Button variant="homeGold" size="lg" asChild><Link to="/list-your-property">List a property</Link></Button>
+            <Button variant="homeGold" size="lg" asChild><Link to="/properties">Buy or lease a property <ArrowUpRight /></Link></Button>
+            <Button variant="homeGold" size="lg" asChild><Link to="/list-your-property">Sell or let a property</Link></Button>
           </div>
         </div>
       </section>
@@ -66,6 +66,34 @@ function Home() {
         </form>
         <Link to="/properties" className="home-text-link mt-3 flex items-center justify-end gap-2">More filters and all listings <ArrowRight className="size-4" /></Link>
       </div>
+      <section className="home-container home-purpose" aria-labelledby="home-purpose-heading">
+        <div className="home-purpose-head">
+          <p className="home-eyebrow">What this website is</p>
+          <h2 id="home-purpose-heading">Two sides of one market.</h2>
+          <p className="home-purpose-description">C2 Property Connect is a marketplace, not an estate agency. We publish property advertisements and put the two sides in touch. We do not value properties, negotiate prices, hold deposits or take part in any transaction.</p>
+        </div>
+        <div className="home-purpose-grid">
+          <div className="home-purpose-side home-purpose-demand">
+            <span className="home-eyebrow">Looking to buy or lease</span>
+            <h3>Buyers, tenants and operators</h3>
+            <p>Search properties for sale and to let, save what suits you, and send an enquiry straight to the advertiser. Tell us what you need if you cannot find it.</p>
+            <div className="home-purpose-actions">
+              <Link to="/properties" className="home-text-link">Search properties <ArrowRight className="size-4" /></Link>
+              <Link to="/wanted" className="home-text-link">Post a requirement <ArrowRight className="size-4" /></Link>
+            </div>
+          </div>
+          <div className="home-purpose-side home-purpose-supply">
+            <span className="home-eyebrow">Looking to sell or let</span>
+            <h3>Sellers, landlords and agents</h3>
+            <p>Advertise a property for sale or to let, reach members already searching this market, and receive enquiries directly in your own inbox.</p>
+            <div className="home-purpose-actions">
+              <Link to="/list-your-property" className="home-text-link">Advertise a property <ArrowRight className="size-4" /></Link>
+              <Link to="/pricing" className="home-text-link">See advertising options <ArrowRight className="size-4" /></Link>
+            </div>
+          </div>
+        </div>
+        <p className="home-purpose-note">{legal.short}</p>
+      </section>
       <section className="home-container home-section" aria-labelledby="home-properties-heading">
         <div className="home-section-head">
           <div><p className="home-eyebrow">From the marketplace</p><h2 id="home-properties-heading">Properties to explore.</h2></div>
@@ -88,8 +116,8 @@ function Home() {
       </section>
       <section className="home-container home-section home-pathways">
         <div className="home-section-head">
-          <div><p className="home-eyebrow">A dedicated marketplace</p><h2>Find your way into<br className="hidden sm:block" /> the market.</h2></div>
-          <p>A specialist place to explore children's home property, advertise an opportunity and find the professional support around a deal.</p>
+          <div><p className="home-eyebrow">If you are looking to buy or lease</p><h2>Start with what you<br className="hidden sm:block" /> need to find.</h2></div>
+          <p>Search properties for sale and to let, or tell owners and landlords what you are looking for so they can come to you.</p>
         </div>
         <div className="home-three-grid">
           <Link to="/properties" search={{ transaction: "sale" } as never} className="home-path home-path-sale"><span className="home-eyebrow">01 / For sale</span><h3>Buy a property</h3><p>Explore suitable homes and properties with potential for children's residential care.</p><ArrowUpRight className="home-card-arrow" /></Link>
@@ -99,12 +127,12 @@ function Home() {
       </section>
       <section className="home-market-band">
         <div className="home-container home-market-grid">
-          <div><p className="home-eyebrow">Built around a specialist market</p><h2>More than a property<br className="hidden sm:block" /> search.</h2><p className="home-band-description">C2 Property Connect brings property opportunities, operators and relevant professional services together in one focused marketplace.</p><Link to="/properties" className="home-text-link home-light-link">Explore the marketplace <ArrowRight className="size-4" /></Link></div>
+          <div><p className="home-eyebrow">If you are looking to sell or let</p><h2>Sell or let to a market<br className="hidden sm:block" /> that is already looking.</h2><p className="home-band-description">Advertise a children's home property for sale or to let. Members searching this market see it, and enquiries come to you directly.</p><Link to="/list-your-property" className="home-text-link home-light-link">Advertise a property <ArrowRight className="size-4" /></Link></div>
           <div className="home-member-grid">
-            <Link to="/list-your-property" className="home-member-item"><span className="home-eyebrow">For owners</span><h3>List a property</h3><span className="home-member-action">Submit for review <ArrowUpRight /></span></Link>
-            <Link to="/wanted" className="home-member-item"><span className="home-eyebrow">For operators</span><h3>Post a requirement</h3><span className="home-member-action">Share what you need <ArrowUpRight /></span></Link>
+            <Link to="/list-your-property" className="home-member-item"><span className="home-eyebrow">For sellers</span><h3>Sell a property</h3><span className="home-member-action">Advertise for sale <ArrowUpRight /></span></Link>
+            <Link to="/list-your-property" className="home-member-item"><span className="home-eyebrow">For landlords and agents</span><h3>Let a property</h3><span className="home-member-action">Advertise to let <ArrowUpRight /></span></Link>
+            <Link to="/wanted" className="home-member-item"><span className="home-eyebrow">For buyers and tenants</span><h3>Post a requirement</h3><span className="home-member-action">Share what you need <ArrowUpRight /></span></Link>
             <Link to="/services" className="home-member-item"><span className="home-eyebrow">For professionals</span><h3>Be discovered</h3><span className="home-member-action">View the directory <ArrowUpRight /></span></Link>
-            <Link to="/pricing" className="home-member-item"><span className="home-eyebrow">For members</span><h3>Get market access</h3><span className="home-member-action">See membership <ArrowUpRight /></span></Link>
           </div>
         </div>
       </section>
@@ -119,7 +147,7 @@ function Home() {
       </section>
       <section className="home-process-band">
         <div className="home-container home-process-grid">
-          <div><p className="home-eyebrow">Clear from the outset</p><h2>A straightforward<br className="hidden sm:block" /> marketplace.</h2><p className="home-process-description">C2 Property Connect is an advertising and connection platform. Owners and interested members agree any transaction directly.</p><Link to="/legal/$doc" params={{ doc: "terms" }} className="home-text-link">How the platform works <ArrowRight className="size-4" /></Link></div>
+          <div><p className="home-eyebrow">Clear from the outset</p><h2>A straightforward<br className="hidden sm:block" /> marketplace.</h2><p className="home-process-description">C2 Property Connect is an advertising and connection platform. We publish listings and pass enquiries on — we have no input into price, negotiation or any transaction agreed between users.</p><Link to="/legal/$doc" params={{ doc: "terms" }} className="home-text-link">How the platform works <ArrowRight className="size-4" /></Link></div>
           <div className="home-steps">
             <div><p className="home-eyebrow">01 / Discover</p><h3>Search the marketplace</h3><p>Use location and property details to narrow your search.</p></div>
             <div><p className="home-eyebrow">02 / Connect</p><h3>Review full information</h3><p>Sign in to access listing details and enquiry options, subject to membership.</p></div>
