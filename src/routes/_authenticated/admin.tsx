@@ -32,19 +32,19 @@ type Member = {
 };
 
 /**
- * Current live plans. Anything an admin sets here is granted free of charge —
+ * Current live plans. Anything an admin sets here is granted free of charge:
  * "Complimentary" entries are the same access with no payment attached.
  */
 const MEMBERSHIPS: { value: string; label: string }[] = [
-  { value: "free", label: "Free — browse only, no listings" },
-  { value: "connect", label: "Connect — £29/mo (free when set here)" },
-  { value: "pro_insights", label: "Pro Insights — £49/mo (free when set here)" },
-  { value: "seller_unlimited", label: "Unlimited Listings — £89.99/mo (free when set here)" },
+  { value: "free", label: "Free: browse only, no listings" },
+  { value: "connect", label: "Connect: £29/mo (free when set here)" },
+  { value: "pro_insights", label: "Pro Insights: £49/mo (free when set here)" },
+  { value: "seller_unlimited", label: "Unlimited Listings: £89.99/mo (free when set here)" },
   {
     value: "professional_directory",
-    label: "Professional Directory — £49/mo (free when set here)",
+    label: "Professional Directory: £49/mo (free when set here)",
   },
-  { value: "complimentary", label: "Complimentary — full access, unlimited listings" },
+  { value: "complimentary", label: "Complimentary: full access, unlimited listings" },
 ];
 
 const MEMBERSHIP_LABELS: Record<string, string> = {
@@ -65,9 +65,9 @@ export const Route = createFileRoute("/_authenticated/admin")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { title: `Member admin — ${site.brand.name}` },
+      { title: `Member admin | ${site.brand.name}` },
       { name: "description", content: "Manage member accounts, memberships and admin access." },
-      { property: "og:title", content: `Member admin — ${site.brand.name}` },
+      { property: "og:title", content: `Member admin | ${site.brand.name}` },
       { property: "og:description", content: "Manage member accounts, memberships and admin access." },
       { name: "robots", content: "noindex" },
     ],
@@ -115,7 +115,7 @@ function AdminPage() {
       if (error) throw error;
       // A silent no-op (no row returned) means the change did not persist.
       if (!data || data.membership !== membership) {
-        throw new Error("Membership did not save — the change was rejected.");
+        throw new Error("Membership did not save. The change was rejected.");
       }
       return data;
     },
@@ -149,7 +149,7 @@ function AdminPage() {
   });
 
   if (isAdmin.isLoading) {
-    return <p className="mx-auto max-w-6xl px-4 py-10 text-sm text-muted-foreground">Loading…</p>;
+    return <p className="mx-auto max-w-6xl px-4 py-10 text-sm text-muted-foreground">Loading...</p>;
   }
 
   if (!isAdmin.data) {
@@ -202,8 +202,8 @@ function AdminPage() {
           <tbody>
             {rows.map((m) => (
               <tr key={m.id} className="border-b border-border/60 last:border-0 align-top">
-                <td className="p-3 font-semibold">{m.first_name ?? "—"}</td>
-                <td className="p-3 font-semibold">{m.last_name ?? "—"}</td>
+                <td className="p-3 font-semibold">{m.first_name ?? "-"}</td>
+                <td className="p-3 font-semibold">{m.last_name ?? "-"}</td>
                 <td className="p-3">
                   <p>{m.email}</p>
                   {m.organisation ? (
@@ -270,7 +270,7 @@ function SearchNote() {
   return (
     <p className="mt-4 text-xs text-muted-foreground">
       Login credentials (passwords, Google sign-in) are stored securely by the authentication
-      service and are never visible here — only account details and membership settings.
+      service and are never visible here. Only account details and membership settings.
     </p>
   );
 }

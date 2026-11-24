@@ -39,7 +39,7 @@ export function SiteFooter() {
             </span>
             <p className="font-display text-base font-semibold">{site.brand.name}</p>
           </div>
-          <p className="mt-3 max-w-xs text-sm text-navy-foreground/70">Properties for sale and lease within the UK children’s residential care market.</p>
+          <p className="mt-3 max-w-xs text-sm text-navy-foreground/70">Properties for sale and lease within the UK children's residential care market.</p>
           {site.contact.email ? (
             <a
               href={`mailto:${site.contact.email}`}

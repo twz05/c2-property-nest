@@ -29,9 +29,9 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { title: `Dashboard — ${site.brand.name}` },
+      { title: `Dashboard | ${site.brand.name}` },
       { name: "description", content: "Manage your listings, favourites and enquiries." },
-      { property: "og:title", content: `Dashboard — ${site.brand.name}` },
+      { property: "og:title", content: `Dashboard | ${site.brand.name}` },
       { property: "og:description", content: "Manage your listings, favourites and enquiries." },
       { name: "robots", content: "noindex" },
     ],
@@ -282,7 +282,7 @@ function Dashboard() {
                     <span className="flex-1">
                       <span className="block text-sm font-semibold">{p.title}</span>
                       <span className="block text-xs text-muted-foreground">
-                        {p.town}, {p.outward_postcode} · {priceLabel(p)}
+                        {p.town}, {p.outward_postcode}, {priceLabel(p)}
                       </span>
                     </span>
                     <span className="rounded-md border border-border bg-secondary px-2 py-1 text-xs font-semibold capitalize">
@@ -361,7 +361,7 @@ function Dashboard() {
         <p className="mt-2 text-sm text-muted-foreground">
           You're on the <span className="font-semibold">{membership.label}</span> plan
           {subscription.data?.current_period_end
-            ? ` — renews ${new Date(subscription.data.current_period_end).toLocaleDateString("en-GB")}`
+            ? `, renews ${new Date(subscription.data.current_period_end).toLocaleDateString("en-GB")}`
             : ""}
           .
         </p>
@@ -371,12 +371,12 @@ function Dashboard() {
             {membership.listingLimit === null
               ? "Unlimited listings"
               : founding.data?.open
-                ? `Free while our founding offer lasts — ${founding.data.remaining} of ${founding.data.limit} free listings left site-wide`
+                ? `Free while our founding offer lasts: ${founding.data.remaining} of ${founding.data.limit} free listings left site-wide`
                 : "£20 per listing, or £89.99 a month for unlimited listings"}
           </span>
           {membership.canViewFullDetails
-            ? " · Full listing detail and direct contact unlocked."
-            : " · Upgrade to Connect to unlock full listing detail and direct contact."}
+            ? " Full listing detail and direct contact unlocked."
+            : " Upgrade to Connect to unlock full listing detail and direct contact."}
         </p>
 
         <div className="mt-4 flex flex-wrap gap-2">
@@ -406,7 +406,7 @@ function Dashboard() {
               <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
                 <span className="capitalize">{p.package} listing package</span>
                 <span className="text-muted-foreground">
-                  £{(p.amount / 100).toFixed(2)} · {p.status} ·{" "}
+                  £{(p.amount / 100).toFixed(2)}, {p.status},{" "}
                   {new Date(p.created_at).toLocaleDateString("en-GB")}
                 </span>
               </li>

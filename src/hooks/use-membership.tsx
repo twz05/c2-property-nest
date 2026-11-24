@@ -75,7 +75,7 @@ const directoryLevels: MembershipLevel[] = [
 
 /**
  * Listings are pay-per-listing (£20 one-off) or unlimited on the £89.99
- * monthly plan. The Free plan carries no listing allowance of its own — the
+ * monthly plan. The Free plan carries no listing allowance of its own; the
  * only free listings are the site-wide founding launch slots (see
  * `@/lib/founding`).
  */

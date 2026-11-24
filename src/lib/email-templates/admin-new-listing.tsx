@@ -66,10 +66,10 @@ export const template = {
   component: Email,
   subject: (data: Record<string, any>) =>
     `New listing for review: ${data['title'] ?? 'Untitled property'}`,
-  displayName: 'Admin — new listing submitted',
+  displayName: 'Admin: new listing submitted',
   to: 'contact@c2propertyconnect.co.uk',
   previewData: {
-    title: '8-bed C2 registered children’s home',
+    title: "8-bed C2 registered children's home",
     location: 'Leeds, West Yorkshire',
     transaction: 'sale',
     price: '£750,000',

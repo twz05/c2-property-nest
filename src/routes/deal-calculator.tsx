@@ -63,8 +63,8 @@ function DealCalculatorPage() {
         `Refurbishment: ${gbp(inputs.refurb)}; fees: ${gbp(inputs.fees)}; stamp duty: ${gbp(inputs.stampDuty)}`,
         `Deposit: ${inputs.depositPct}% (${gbp(results.deposit)}); loan: ${gbp(results.loan)} at ${inputs.interestRate}% ${inputs.interestOnly ? "interest only" : `repayment over ${inputs.termYears} years`}`,
         `Operator rent: ${gbp(inputs.rentPcm)} pcm; running costs: ${gbp(inputs.runningCostsPa)} pa; void allowance ${inputs.voidPct}%`,
-        `Results — gross yield ${results.grossYield.toFixed(2)}%, net yield on total cost ${results.netYield.toFixed(2)}%, cash-on-cash ${results.cashOnCash.toFixed(2)}%, DSCR ${results.dscr.toFixed(2)}, monthly cashflow ${gbp(results.monthlyCashflow)}, break-even rent ${gbp(results.breakEvenRentPcm)} pcm`,
-        `Stress tests — ${stress.map((s) => `${s.label}: ${gbp(s.monthlyCashflow)}/mo, DSCR ${s.dscr.toFixed(2)}`).join("; ")}`,
+        `Results: gross yield ${results.grossYield.toFixed(2)}%, net yield on total cost ${results.netYield.toFixed(2)}%, cash-on-cash ${results.cashOnCash.toFixed(2)}%, DSCR ${results.dscr.toFixed(2)}, monthly cashflow ${gbp(results.monthlyCashflow)}, break-even rent ${gbp(results.breakEvenRentPcm)} pcm`,
+        `Stress tests: ${stress.map((s) => `${s.label}: ${gbp(s.monthlyCashflow)}/mo, DSCR ${s.dscr.toFixed(2)}`).join("; ")}`,
       ].join("\n");
       const res = await runAi({ data: { summary } });
       if ("error" in res) throw new Error(res.error);
@@ -226,7 +226,7 @@ function DealCalculatorPage() {
                 onClick={() => analysis.mutate()}
                 disabled={analysis.isPending}
               >
-                {analysis.isPending ? "Analysing…" : "Analyse this deal"}
+                {analysis.isPending ? "Analysing..." : "Analyse this deal"}
               </Button>
               {aiText ? (
                 <div className="mt-4 whitespace-pre-wrap rounded-lg border border-border bg-secondary/40 p-4 text-sm">

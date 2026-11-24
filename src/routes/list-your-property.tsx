@@ -54,7 +54,7 @@ function ListPropertyPage() {
   const resumed = useQuery(draftQuery(draftParam));
 
   // Either a draft just created here, or one resumed from the dashboard /
-  // after an upgrade — so an interrupted submission never loses its data.
+  // after an upgrade, so an interrupted submission never loses its data.
   const propertyId = createdId ?? (resumed.data?.status === "draft" ? resumed.data.id : null);
   /** Unlimited plans (and admins) can publish a saved draft with no extra payment. */
   const canSubmitWithoutPayment = membership.listingLimit === null;
@@ -73,7 +73,7 @@ function ListPropertyPage() {
 
   if (session.isLoading) {
 
-    return <p className="mx-auto max-w-3xl px-4 py-16 text-sm text-muted-foreground">Loading…</p>;
+    return <p className="mx-auto max-w-3xl px-4 py-16 text-sm text-muted-foreground">Loading...</p>;
   }
 
   if (!session.data) {
@@ -100,16 +100,16 @@ function ListPropertyPage() {
         <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Advertise your property</h1>
         <p className="mt-3 text-muted-foreground">
           {founding.data?.open
-            ? `We are still in our founding launch, so the first ${foundingOffer.limit} listings on the whole site are free — no card needed. After that it is £20 once per listing, or £89.99 a month for unlimited listings.`
+            ? `We are still in our founding launch, so the first ${foundingOffer.limit} listings on the whole site are free. No card needed. After that it is £20 once per listing, or £89.99 a month for unlimited listings.`
             : "Tell us about the property and add your photos, then choose how you want to pay: £20 once for this single listing, or £89.99 a month for unlimited listings. Once paid, your listing goes straight into our review queue."}
         </p>
 
         <p className="mt-3 rounded-lg border border-dashed border-border bg-secondary/50 px-4 py-3 text-sm font-semibold">
           {founding.data
             ? founding.data.open
-              ? `${foundingOffer.label} — ${founding.data.remaining} of ${foundingOffer.limit} free listings left`
+              ? `${foundingOffer.label}: ${founding.data.remaining} of ${foundingOffer.limit} free listings left`
               : `All ${foundingOffer.limit} free founding listings have been claimed. Listings are now paid.`
-            : "Checking founding-offer availability…"}
+            : "Checking founding-offer availability..."}
         </p>
 
         {propertyId ? (
@@ -117,7 +117,7 @@ function ListPropertyPage() {
             {draftParam ? (
               <p className="mb-6 rounded-lg border border-border bg-secondary/50 px-4 py-3 text-sm">
                 Picking up where you left off:{" "}
-                <span className="font-semibold">{resumed.data?.title}</span> — everything you
+                <span className="font-semibold">{resumed.data?.title}</span>: everything you
                 entered is still saved.
               </p>
             ) : null}
@@ -125,7 +125,7 @@ function ListPropertyPage() {
             {canSubmitWithoutPayment ? (
               <div className="rounded-xl border border-primary bg-card p-5 shadow-lg">
                 <span className="inline-flex w-fit rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-primary">
-                  {membership.isAdmin ? "Admin" : `${membership.label} plan`} · included
+                  {membership.isAdmin ? "Admin" : `${membership.label} plan`}, included
                 </span>
                 <h2 className="mt-3 font-display text-xl font-semibold">
                   Submit this listing now
@@ -139,20 +139,20 @@ function ListPropertyPage() {
                   disabled={submitDraft.isPending}
                   onClick={() => submitDraft.mutate(propertyId)}
                 >
-                  {submitDraft.isPending ? "Submitting…" : "Submit for review"}
+                  {submitDraft.isPending ? "Submitting..." : "Submit for review"}
                 </Button>
               </div>
             ) : founding.data?.open ? (
               <div className="rounded-xl border border-primary bg-card p-5 shadow-lg">
                 <span className="inline-flex w-fit rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-primary">
-                  Founding offer · free
+                  Founding offer: free
                 </span>
                 <h2 className="mt-3 font-display text-xl font-semibold">
                   Publish this listing free
                 </h2>
                 <p className="mt-2 text-sm text-muted-foreground">
                   {founding.data.remaining} of the first {foundingOffer.limit} listings on{" "}
-                  {site.brand.name} are still free. No payment and no card required — your listing
+                  {site.brand.name} are still free. No payment and no card required. Your listing
                   goes straight into our review queue.
                 </p>
                 <Button
@@ -160,7 +160,7 @@ function ListPropertyPage() {
                   disabled={claimFree.isPending}
                   onClick={() => claimFree.mutate(propertyId)}
                 >
-                  {claimFree.isPending ? "Submitting…" : "Submit for review — free"}
+                  {claimFree.isPending ? "Submitting..." : "Submit for review, free"}
                 </Button>
               </div>
             ) : null}
@@ -226,7 +226,7 @@ function ListPropertyPage() {
                         })
                       }
                     >
-                      {recurring ? `Subscribe — ${p.price}/month` : `Pay ${p.price} once`}
+                      {recurring ? `Subscribe: ${p.price}/month` : `Pay ${p.price} once`}
                     </Button>
 
                     <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
@@ -253,14 +253,14 @@ function ListPropertyPage() {
           <div className="mt-10 panel p-5">
             <h2 className="font-display text-xl font-semibold">
               {resumed.isLoading
-                ? "Loading your draft…"
+                ? "Loading your draft..."
                 : resumed.data
                   ? "This listing has already been submitted"
                   : "Draft not found"}
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
               {resumed.data
-                ? "It is with our review team now — you can track it from your dashboard."
+                ? "It is with our review team now. You can track it from your dashboard."
                 : "We couldn't find that draft on your account."}
             </p>
             <Button asChild className="mt-4">

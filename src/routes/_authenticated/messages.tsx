@@ -16,9 +16,9 @@ export const Route = createFileRoute("/_authenticated/messages")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { title: `Messages — ${site.brand.name}` },
+      { title: `Messages | ${site.brand.name}` },
       { name: "description", content: "Your enquiry conversations." },
-      { property: "og:title", content: `Messages — ${site.brand.name}` },
+      { property: "og:title", content: `Messages | ${site.brand.name}` },
       { property: "og:description", content: "Your enquiry conversations." },
       { name: "robots", content: "noindex" },
     ],
@@ -154,7 +154,7 @@ function MessagesPage() {
         <div className="mt-6">
           <EmptyState
             title="No messages yet"
-            body="When someone enquires about your listing — or you enquire about a property — the conversation appears here."
+            body="When someone enquires about your listing, or you enquire about a property, the conversation appears here."
             action={
               <Button asChild>
                 <Link to="/properties">Browse properties</Link>
@@ -189,7 +189,7 @@ function MessagesPage() {
                       ) : null}
                     </div>
                     <span className="mt-1 block text-xs text-muted-foreground">
-                      {isOwner ? "Enquiry received" : "Enquiry sent"} ·{" "}
+                      {isOwner ? "Enquiry received" : "Enquiry sent"},{" "}
                       {t.properties?.title ?? "Listing"}
                     </span>
                     <span className="mt-1 block text-[11px] text-muted-foreground">
@@ -214,7 +214,7 @@ function MessagesPage() {
                     With {active.properties?.owner_id === user.id ? active.name : "the advertiser"}
                     {active.properties?.slug ? (
                       <>
-                        {" · "}
+                        {", "}
                         <Link
                           to="/properties/$id"
                           params={{ id: active.properties.slug }}
@@ -246,7 +246,7 @@ function MessagesPage() {
                           <p className="whitespace-pre-line">{m.body}</p>
                         </div>
                         <span className="mt-1 text-[11px] text-muted-foreground">
-                          {mine ? "You" : (m.sender_name ?? "Them")} · {when(m.created_at)}
+                          {mine ? "You" : (m.sender_name ?? "Them")}, {when(m.created_at)}
                         </span>
                       </div>
                     );
@@ -263,7 +263,7 @@ function MessagesPage() {
                   <Textarea
                     rows={2}
                     maxLength={2000}
-                    placeholder="Write a reply…"
+                    placeholder="Write a reply..."
                     value={reply}
                     onChange={(e) => setReply(e.target.value)}
                     className="flex-1"

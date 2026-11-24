@@ -34,11 +34,11 @@ const guides = [
   },
   {
     q: "How do I get C2 consent on an ordinary house?",
-    a: "Submit a change of use application to the local planning authority. Expect to address parking and highways, noise and neighbour amenity, the suitability of the location for young people, and access to schools and services. Determination typically takes 8–13 weeks. A supporting statement from the intended operator materially improves the outcome.",
+    a: "Submit a change of use application to the local planning authority. Expect to address parking and highways, noise and neighbour amenity, the suitability of the location for young people, and access to schools and services. Determination typically takes 8 to 13 weeks. A supporting statement from the intended operator materially improves the outcome.",
   },
   {
     q: "How much rent can a children's home pay?",
-    a: "Lease levels are driven by placement income, not local residential comparables. Typical UK leases run £3,000–£10,000 pcm depending on capacity, region and whether the property is consented. A three-child home in the Midlands commonly supports £4,000–£4,500 pcm on a 10-year FRI lease.",
+    a: "Lease levels are driven by placement income, not local residential comparables. Typical UK leases run £3,000 to £10,000 pcm depending on capacity, region and whether the property is consented. A three-child home in the Midlands commonly supports £4,000 to £4,500 pcm on a 10-year FRI lease.",
   },
   {
     q: "What makes a property attractive to an operator?",
@@ -50,7 +50,7 @@ const guides = [
   },
   {
     q: "What returns do C2 investors target?",
-    a: "Gross yields of 12–20% are common where a consented property is let to an established operator. The premium reflects the planning risk taken and the specialist tenant base — model voids, re-letting time and repairing obligations before comparing to standard buy-to-let.",
+    a: "Gross yields of 12 to 20% are common where a consented property is let to an established operator. The premium reflects the planning risk taken and the specialist tenant base. Model voids, re-letting time and repairing obligations before comparing to standard buy-to-let.",
   },
 ];
 
@@ -60,7 +60,7 @@ function GuidesPage() {
       <p className="eyebrow text-primary">Knowledge base</p>
       <h1 className="mt-2 text-3xl font-bold sm:text-4xl">C2 planning &amp; leasing guides</h1>
       <p className="mt-3 text-muted-foreground">
-        The questions landlords, investors and new operators ask us most. General information only —
+        The questions landlords, investors and new operators ask us most. General information only,
         not planning or investment advice.
       </p>
 

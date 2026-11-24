@@ -63,10 +63,10 @@ function CheckoutReturn() {
           {draft ? (
             <p className="mt-4 rounded-lg border border-border bg-secondary/50 px-4 py-3 text-sm">
               {listingSubmitted
-                ? "Your saved listing has been submitted for review — nothing you entered was lost."
+                ? "Your saved listing has been submitted for review. Nothing you entered was lost."
                 : submit.isError
-                  ? "Your payment is recorded. Your draft is safe in your dashboard — open it there to finish submitting."
-                  : "Sending your saved listing for review…"}
+                  ? "Your payment is recorded. Your draft is safe in your dashboard. Open it there to finish submitting."
+                  : "Sending your saved listing for review..."}
             </p>
           ) : null}
         </>

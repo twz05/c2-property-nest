@@ -12,9 +12,9 @@ export const Route = createFileRoute("/_authenticated/listings/$id/edit")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { title: `Edit listing — ${site.brand.name}` },
+      { title: `Edit listing | ${site.brand.name}` },
       { name: "description", content: "Update the details and photos of a property listing." },
-      { property: "og:title", content: `Edit listing — ${site.brand.name}` },
+      { property: "og:title", content: `Edit listing | ${site.brand.name}` },
       { property: "og:description", content: "Update the details and photos of a property listing." },
       { name: "robots", content: "noindex" },
     ],
@@ -51,7 +51,7 @@ function EditListingPage() {
   });
 
   if (listing.isLoading || isAdmin.isLoading) {
-    return <p className="mx-auto max-w-3xl px-4 py-16 text-sm text-muted-foreground">Loading…</p>;
+    return <p className="mx-auto max-w-3xl px-4 py-16 text-sm text-muted-foreground">Loading...</p>;
   }
 
   const row = listing.data;

@@ -83,7 +83,7 @@ function Consent() {
         Connect {clientName} to your {site.brand.name} account
       </h1>
       <p className="mt-3 text-sm text-muted-foreground">
-        {clientName} will be able to search listings and act on your account — viewing your
+        {clientName} will be able to search listings and act on your account: viewing your
         listings, favourites and enquiries, and sending enquiries as you. You can revoke access at
         any time.
       </p>
@@ -94,7 +94,7 @@ function Consent() {
       ) : null}
       <div className="mt-8 flex gap-3">
         <Button className="min-h-11 flex-1" disabled={busy} onClick={() => decide(true)}>
-          {busy ? "Working…" : "Approve"}
+          {busy ? "Working..." : "Approve"}
         </Button>
         <Button
           variant="outline"

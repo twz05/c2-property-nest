@@ -229,7 +229,7 @@ export function PropertyForm({
           propertyId,
           files,
           startIndex: existingImages.data?.length ?? 0,
-          onProgress: (done, total) => setUploading(`Uploading photo ${done} of ${total}…`),
+          onProgress: (done, total) => setUploading(`Uploading photo ${done} of ${total}...`),
         });
       }
       setUploading(null);
@@ -491,7 +491,7 @@ export function PropertyForm({
         <Button type="submit" className="min-h-11 w-full" disabled={save.isPending}>
           {uploading ??
             (save.isPending
-              ? "Saving…"
+              ? "Saving..."
               : (submitLabel ?? (isEdit ? "Save changes" : "Submit property for review")))}
         </Button>
         <p className="mt-3 text-xs text-muted-foreground">{site.disclaimer}</p>

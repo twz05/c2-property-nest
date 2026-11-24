@@ -11,7 +11,7 @@ export function PaymentTestModeBanner() {
   if (clientToken.startsWith("pk_test_")) {
     return (
       <div className="w-full border-b border-border bg-secondary px-4 py-2 text-center text-sm text-muted-foreground">
-        Payments in the preview are in test mode — no money is taken.
+        Payments in the preview are in test mode. No money is taken.
       </div>
     );
   }

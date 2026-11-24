@@ -179,7 +179,7 @@ function ServiceProfilePage() {
       </p>
 
       {membership.loading ? (
-        <p className="mt-8 text-sm text-muted-foreground">Checking your membership…</p>
+        <p className="mt-8 text-sm text-muted-foreground">Checking your membership...</p>
       ) : !membership.canListServices ? (
         <div className="mt-8">
           <UpgradeGate
@@ -320,7 +320,7 @@ function ServiceProfilePage() {
 
         <div className="flex flex-wrap gap-3">
           <Button type="submit" disabled={save.isPending}>
-            {save.isPending ? "Saving…" : "Submit for review"}
+            {save.isPending ? "Saving..." : "Submit for review"}
           </Button>
           <Button
             type="button"

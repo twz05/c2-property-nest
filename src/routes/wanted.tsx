@@ -21,9 +21,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { notifyRequestPosted } from "@/lib/notifications.functions";
 import { propertyTypes, ukRegions } from "@/lib/properties";
 
-const title = `Wanted — property requests | ${site.brand.name}`;
+const title = `Wanted: property requests | ${site.brand.name}`;
 const description =
-  "See what C2 operators, investors and landlords are actively looking for across the UK — and post your own requirement for sourcers and agents to match.";
+  "See what C2 operators, investors and landlords are actively looking for across the UK, and post your own requirement for sourcers and agents to match.";
 
 export const Route = createFileRoute("/wanted")({
   staticData: { sitemap: true },
@@ -303,17 +303,17 @@ function WantedPage() {
               rows={4}
               value={form.details}
               onChange={(e) => set("details", e.target.value)}
-              placeholder="Planning status, timescales, condition, staff accommodation…"
+              placeholder="Planning status, timescales, condition, staff accommodation"
             />
           </div>
 
           <div className="sm:col-span-2">
             <Button type="submit" disabled={post.isPending}>
-              {post.isPending ? "Posting…" : "Post request"}
+              {post.isPending ? "Posting..." : "Post request"}
             </Button>
             <p className="mt-2 text-xs text-muted-foreground">
               Your name or company is shown with the request. Your email and phone number are
-              never published — enquiries come through us.
+              never published. Enquiries come through us.
             </p>
           </div>
         </form>
@@ -345,7 +345,7 @@ function WantedPage() {
                 {r.areas || r.region ? (
                   <p className="mt-1.5 flex items-center gap-1.5 text-sm text-muted-foreground">
                     <MapPin className="size-3.5" />
-                    {[r.areas, r.region].filter(Boolean).join(" · ")}
+                    {[r.areas, r.region].filter(Boolean).join(", ")}
                   </p>
                 ) : null}
                 <ul className="mt-3 flex flex-wrap gap-2 text-xs text-muted-foreground">
@@ -361,7 +361,7 @@ function WantedPage() {
                 </ul>
                 {r.details ? <p className="mt-3 text-sm">{r.details}</p> : null}
                 <p className="mt-4 text-xs text-muted-foreground">
-                  Posted by {r.display_name ?? "C2 member"} ·{" "}
+                  Posted by {r.display_name ?? "C2 member"},{" "}
                   {new Date(r.created_at).toLocaleDateString("en-GB")}
                 </p>
                 <Button asChild variant="outline" size="sm" className="mt-4">

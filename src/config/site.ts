@@ -1,6 +1,6 @@
 /**
  * Central brand + commercial configuration.
- * Rename the business, change prices or update stats here — never in components.
+ * Rename the business, change prices or update stats here, never in components.
  */
 export const site = {
   brand: {
@@ -22,7 +22,7 @@ export const site = {
   /**
    * Marketplace statistics shown on the homepage.
    * DEVELOPER NOTE: these are placeholder demo values. Replace them with real,
-   * verifiable figures before publishing — unverified figures must not be
+   * verifiable figures before publishing; unverified figures must not be
    * presented as factual claims. Set a value to "" to show the placeholder text.
    */
   stats: [

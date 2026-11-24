@@ -1,6 +1,6 @@
 /**
  * Central payment catalogue. Price IDs must match the products created with
- * the payments provider — never hardcode them in components.
+ * the payments provider, never hardcode them in components.
  */
 
 /** Formats a GBP amount, hiding pence when the price is whole pounds. */
@@ -232,7 +232,7 @@ export function annualSaving(tier: PlanTier) {
   return tier.monthly * 12 - tier.yearly;
 }
 
-/** Founding launch offer — first N approved listings are free. */
+/** Founding launch offer: first N approved listings are free. */
 export const foundingOffer = {
   limit: 100,
   label: "Founding Launch Offer: First 100 Approved Listings Free",

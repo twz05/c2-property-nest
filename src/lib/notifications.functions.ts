@@ -3,7 +3,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 /**
  * Notifies the C2 inbox that a listing was submitted for verification.
- * The caller only supplies a property id — everything emailed is read
+ * The caller only supplies a property id: everything emailed is read
  * server-side, and the recipient is fixed inside the template.
  */
 export const notifyListingSubmitted = createServerFn({ method: "POST" })
@@ -22,7 +22,7 @@ export const notifyListingSubmitted = createServerFn({ method: "POST" })
       )
       .eq("id", data.propertyId)
       .maybeSingle();
-    // Only listings actually awaiting review trigger the email — drafts are silent.
+    // Only listings actually awaiting review trigger the email; drafts are silent.
     if (!property || property.status !== "pending") return { sent: false };
 
     const { data: profile } = await supabase

@@ -51,7 +51,7 @@ function supabasePublishableKey(): string {
   throw new Error("SUPABASE_PUBLISHABLE_KEY, SUPABASE_PUBLISHABLE_KEYS, or SUPABASE_ANON_KEY is required");
 }
 
-/** No caller identity — RLS runs as `anon`. Public reads only. */
+/** No caller identity: RLS runs as `anon`. Public reads only. */
 export function supabaseAnon() {
   return createClient(supabaseProjectUrl(), supabasePublishableKey(), {
     auth: { persistSession: false, autoRefreshToken: false },

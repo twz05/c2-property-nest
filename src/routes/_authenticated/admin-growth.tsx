@@ -14,9 +14,9 @@ import { newsletterSegments, segmentLabel } from "@/lib/newsletter";
 export const Route = createFileRoute("/_authenticated/admin-growth")({
   staticData: { sitemap: false },
   head: () => ({ meta: [
-    { title: "Audience and growth — C2 Property Connect" },
+    { title: "Audience and growth | C2 Property Connect" },
     { name: "description", content: "Manage C2 Property Connect newsletter subscribers and audience segments." },
-    { property: "og:title", content: "Audience and growth — C2 Property Connect" },
+    { property: "og:title", content: "Audience and growth | C2 Property Connect" },
     { property: "og:description", content: "Manage C2 Property Connect newsletter subscribers and audience segments." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
@@ -89,7 +89,7 @@ function AdminGrowthPage() {
     URL.revokeObjectURL(url);
   };
 
-  if (loading) return <div className="mx-auto max-w-6xl px-4 py-14 text-muted-foreground">Loading…</div>;
+  if (loading) return <div className="mx-auto max-w-6xl px-4 py-14 text-muted-foreground">Loading...</div>;
 
   if (!isAdmin) {
     return (
@@ -141,7 +141,7 @@ function AdminGrowthPage() {
         </div>
 
         {subscribers.isLoading ? (
-          <p className="mt-4 text-sm text-muted-foreground">Loading subscribers…</p>
+          <p className="mt-4 text-sm text-muted-foreground">Loading subscribers...</p>
         ) : rows.length === 0 ? (
           <p className="mt-4 text-sm text-muted-foreground">No subscribers match this filter yet.</p>
         ) : (
@@ -163,7 +163,7 @@ function AdminGrowthPage() {
                     <td className="py-2">
                       <Badge variant="secondary">{segmentLabel(r.segment)}</Badge>
                     </td>
-                    <td className="py-2 text-muted-foreground">{r.source ?? "—"}</td>
+                    <td className="py-2 text-muted-foreground">{r.source ?? "-"}</td>
                     <td className="py-2 text-muted-foreground">
                       {new Date(r.created_at).toLocaleDateString("en-GB")}
                     </td>

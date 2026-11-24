@@ -17,7 +17,7 @@ import { site } from "@/config/site";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 
-const title = `Login or register — ${site.brand.name}`;
+const title = `Login or register | ${site.brand.name}`;
 const description =
   "Sign in to the C2 Property Connect membership area to manage listings, favourites and enquiries.";
 
@@ -163,8 +163,8 @@ function LoginForm({ next }: { next?: string | undefined }) {
         </div>
         {resetSent ? (
           <p className="rounded-lg border border-border bg-secondary/40 p-4 text-sm">
-            If an account exists for {email}, a reset link is on its way. The link expires shortly —
-            check your spam folder if it doesn't arrive.
+            If an account exists for {email}, a reset link is on its way. The link expires shortly.
+            Check your spam folder if it doesn't arrive.
           </p>
         ) : (
           <>
@@ -180,7 +180,7 @@ function LoginForm({ next }: { next?: string | undefined }) {
               />
             </div>
             <Button type="submit" className="w-full min-h-11" disabled={loading}>
-              {loading ? "Sending…" : "Send reset link"}
+              {loading ? "Sending..." : "Send reset link"}
             </Button>
           </>
         )}
@@ -249,7 +249,7 @@ function LoginForm({ next }: { next?: string | undefined }) {
         />
       </div>
       <Button type="submit" className="w-full min-h-11" disabled={loading}>
-        {loading ? "Signing in…" : "Sign in"}
+        {loading ? "Signing in..." : "Sign in"}
       </Button>
     </form>
   );
@@ -274,7 +274,7 @@ function RegisterForm({ next }: { next?: string | undefined }) {
       <div className="panel mt-4 p-5 text-sm">
         <p className="font-semibold">Account created</p>
         <p className="mt-2 text-muted-foreground">
-          Your membership for {form.email} is active. Taking you to your dashboard…
+          Your membership for {form.email} is active. Taking you to your dashboard...
         </p>
       </div>
     );
@@ -385,7 +385,7 @@ function RegisterForm({ next }: { next?: string | undefined }) {
         I consent to {site.brand.name} storing these details to operate my account.
       </label>
       <Button type="submit" className="w-full min-h-11" disabled={loading || !consent}>
-        {loading ? "Creating account…" : "Create account"}
+        {loading ? "Creating account..." : "Create account"}
       </Button>
     </form>
   );

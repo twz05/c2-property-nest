@@ -72,14 +72,14 @@ export const template = {
   component: Email,
   subject: (data: Record<string, any>) =>
     `New wanted request: ${data['headline'] ?? 'Property request'}`,
-  displayName: 'Admin — new wanted request',
+  displayName: 'Admin: new wanted request',
   to: 'contact@c2propertyconnect.co.uk',
   previewData: {
     headline: '6-bed C2 home wanted in the North West',
     transaction: 'lease',
     location: 'Manchester, Bolton, Wigan',
     propertyType: 'Detached house',
-    requirements: 'From 6 bedrooms · capacity 4+',
+    requirements: 'From 6 bedrooms, capacity 4+',
     budget: 'Up to £4,000 pcm',
     details: 'Vacant possession preferred, ready within three months.',
     memberName: 'Jane Smith',

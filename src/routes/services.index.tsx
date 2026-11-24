@@ -115,7 +115,7 @@ function DirectoryPage() {
 
       <div className="mt-8">
         {providers.isLoading ? (
-          <p className="text-sm text-muted-foreground">Loading directory…</p>
+          <p className="text-sm text-muted-foreground">Loading directory...</p>
         ) : providers.data && providers.data.length > 0 ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {providers.data.map((p) => (

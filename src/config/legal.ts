@@ -2,7 +2,7 @@ import { site } from "@/config/site";
 
 /**
  * Central legal copy. Every disclaimer on the site must come from here so the
- * positioning stays consistent — never re-write these strings in a component.
+ * positioning stays consistent, never re-write these strings in a component.
  *
  * NOTE: this wording is a clear plain-English starting point and is marked for
  * independent legal review before relying on it commercially.

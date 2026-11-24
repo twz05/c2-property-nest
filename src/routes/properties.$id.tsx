@@ -33,8 +33,8 @@ export const Route = createFileRoute("/properties/$id")({
     const p = loaderData?.property;
     const place = p ? [p.town, p.county].filter(Boolean).join(", ") : "";
     const t = p
-      ? `${p.title}${place ? ` — ${place}` : ""} | ${site.brand.name}`.slice(0, 65)
-      : `Property ${params.id} — ${site.brand.name}`;
+      ? `${p.title}${place ? `, ${place}` : ""} | ${site.brand.name}`.slice(0, 65)
+      : `Property ${params.id} | ${site.brand.name}`;
     const d = p
       ? `${p.title}${place ? ` in ${place}` : ""}. ${p.transaction === "lease" ? "Available to lease" : "For sale"}${p.bedrooms ? `, ${p.bedrooms} bedrooms` : ""}${p.capacity ? `, ${p.capacity} places` : ""}. ${(p.summary ?? p.description ?? "").replace(/\s+/g, " ").trim()}`.slice(
           0,
@@ -168,7 +168,7 @@ function PropertyDetail() {
 
           <p className="mt-2 flex items-center gap-1.5 text-base text-muted-foreground">
             <MapPin className="size-4" /> {property.town}, {property.outward_postcode}
-            {property.local_authority ? ` · ${property.local_authority}` : ""}
+            {property.local_authority ? `, ${property.local_authority}` : ""}
           </p>
           <p className="mt-3 font-display text-2xl font-semibold text-primary sm:text-3xl">
             {priceLabel(property)}
@@ -200,7 +200,7 @@ function PropertyDetail() {
                 {unlocked
                   ? (property.description ?? property.summary)
                   : (property.summary ??
-                    `${(property.description ?? "").slice(0, 260).trimEnd()}…`)}
+                    `${(property.description ?? "").slice(0, 260).trimEnd()}...`)}
               </p>
               {!unlocked ? (
                 <div className="mt-4">
@@ -243,8 +243,8 @@ function PropertyDetail() {
               Declared status: <strong>{property.c2_status.replaceAll("_", " ")}</strong>
               {property.planning_reference
                 ? unlocked
-                  ? ` · Reference ${property.planning_reference}`
-                  : " · Planning reference available to members"
+                  ? `, Reference ${property.planning_reference}`
+                  : ", planning reference available to members"
                 : ""}
             </p>
             <p className="mt-3 text-sm text-muted-foreground">{site.disclaimer}</p>
@@ -254,7 +254,7 @@ function PropertyDetail() {
             <section className="mt-6 panel p-5">
               <h2 className="font-display text-xl font-semibold">Investment summary</h2>
               <p className="mt-3 text-base">
-                Annual rent {gbp(annualRent ?? 0)} · Illustrative gross yield {grossYield.toFixed(1)}%
+                Annual rent {gbp(annualRent ?? 0)}. Illustrative gross yield {grossYield.toFixed(1)}%
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
                 Illustrative only. Not financial advice.
@@ -273,7 +273,7 @@ function PropertyDetail() {
           ) : (
             <UpgradeGate
               title="Contact this advertiser"
-              body="Direct contact with the sourcer, agent or landlord — plus saved searches and property alerts — is included from Connect membership upwards."
+              body="Direct contact with the sourcer, agent or landlord, plus saved searches and property alerts, is included from Connect membership upwards."
               cta="Unlock with Connect"
             />
           )}
@@ -404,7 +404,7 @@ function EnquiryForm({ propertyId }: { propertyId: string }) {
         </label>
       </div>
       <Button type="submit" className="mt-4 w-full min-h-11" disabled={!consent || mutation.isPending}>
-        {mutation.isPending ? "Sending…" : "Send enquiry"}
+        {mutation.isPending ? "Sending..." : "Send enquiry"}
       </Button>
     </form>
   );

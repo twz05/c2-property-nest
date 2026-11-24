@@ -52,9 +52,9 @@ export const Route = createFileRoute("/_authenticated/admin-listings")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { title: `Listings admin — ${site.brand.name}` },
+      { title: `Listings admin | ${site.brand.name}` },
       { name: "description", content: "See, edit, publish or remove every listing on the site." },
-      { property: "og:title", content: `Listings admin — ${site.brand.name}` },
+      { property: "og:title", content: `Listings admin | ${site.brand.name}` },
       { property: "og:description", content: "See, edit, publish or remove every listing on the site." },
       { name: "robots", content: "noindex" },
     ],
@@ -233,7 +233,7 @@ function ListingAdminPage() {
   }, [all, tab, search, owners.data]);
 
   if (isAdmin.isLoading) {
-    return <div className="mx-auto max-w-6xl px-4 py-16 text-sm text-muted-foreground">Loading…</div>;
+    return <div className="mx-auto max-w-6xl px-4 py-16 text-sm text-muted-foreground">Loading...</div>;
   }
 
   if (!isAdmin.data) {
@@ -345,13 +345,13 @@ function ListingAdminPage() {
                     </div>
                     <p className="mt-1 text-sm text-muted-foreground">
                       {l.town}
-                      {l.outward_postcode ? `, ${l.outward_postcode}` : ""} ·{" "}
-                      {l.transaction === "lease" ? "To lease" : "For sale"} · {money(l)} ·{" "}
+                      {l.outward_postcode ? `, ${l.outward_postcode}` : ""},{" "}
+                      {l.transaction === "lease" ? "To lease" : "For sale"}, {money(l)}, {" "}
                       {c2StatusLabels[l.c2_status]}
                     </p>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      {l.bedrooms} bed · {l.bathrooms} bath
-                      {l.capacity ? ` · capacity ${l.capacity}` : ""} · added {when(l.created_at)}
+                      {l.bedrooms} bed, {l.bathrooms} bath
+                      {l.capacity ? `, capacity ${l.capacity}` : ""}, added {when(l.created_at)}
                     </p>
                     <p className="mt-1 text-xs">
                       <span className="text-muted-foreground">Listed by: </span>
@@ -360,14 +360,14 @@ function ListingAdminPage() {
                       </span>
                       {owner?.email ? (
                         <>
-                          {" · "}
+                          {", "}
                           <a className="underline" href={`mailto:${owner.email}`}>
                             {owner.email}
                           </a>
                         </>
                       ) : null}
-                      {owner?.organisation ? ` · ${owner.organisation}` : ""}
-                      {owner?.phone ? ` · ${owner.phone}` : ""}
+                      {owner?.organisation ? `, ${owner.organisation}` : ""}
+                      {owner?.phone ? `, ${owner.phone}` : ""}
                     </p>
                     {l.review_note ? (
                       <p className="mt-2 rounded-md bg-secondary p-2 text-xs">
@@ -526,7 +526,7 @@ function ListingDetail({
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Features
             </p>
-            <p className="mt-1">{features.length > 0 ? features.join(" · ") : "None listed"}</p>
+            <p className="mt-1">{features.length > 0 ? features.join(", ") : "None listed"}</p>
           </div>
 
           <div>
@@ -577,15 +577,15 @@ function ListingDetail({
               <li key={e.id} className="rounded-lg border border-border p-3 text-sm">
                 <p className="font-semibold">
                   {e.name}
-                  {e.organisation ? ` · ${e.organisation}` : ""}
-                  {e.role ? ` · ${e.role}` : ""}
+                  {e.organisation ? `, ${e.organisation}` : ""}
+                  {e.role ? `, ${e.role}` : ""}
                 </p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
                   <a className="underline" href={`mailto:${e.email}`}>
                     {e.email}
                   </a>
-                  {e.phone ? ` · ${e.phone}` : ""} · prefers {e.preferred_contact} ·{" "}
-                  {when(e.created_at)} · {e.status}
+                  {e.phone ? `, ${e.phone}` : ""}, prefers {e.preferred_contact},{" "}
+                  {when(e.created_at)}, {e.status}
                 </p>
                 <p className="mt-2 whitespace-pre-line">{e.message}</p>
                 <Link to="/messages" className="mt-2 inline-block text-xs font-semibold underline">
@@ -604,7 +604,7 @@ function Row({ label, value }: { label: string; value: string | null }) {
   return (
     <>
       <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className="text-sm">{value || "—"}</dd>
+      <dd className="text-sm">{value || "-"}</dd>
     </>
   );
 }

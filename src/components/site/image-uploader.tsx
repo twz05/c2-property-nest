@@ -1,4 +1,4 @@
-import { ImagePlus, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, ImagePlus, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -61,7 +61,7 @@ export function ImageUploader({ files, onChange, disabled }: Props) {
         <ImagePlus className="size-6 text-primary" />
         <span className="text-sm font-semibold">Add photos</span>
         <span className="text-xs text-muted-foreground">
-          Drag and drop or browse — add as many as you like. JPG, PNG, WebP or AVIF, up to 8MB each.
+          Drag and drop or browse. Add as many as you like. JPG, PNG, WebP or AVIF, up to 8MB each.
           The first photo is the main image.
         </span>
         <input
@@ -112,7 +112,7 @@ export function ImageUploader({ files, onChange, disabled }: Props) {
                     disabled={i === 0}
                     onClick={() => move(i, i - 1)}
                   >
-                    ←
+                    <ChevronLeft className="size-3.5" />
                   </Button>
                   <Button
                     type="button"
@@ -122,7 +122,7 @@ export function ImageUploader({ files, onChange, disabled }: Props) {
                     disabled={i === files.length - 1}
                     onClick={() => move(i, i + 1)}
                   >
-                    →
+                    <ChevronRight className="size-3.5" />
                   </Button>
                 </div>
               </li>

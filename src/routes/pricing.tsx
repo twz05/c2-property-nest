@@ -79,7 +79,7 @@ function PricingPage() {
       <h1 className="mt-2 text-3xl font-semibold sm:text-4xl">Membership and property advertising</h1>
       <div className="gold-rule mt-4" />
       <p className="mt-5 max-w-2xl text-muted-foreground">
-        One membership fee — never a percentage. {site.brand.name} does not take commission from any
+        One membership fee, never a percentage. {site.brand.name} does not take commission from any
         transaction agreed between users.
       </p>
 
@@ -90,8 +90,8 @@ function PricingPage() {
             <p className="font-display text-base font-semibold">Memberships renew automatically</p>
             <p className="mt-1 text-sm text-muted-foreground">
               Every membership below is a recurring subscription. Your card is charged the same
-              amount each month (or each year) until you cancel. Cancel any time in your dashboard —
-              access continues to the end of the period you have paid for.
+              amount each month (or each year) until you cancel. Cancel any time in your dashboard.
+              Access continues to the end of the period you have paid for.
             </p>
           </div>
         </div>
@@ -102,7 +102,7 @@ function PricingPage() {
               Only one thing is a one-off: a single listing
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Listing one property costs {formatGbp(20)} as a single payment — nothing recurring. If
+              Listing one property costs {formatGbp(20)} as a single payment, nothing recurring. If
               you list regularly, Unlimited Listings is {formatGbp(89.99)} per month, billed until
               cancelled.
             </p>
@@ -170,7 +170,7 @@ function PricingPage() {
 
           <Section
             eyebrow="Deal sourcers & landlords"
-            heading="Advertise your opportunities — £20 once, or £89.99 a month for unlimited"
+            heading="Advertise your opportunities: £20 once, or £89.99 a month for unlimited"
             tiers={sellerTiers}
             interval={interval}
             onCheckout={startCheckout}
@@ -312,7 +312,7 @@ function TierCard({
               ? billingTerms.oneOff
               : `You will be charged ${formatGbp(amount)} every ${
                   interval === "monthly" ? "month" : "year"
-                } automatically until you cancel. Cancel any time — no notice period, no commission.`}
+                } automatically until you cancel. Cancel any time: no notice period, no commission.`}
           </span>
         </p>
       ) : null}
@@ -351,7 +351,7 @@ function TierCard({
           variant={tier.highlight ? "default" : "outline"}
           onClick={() => onCheckout(priceId)}
         >
-          Subscribe — {formatGbp(amount)}/{interval === "monthly" ? "month" : "year"}
+          Subscribe: {formatGbp(amount)}/{interval === "monthly" ? "month" : "year"}
         </Button>
       )}
     </div>

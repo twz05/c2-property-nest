@@ -60,7 +60,7 @@ export const template = {
   component: Email,
   subject: (data: Record<string, any>) =>
     `New subscription: ${data['planName'] ?? 'membership'}`,
-  displayName: 'Admin — new subscription',
+  displayName: 'Admin: new subscription',
   to: 'contact@c2propertyconnect.co.uk',
   previewData: {
     planName: 'Unlimited Listings',

@@ -183,7 +183,7 @@ function PropertiesPage() {
           </h2>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-muted-foreground">
-              {isLoading ? "Searching…" : `${data?.length ?? 0} properties`}
+              {isLoading ? "Searching..." : `${data?.length ?? 0} properties`}
             </p>
 
             <div className="w-48">

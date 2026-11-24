@@ -144,7 +144,7 @@ export async function notifyAdminNewRequest(
       request.capacity_min ? `capacity ${request.capacity_min}+` : null,
     ]
       .filter(Boolean)
-      .join(" · ") || "Not specified";
+      .join(", ") || "Not specified";
 
   return sendTemplateEmail("admin-new-request", "contact@c2propertyconnect.co.uk", {
     idempotencyKey: `admin-new-request-${request.id}`,
@@ -152,7 +152,7 @@ export async function notifyAdminNewRequest(
       headline: request.headline ?? "Property request",
       transaction: request.transaction ?? "sale",
       location:
-        [request.areas, request.region].filter(Boolean).join(" — ") || "Not provided",
+        [request.areas, request.region].filter(Boolean).join(", ") || "Not provided",
       propertyType: request.property_type ?? "Any",
       requirements: size,
       budget:

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { Bath, BedDouble, ImageOff, MapPin, Users } from "lucide-react";
+import { ArrowUpRight, Bath, BedDouble, ImageOff, MapPin, Users } from "lucide-react";
 import { StatusBadge } from "@/components/site/status-badge";
 import { useAuth } from "@/hooks/use-auth";
 import { priceLabel, type PropertyRow } from "@/lib/properties";
@@ -78,7 +78,7 @@ export function ListingCard({ property }: { property: PropertyRow }) {
               </span>
             ) : null}
           </dl>
-          <p className="mt-4 flex items-center justify-between border-t border-border pt-3 text-sm font-semibold text-primary">View property <span aria-hidden="true">↗</span></p>
+          <p className="mt-4 flex items-center justify-between border-t border-border pt-3 text-sm font-semibold text-primary">View property <ArrowUpRight className="size-3.5" aria-hidden="true" /></p>
         </div>
       </Link>
     </article>

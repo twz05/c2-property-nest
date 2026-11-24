@@ -67,7 +67,7 @@ export function CookieConsent() {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     } catch {
-      /* storage unavailable — treat as session-only consent */
+      /* storage unavailable: treat as session-only consent */
     }
     setPrefs(next);
     setManaging(false);

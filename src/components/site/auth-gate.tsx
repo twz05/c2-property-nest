@@ -24,7 +24,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-24 text-sm text-muted-foreground">Loading…</div>
+      <div className="mx-auto max-w-3xl px-4 py-24 text-sm text-muted-foreground">Loading...</div>
     );
   }
 

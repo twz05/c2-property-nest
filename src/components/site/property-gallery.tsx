@@ -52,7 +52,7 @@ export function PropertyGallery({ images, title, isLoading }: Props) {
       <div className="panel relative aspect-[4/3] md:aspect-[3/2] max-h-[55vh] overflow-hidden bg-secondary">
         <img
           src={current.url}
-          alt={`${title} — photo ${index + 1} of ${count}`}
+          alt={`${title}, photo ${index + 1} of ${count}`}
           className="size-full object-cover"
         />
 
@@ -118,7 +118,7 @@ export function PropertyGallery({ images, title, isLoading }: Props) {
           </Button>
           <img
             src={current.url}
-            alt={`${title} — photo ${index + 1} of ${count}`}
+            alt={`${title}, photo ${index + 1} of ${count}`}
             className="max-h-full max-w-full object-contain"
           />
           {count > 1 ? (

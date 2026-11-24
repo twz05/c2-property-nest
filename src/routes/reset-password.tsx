@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { site } from "@/config/site";
 import { supabase } from "@/integrations/supabase/client";
 
-const title = `Set a new password — ${site.brand.name}`;
+const title = `Set a new password | ${site.brand.name}`;
 const description = "Choose a new password for your C2 Property Connect account.";
 
 export const Route = createFileRoute("/reset-password")({
@@ -105,7 +105,7 @@ function ResetPasswordPage() {
           />
         </div>
         <Button type="submit" className="w-full min-h-11" disabled={loading || !ready}>
-          {loading ? "Updating…" : "Update password"}
+          {loading ? "Updating..." : "Update password"}
         </Button>
       </form>
 

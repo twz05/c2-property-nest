@@ -50,7 +50,7 @@ export const interpretDeal = createServerFn({ method: "POST" })
         }),
       });
 
-      if (response.status === 429) return { error: "AI is busy right now — try again shortly." };
+      if (response.status === 429) return { error: "AI is busy right now. Try again shortly." };
       if (response.status === 402) return { error: "AI credits exhausted. Please top up." };
       if (!response.ok) return { error: "AI analysis failed. Please try again." };
 

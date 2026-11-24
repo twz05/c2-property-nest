@@ -181,7 +181,7 @@ function AdminDirectoryPage() {
   });
 
   if (isAdmin.isLoading) {
-    return <p className="mx-auto max-w-5xl px-4 py-20 text-muted-foreground">Checking access…</p>;
+    return <p className="mx-auto max-w-5xl px-4 py-20 text-muted-foreground">Checking access...</p>;
   }
   if (!isAdmin.data) {
     return (
@@ -220,7 +220,7 @@ function AdminDirectoryPage() {
                   </span>
                 </div>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  {p.email ?? "No email"} · {p.phone ?? "No phone"} · /services/{p.slug}
+                  {p.email ?? "No email"}, {p.phone ?? "No phone"}, /services/{p.slug}
                 </p>
                 {p.tagline ? <p className="mt-2 text-sm">{p.tagline}</p> : null}
                 <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -345,7 +345,7 @@ function AdminDirectoryPage() {
               </div>
             </div>
             <Button type="submit" disabled={createAdvert.isPending}>
-              {createAdvert.isPending ? "Creating…" : "Create advert"}
+              {createAdvert.isPending ? "Creating..." : "Create advert"}
             </Button>
           </form>
 
@@ -359,7 +359,7 @@ function AdminDirectoryPage() {
                     {a.active ? "Active" : "Paused"}
                   </Badge>
                   <span className="text-xs text-muted-foreground">
-                    {a.impressions} impressions · {a.clicks} clicks
+                    {a.impressions} impressions, {a.clicks} clicks
                   </span>
                 </div>
                 <p className="mt-2 truncate text-sm text-muted-foreground">{a.target_url}</p>

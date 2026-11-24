@@ -18,7 +18,7 @@ export const Route = createFileRoute("/services/$slug")({
   staticData: { sitemap: false },
   head: ({ params }) => {
     const name = params.slug.replace(/-/g, " ");
-    const title = `${name} — professional services | ${site.brand.name}`;
+    const title = `${name}: professional services | ${site.brand.name}`;
     const description = `Specialist adviser listed in the ${site.brand.name} professional services directory for UK children's home and supported-living property.`;
     return {
       meta: [
@@ -78,7 +78,7 @@ function ProviderPage() {
   });
 
   if (provider.isLoading) {
-    return <p className="mx-auto max-w-5xl px-4 py-20 text-muted-foreground">Loading…</p>;
+    return <p className="mx-auto max-w-5xl px-4 py-20 text-muted-foreground">Loading...</p>;
   }
   if (!provider.data) throw notFound();
   const p = provider.data;
@@ -86,7 +86,7 @@ function ProviderPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
       <Link to="/services" className="text-sm text-muted-foreground hover:text-foreground">
-        ← Professional services
+        Back to professional services
       </Link>
 
       <header className="mt-4 flex flex-wrap items-start gap-4">
@@ -105,7 +105,7 @@ function ProviderPage() {
           <h1 className="font-display text-3xl font-bold">{p.company_name}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {serviceCategoryLabels[p.category]}
-            {p.tagline ? ` · ${p.tagline}` : ""}
+            {p.tagline ? `, ${p.tagline}` : ""}
           </p>
         </div>
         {p.featured ? <Badge className="mt-2">Featured</Badge> : null}
@@ -225,7 +225,7 @@ function ProviderPage() {
               />
             </div>
             <Button type="submit" className="w-full" disabled={send.isPending}>
-              {send.isPending ? "Sending…" : "Send enquiry"}
+              {send.isPending ? "Sending..." : "Send enquiry"}
             </Button>
           </form>
         </aside>

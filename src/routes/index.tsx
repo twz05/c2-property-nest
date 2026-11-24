@@ -15,8 +15,8 @@ import { newsletterSegments, subscribeToNewsletter, type NewsletterSegment } fro
 import { c2StatusLabels, propertiesQuery } from "@/lib/properties";
 import { selectHomeProperties } from "@/lib/home-properties";
 
-const title = "C2 Property Connect — UK Children's Home Property";
-const description = "C2 Property Connect connects people looking to buy or lease children's home property with owners, landlords and agents looking to sell or let it. An advertising and introduction platform — we take no part in the transaction.";
+const title = "C2 Property Connect | UK Children's Home Property";
+const description = "C2 Property Connect connects people looking to buy or lease children's home property with owners, landlords and agents looking to sell or let it. An advertising and introduction platform. We take no part in the transaction.";
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({ meta: [
@@ -50,7 +50,7 @@ function Home() {
         <div className="home-container relative text-home-light">
           <p className="home-eyebrow hero-eyebrow">The UK children's home property marketplace</p>
           <h1>Care property: <em>to buy, to lease,<br className="hidden sm:block" /> to sell, to let</em>.</h1>
-          <p className="hero-description">We connect people looking to buy or lease a children's home property with the owners, landlords and agents looking to sell or let one. We advertise the properties and make the introduction — we have no part in the deal itself.</p>
+          <p className="hero-description">We connect people looking to buy or lease a children's home property with the owners, landlords and agents looking to sell or let one. We advertise the properties and make the introduction. We have no part in the deal itself.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button variant="homeGold" size="lg" asChild><Link to="/properties">Buy or lease a property <ArrowUpRight /></Link></Button>
             <Button variant="homeGold" size="lg" asChild><Link to="/list-your-property">Sell or let a property</Link></Button>
@@ -104,10 +104,10 @@ function Home() {
             {[0, 1, 2, 3, 4].map(i => <div key={i} className="h-96 animate-pulse rounded-md bg-home-light" />)}
           </div>
         ) : properties.isError ? (
-          <div className="border-y border-border py-6"><p>Properties couldn’t be loaded right now.</p><Button variant="homeTeal" className="mt-3" onClick={() => properties.refetch()}>Try again</Button></div>
+          <div className="border-y border-border py-6"><p>Properties couldn't be loaded right now.</p><Button variant="homeTeal" className="mt-3" onClick={() => properties.refetch()}>Try again</Button></div>
         ) : topProperties.length ? (
           <>
-            {properties.data && properties.data.length < 20 ? <p className="mb-6 border-l-2 border-home-gold pl-4 text-sm text-muted-foreground">We’re a new marketplace, with properties being added regularly. Check back for new opportunities.</p> : null}
+            {properties.data && properties.data.length < 20 ? <p className="mb-6 border-l-2 border-home-gold pl-4 text-sm text-muted-foreground">We're a new marketplace, with properties being added regularly. Check back for new opportunities.</p> : null}
             <div className="home-listings grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {topProperties.map(property => <ListingCard key={property.id} property={property} />)}
             </div>
@@ -147,7 +147,7 @@ function Home() {
       </section>
       <section className="home-process-band">
         <div className="home-container home-process-grid">
-          <div><p className="home-eyebrow">Clear from the outset</p><h2>A straightforward<br className="hidden sm:block" /> marketplace.</h2><p className="home-process-description">C2 Property Connect is an advertising and connection platform. We publish listings and pass enquiries on — we have no input into price, negotiation or any transaction agreed between users.</p><Link to="/legal/$doc" params={{ doc: "terms" }} className="home-text-link">How the platform works <ArrowRight className="size-4" /></Link></div>
+          <div><p className="home-eyebrow">Clear from the outset</p><h2>A straightforward<br className="hidden sm:block" /> marketplace.</h2><p className="home-process-description">C2 Property Connect is an advertising and connection platform. We publish listings and pass enquiries on. We have no input into price, negotiation or any transaction agreed between users.</p><Link to="/legal/$doc" params={{ doc: "terms" }} className="home-text-link">How the platform works <ArrowRight className="size-4" /></Link></div>
           <div className="home-steps">
             <div><p className="home-eyebrow">01 / Discover</p><h3>Search the marketplace</h3><p>Use location and property details to narrow your search.</p></div>
             <div><p className="home-eyebrow">02 / Connect</p><h3>Review full information</h3><p>Sign in to access listing details and enquiry options, subject to membership.</p></div>
@@ -177,7 +177,7 @@ function NewsletterSignup() {
   const subscribe = useMutation({
     mutationFn: () => subscribeToNewsletter({ email, segment, source: "homepage" }),
     onSuccess: () => setDone(true),
-    onError: () => toast.error("Could not subscribe right now — please try again."),
+    onError: () => toast.error("Could not subscribe right now. Please try again."),
   });
 
   return (
@@ -200,12 +200,12 @@ function NewsletterSignup() {
           className="min-w-48 flex-1"
         />
         <Button type="submit" disabled={subscribe.isPending}>
-          <Mail className="size-4" /> {subscribe.isPending ? "Subscribing…" : "Subscribe"}
+          <Mail className="size-4" /> {subscribe.isPending ? "Subscribing..." : "Subscribe"}
         </Button>
       </div>
       <div className="mt-3">
         <Label htmlFor="newsletter-segment" className="text-xs">
-          I am a…
+          I am a:
         </Label>
         <Select value={segment} onValueChange={(v) => setSegment(v as NewsletterSegment)}>
           <SelectTrigger id="newsletter-segment" className="mt-1">
@@ -222,7 +222,7 @@ function NewsletterSignup() {
       </div>
       <p className="mt-2 text-xs text-muted-foreground">
         {done
-          ? "Thanks — you'll receive the next monthly edition."
+          ? "Thanks, you'll receive the next monthly edition."
           : "Manage your preferences any time from your account."}
       </p>
     </form>
