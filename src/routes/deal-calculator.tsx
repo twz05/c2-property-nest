@@ -1,16 +1,19 @@
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Calculator } from "lucide-react";
+import { Calculator, Download, Lock, Mail } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
+import { FoundingPartnerCard } from "@/components/site/founding-partner-card";
 import { UpgradeGate } from "@/components/site/upgrade-gate";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { site } from "@/config/site";
+import { useAuth } from "@/hooks/use-auth";
 import { useMembership } from "@/hooks/use-membership";
+import { supabase } from "@/integrations/supabase/client";
 import {
   calculateDeal,
   defaultInputs,
@@ -26,7 +29,7 @@ const description =
   "Appraise a UK children's home property in seconds: gross and net yield, cash-on-cash return, debt service cover, break-even rent and interest-rate stress tests.";
 
 export const Route = createFileRoute("/deal-calculator")({
-  staticData: { sitemap: false },
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title },
@@ -43,16 +46,82 @@ export const Route = createFileRoute("/deal-calculator")({
 const num = (v: string) => Number(v.replace(/[^0-9.]/g, "")) || 0;
 
 function DealCalculatorPage() {
+  const { user } = useAuth();
   const membership = useMembership();
   const [inputs, setInputs] = useState<DealInputs>({
     ...defaultInputs,
     stampDuty: estimateStampDuty(defaultInputs.price),
   });
   const [aiText, setAiText] = useState<string | null>(null);
+  const [leadEmail, setLeadEmail] = useState(user?.email ?? "");
+  const [breakdownUnlocked, setBreakdownUnlocked] = useState(false);
   const runAi = useServerFn(interpretDeal);
 
   const results = useMemo(() => calculateDeal(inputs), [inputs]);
   const stress = useMemo(() => stressTest(inputs), [inputs]);
+
+  const unlockBreakdown = useMutation({
+    mutationFn: async () => {
+      const clean = leadEmail.trim().toLowerCase();
+      if (!clean || !clean.includes("@")) {
+        throw new Error("Please enter a valid email address.");
+      }
+      const { error } = await (supabase as unknown as {
+        from: (table: string) => {
+          insert: (row: Record<string, unknown>) => Promise<{ error: unknown }>;
+        };
+      })
+        .from("calculator_leads")
+        .insert({
+          email: clean,
+          inputs,
+          results,
+          source: "deal-calculator",
+        });
+      if (error) {
+        // Fallback to newsletter_subscribers if calculator_leads migration is pending
+        await supabase.from("newsletter_subscribers").insert({
+          email: clean,
+          segment: "investor",
+          source: "deal-calculator",
+        });
+      }
+    },
+    onSuccess: () => {
+      setBreakdownUnlocked(true);
+      toast.success("Full yield & cashflow breakdown unlocked!");
+    },
+    onError: (err: Error) => toast.error(err.message),
+  });
+
+  const downloadCsv = () => {
+    const rows = [
+      ["Metric", "Value"],
+      ["Purchase Price (GBP)", String(inputs.price)],
+      ["Stamp Duty (GBP)", String(inputs.stampDuty)],
+      ["Refurb / Conversion (GBP)", String(inputs.refurb)],
+      ["Professional & Planning Fees (GBP)", String(inputs.fees)],
+      ["Total Invested (GBP)", String(results.totalInvested)],
+      ["Cash Required (GBP)", String(results.cashIn)],
+      ["Loan Amount (GBP)", String(results.loan)],
+      ["Operator Rent (GBP pcm)", String(inputs.rentPcm)],
+      ["Gross Yield (%)", results.grossYield.toFixed(2)],
+      ["Net Yield (%)", results.netYield.toFixed(2)],
+      ["Cash-on-Cash Return (%)", results.cashOnCash.toFixed(2)],
+      ["DSCR", results.dscr.toFixed(2)],
+      ["Monthly Cashflow (GBP)", results.monthlyCashflow.toFixed(2)],
+      ["Annual Cashflow (GBP)", (results.monthlyCashflow * 12).toFixed(2)],
+      ["Break-even Rent (GBP pcm)", results.breakEvenRentPcm.toFixed(2)],
+    ];
+    const csv = rows.map((r) => r.map((c) => `"${c.replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "c2-deal-appraisal.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   const set = (patch: Partial<DealInputs>) => setInputs((prev) => ({ ...prev, ...patch }));
 
@@ -209,6 +278,96 @@ function DealCalculatorPage() {
                 </tbody>
               </table>
             </div>
+          </div>
+
+          <FoundingPartnerCard variant="finance" />
+
+          <div className="rounded-lg border border-border bg-card p-5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                {breakdownUnlocked ? (
+                  <Download className="size-4 text-primary" />
+                ) : (
+                  <Lock className="size-4 text-primary" />
+                )}
+                <h2 className="font-display text-lg font-semibold">
+                  Full yield &amp; 5-year cashflow breakdown
+                </h2>
+              </div>
+              {breakdownUnlocked ? (
+                <Button type="button" size="sm" variant="outline" onClick={downloadCsv}>
+                  <Download className="mr-1.5 size-4" /> Download CSV
+                </Button>
+              ) : null}
+            </div>
+
+            {breakdownUnlocked ? (
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="text-left text-xs uppercase tracking-wide text-muted-foreground">
+                      <th className="py-2">Year</th>
+                      <th className="py-2 text-right">Annual Rent</th>
+                      <th className="py-2 text-right">Net Cashflow</th>
+                      <th className="py-2 text-right">Cumulative</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[1, 2, 3, 4, 5].map((yr) => {
+                      const annualRentYr = inputs.rentPcm * 12 * Math.pow(1.03, yr - 1);
+                      const annualCashflowYr = results.monthlyCashflow * 12 * Math.pow(1.03, yr - 1);
+                      const cumulative = Array.from({ length: yr }, (_, i) =>
+                        results.monthlyCashflow * 12 * Math.pow(1.03, i),
+                      ).reduce((a, b) => a + b, 0);
+                      return (
+                        <tr key={yr} className="border-t border-border">
+                          <td className="py-2 font-medium">Year {yr}</td>
+                          <td className="py-2 text-right tabular-nums">{gbp(annualRentYr)}</td>
+                          <td
+                            className={`py-2 text-right tabular-nums ${annualCashflowYr < 0 ? "text-destructive" : ""}`}
+                          >
+                            {gbp(annualCashflowYr)}
+                          </td>
+                          <td className="py-2 text-right tabular-nums">{gbp(cumulative)}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Assumes illustrative 3% annual CPI/RPI lease uplift. Download the CSV above for
+                  lender or investor packs.
+                </p>
+              </div>
+            ) : (
+              <form
+                className="mt-3 space-y-3"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  unlockBreakdown.mutate();
+                }}
+              >
+                <p className="text-sm text-muted-foreground">
+                  Enter your email address to unlock the 5-year cashflow projection and download the
+                  full CSV appraisal pack free.
+                </p>
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <Input
+                    type="email"
+                    required
+                    value={leadEmail}
+                    onChange={(e) => setLeadEmail(e.target.value)}
+                    placeholder="you@company.co.uk"
+                    aria-label="Email address to unlock full breakdown"
+                    className="flex-1"
+                  />
+                  <Button type="submit" disabled={unlockBreakdown.isPending}>
+                    <Mail className="mr-1.5 size-4" />
+                    {unlockBreakdown.isPending ? "Unlocking..." : "Unlock & Download"}
+                  </Button>
+                </div>
+              </form>
+            )}
           </div>
 
           {membership.canUseDealTools ? (

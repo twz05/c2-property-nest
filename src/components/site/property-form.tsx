@@ -1,11 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Trash2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, EyeOff, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { ImageUploader } from "@/components/site/image-uploader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import {
   Select,
@@ -128,6 +129,10 @@ export function PropertyForm({
 }: Props) {
   const queryClient = useQueryClient();
   const isEdit = Boolean(listing);
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [isDiscreet, setIsDiscreet] = useState<boolean>(
+    Boolean((listing as (PropertyRow & { is_discreet?: boolean }) | undefined)?.is_discreet),
+  );
   const [files, setFiles] = useState<File[]>([]);
   const [uploading, setUploading] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>(listing ? fromRow(listing) : emptyForm);
@@ -197,6 +202,7 @@ export function PropertyForm({
           (acc, [key]) => ({ ...acc, [key]: Boolean(flags[key]) }),
           {} as Record<string, boolean>,
         ),
+        is_discreet: isDiscreet,
       };
 
       let propertyId = listing?.id ?? "";
@@ -256,16 +262,59 @@ export function PropertyForm({
     },
   });
 
+  const canContinueStep1 =
+    form.title.trim().length >= 5 &&
+    form.town.trim().length > 0 &&
+    form.outward_postcode.trim().length > 0;
+
+  const steps = [
+    { id: 1 as const, label: "1. Essentials" },
+    { id: 2 as const, label: "2. Specs & Privacy" },
+    { id: 3 as const, label: "3. Photos & Submit" },
+  ];
+
   return (
     <form
-      className="mt-8 space-y-8 border-t border-border pt-8"
+      className="mt-8 space-y-6 border-t border-border pt-6"
       onSubmit={(e) => {
         e.preventDefault();
+        if (step < 3) {
+          setStep((s) => (s + 1) as 1 | 2 | 3);
+          return;
+        }
         save.mutate();
       }}
     >
-      <section className="space-y-5">
-        <h2 className="font-display text-lg font-semibold">The property</h2>
+      <div className="space-y-2">
+        <div className="flex items-center justify-between text-xs text-muted-foreground">
+          <span>Fast listing flow · under 2 minutes</span>
+          <span>Step {step} of 3</span>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          {steps.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => {
+                if (s.id === 1 || canContinueStep1) setStep(s.id);
+              }}
+              className={`rounded-md border px-2.5 py-2 text-left text-xs font-semibold transition ${
+                step === s.id
+                  ? "border-primary bg-primary/10 text-primary"
+                  : step > s.id
+                    ? "border-primary/40 bg-secondary/60 text-foreground"
+                    : "border-border bg-card text-muted-foreground"
+              }`}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {step === 1 ? (
+        <section className="space-y-5">
+          <h2 className="font-display text-lg font-semibold">The property</h2>
         <div>
           <Label htmlFor="title">Listing title (required)</Label>
           <Input
@@ -361,8 +410,21 @@ export function PropertyForm({
             </div>
           ))}
         </div>
+        <div className="flex justify-end pt-2">
+          <Button
+            type="button"
+            className="min-h-11"
+            disabled={!canContinueStep1}
+            onClick={() => setStep(2)}
+          >
+            Continue to specs &amp; privacy <ArrowRight className="ml-1.5 size-4" />
+          </Button>
+        </div>
       </section>
+      ) : null}
 
+      {step === 2 ? (
+      <>
       <section className="space-y-5">
         <h2 className="font-display text-lg font-semibold">Price and accommodation</h2>
         <div className="grid gap-5 sm:grid-cols-2">
@@ -435,8 +497,41 @@ export function PropertyForm({
             className="mt-1.5"
           />
         </div>
+        <div className="rounded-lg border border-amber-500/40 bg-amber-50/60 p-4 dark:bg-amber-950/20">
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex items-start gap-2.5">
+              <EyeOff className="mt-0.5 size-4 shrink-0 text-amber-700 dark:text-amber-400" />
+              <div>
+                <Label htmlFor="discreet-mode" className="font-display text-sm font-semibold">
+                  Discreet / Off-Market Mode
+                </Label>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Blurs exterior photos and hides the exact postcode until an approved member signs
+                  a 1-click digital NDA checkbox.
+                </p>
+              </div>
+            </div>
+            <Switch
+              id="discreet-mode"
+              checked={isDiscreet}
+              onCheckedChange={setIsDiscreet}
+            />
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <Button type="button" variant="outline" className="min-h-11" onClick={() => setStep(1)}>
+            <ArrowLeft className="mr-1.5 size-4" /> Back
+          </Button>
+          <Button type="button" className="min-h-11" onClick={() => setStep(3)}>
+            Continue to photos &amp; summary <ArrowRight className="ml-1.5 size-4" />
+          </Button>
+        </div>
       </section>
+      </>
+      ) : null}
 
+      {step === 3 ? (
+      <>
       <section className="space-y-4">
         <h2 className="font-display text-lg font-semibold">Photos</h2>
         {isEdit && (existingImages.data?.length ?? 0) > 0 ? (
@@ -487,15 +582,22 @@ export function PropertyForm({
         </div>
       </section>
 
-      <div>
-        <Button type="submit" className="min-h-11 w-full" disabled={save.isPending}>
-          {uploading ??
-            (save.isPending
-              ? "Saving..."
-              : (submitLabel ?? (isEdit ? "Save changes" : "Submit property for review")))}
-        </Button>
-        <p className="mt-3 text-xs text-muted-foreground">{site.disclaimer}</p>
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <Button type="button" variant="outline" className="min-h-11" onClick={() => setStep(2)}>
+            <ArrowLeft className="mr-1.5 size-4" /> Back
+          </Button>
+          <Button type="submit" className="min-h-11 flex-1" disabled={save.isPending}>
+            {uploading ??
+              (save.isPending
+                ? "Saving..."
+                : (submitLabel ?? (isEdit ? "Save changes" : "Submit property for review")))}
+          </Button>
+        </div>
+        <p className="text-xs text-muted-foreground">{site.disclaimer}</p>
       </div>
+      </>
+      ) : null}
     </form>
   );
 }

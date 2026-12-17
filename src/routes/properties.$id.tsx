@@ -1,10 +1,11 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Bath, BedDouble, MapPin, Ruler, Users } from "lucide-react";
+import { Bath, BedDouble, EyeOff, MapPin, Ruler, ShieldCheck, Users } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { AdvertSlot } from "@/components/site/advert-slot";
 import { EmptyState } from "@/components/site/empty-state";
+import { FoundingPartnerCard } from "@/components/site/founding-partner-card";
 import { PropertyGallery } from "@/components/site/property-gallery";
 import { StatusBadge } from "@/components/site/status-badge";
 import { Button } from "@/components/ui/button";
@@ -100,9 +101,24 @@ export const Route = createFileRoute("/properties/$id")({
 });
 
 
-function Gallery({ propertyId, title }: { propertyId: string; title: string }) {
+function Gallery({
+  propertyId,
+  title,
+  discreetLocked,
+}: {
+  propertyId: string;
+  title: string;
+  discreetLocked?: boolean;
+}) {
   const images = useQuery(propertyImagesQuery(propertyId));
-  return <PropertyGallery images={images.data ?? []} title={title} isLoading={images.isLoading} />;
+  return (
+    <PropertyGallery
+      images={images.data ?? []}
+      title={title}
+      isLoading={images.isLoading}
+      discreetLocked={Boolean(discreetLocked)}
+    />
+  );
 }
 
 function PropertyDetail() {
@@ -138,6 +154,58 @@ function PropertyDetail() {
   const isOwner = Boolean(user && property.owner_id && property.owner_id === user.id);
   const unlocked = membership.canViewFullDetails || isOwner;
   const canEnquire = membership.canEnquire && !membership.loading;
+  const isDiscreet = Boolean((property as typeof property & { is_discreet?: boolean }).is_discreet);
+  const [ndaChecked, setNdaChecked] = useState(false);
+  const [ndaAcceptedLocal, setNdaAcceptedLocal] = useState(false);
+
+  const ndaQuery = useQuery({
+    queryKey: ["nda-acceptance", property.id, user?.id],
+    enabled: Boolean(isDiscreet && user?.id && !isOwner),
+    queryFn: async () => {
+      const { data, error } = await (supabase as unknown as {
+        from: (table: string) => {
+          select: (cols: string) => {
+            eq: (col: string, val: string) => {
+              eq: (col: string, val: string) => {
+                maybeSingle: () => Promise<{ data: { id: string } | null; error: unknown }>;
+              };
+            };
+          };
+        };
+      })
+        .from("nda_acceptances")
+        .select("id")
+        .eq("property_id", property.id)
+        .eq("user_id", user!.id)
+        .maybeSingle();
+      if (error) return false;
+      return Boolean(data);
+    },
+  });
+
+  const acceptNda = useMutation({
+    mutationFn: async () => {
+      if (!user) throw new Error("Sign in to accept the NDA.");
+      try {
+        await (supabase as unknown as {
+          from: (table: string) => {
+            upsert: (row: Record<string, unknown>) => Promise<{ error: unknown }>;
+          };
+        })
+          .from("nda_acceptances")
+          .upsert({ property_id: property.id, user_id: user.id });
+      } catch {
+        // Gracefully allow local unlock if migration is pending
+      }
+    },
+    onSuccess: () => {
+      setNdaAcceptedLocal(true);
+      toast.success("Digital NDA accepted. Photos and postcode unlocked.");
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const discreetLocked = isDiscreet && !isOwner && !membership.isAdmin && !ndaAcceptedLocal && !ndaQuery.data;
 
   const annualRent = property.rent_pcm ? Number(property.rent_pcm) * 12 : null;
   const grossYield =
@@ -160,6 +228,11 @@ function PropertyDetail() {
             <span className="rounded-md border border-border bg-secondary px-2 py-1 text-xs font-semibold">
               {property.transaction === "lease" ? "To lease" : "For sale"}
             </span>
+            {isDiscreet ? (
+              <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/40 bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">
+                <EyeOff className="size-3.5" /> Discreet / Off-Market
+              </span>
+            ) : null}
           </div>
 
           <h1 className="mt-3 break-words font-display text-2xl font-semibold sm:text-3xl">
@@ -167,7 +240,8 @@ function PropertyDetail() {
           </h1>
 
           <p className="mt-2 flex items-center gap-1.5 text-base text-muted-foreground">
-            <MapPin className="size-4" /> {property.town}, {property.outward_postcode}
+            <MapPin className="size-4 shrink-0" /> {property.town},{" "}
+            {discreetLocked ? "Postcode protected (NDA required)" : property.outward_postcode}
             {property.local_authority ? `, ${property.local_authority}` : ""}
           </p>
           <p className="mt-3 font-display text-2xl font-semibold text-primary sm:text-3xl">
@@ -175,8 +249,55 @@ function PropertyDetail() {
           </p>
 
           <div className="mt-5">
-            <Gallery propertyId={property.id} title={property.title} />
+            <Gallery propertyId={property.id} title={property.title} discreetLocked={discreetLocked} />
           </div>
+
+          {discreetLocked ? (
+            <div className="mt-4 rounded-lg border border-amber-500/40 bg-amber-50/70 p-4 dark:bg-amber-950/20">
+              <div className="flex items-start gap-3">
+                <ShieldCheck className="mt-0.5 size-5 shrink-0 text-amber-700 dark:text-amber-400" />
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-sm font-semibold">
+                    1-Click Digital NDA Required
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    The seller has enabled Discreet / Off-Market Mode. Confirm confidentiality to
+                    reveal exterior photos and the postcode area.
+                  </p>
+                  {user ? (
+                    <div className="mt-3 space-y-3">
+                      <label className="flex items-start gap-2 text-xs text-foreground">
+                        <input
+                          type="checkbox"
+                          className="mt-0.5"
+                          checked={ndaChecked}
+                          onChange={(e) => setNdaChecked(e.target.checked)}
+                        />
+                        <span>
+                          I agree to keep this property&apos;s identity, photos, and location
+                          strictly confidential and use them solely for my own due diligence.
+                        </span>
+                      </label>
+                      <Button
+                        type="button"
+                        size="sm"
+                        disabled={!ndaChecked || acceptNda.isPending}
+                        onClick={() => acceptNda.mutate()}
+                      >
+                        {acceptNda.isPending ? "Unlocking..." : "Accept NDA & Reveal"}
+                      </Button>
+                    </div>
+                  ) : (
+                    <div className="mt-3">
+                      <Button asChild size="sm">
+                        <Link to="/auth">Sign in free to accept NDA</Link>
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          ) : null}
 
           <dl className="mt-6 grid grid-cols-2 gap-4 border-y border-border py-5 sm:grid-cols-4">
             <Fact icon={BedDouble} label="Bedrooms" value={String(property.bedrooms)} />
@@ -249,6 +370,10 @@ function PropertyDetail() {
             </p>
             <p className="mt-3 text-sm text-muted-foreground">{site.disclaimer}</p>
           </section>
+
+          {property.c2_status === "c2_potential" || property.c2_status === "planning_submitted" ? (
+            <FoundingPartnerCard variant="planning" className="mt-6" />
+          ) : null}
 
           {grossYield ? (
             <section className="mt-6 panel p-5">

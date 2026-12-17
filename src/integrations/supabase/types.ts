@@ -388,6 +388,7 @@ export type Database = {
           garden: boolean
           id: string
           is_demo: boolean
+          is_discreet?: boolean
           local_authority: string | null
           outward_postcode: string
           owner_id: string | null
@@ -429,6 +430,7 @@ export type Database = {
           garden?: boolean
           id?: string
           is_demo?: boolean
+          is_discreet?: boolean
           local_authority?: string | null
           outward_postcode: string
           owner_id?: string | null
@@ -470,6 +472,7 @@ export type Database = {
           garden?: boolean
           id?: string
           is_demo?: boolean
+          is_discreet?: boolean
           local_authority?: string | null
           outward_postcode?: string
           owner_id?: string | null
@@ -640,6 +643,7 @@ export type Database = {
           email: string | null
           featured: boolean
           id: string
+          is_founding_partner?: boolean
           logo_url: string | null
           owner_id: string | null
           phone: string | null
@@ -659,6 +663,7 @@ export type Database = {
           email?: string | null
           featured?: boolean
           id?: string
+          is_founding_partner?: boolean
           logo_url?: string | null
           owner_id?: string | null
           phone?: string | null
@@ -678,6 +683,7 @@ export type Database = {
           email?: string | null
           featured?: boolean
           id?: string
+          is_founding_partner?: boolean
           logo_url?: string | null
           owner_id?: string | null
           phone?: string | null

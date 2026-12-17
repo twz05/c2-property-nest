@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, ImageOff, Maximize2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, EyeOff, ImageOff, Maximize2, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -8,9 +8,10 @@ interface Props {
   images: GalleryImage[];
   title: string;
   isLoading?: boolean;
+  discreetLocked?: boolean;
 }
 
-export function PropertyGallery({ images, title, isLoading }: Props) {
+export function PropertyGallery({ images, title, isLoading, discreetLocked = false }: Props) {
   const [index, setIndex] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
 
@@ -53,8 +54,26 @@ export function PropertyGallery({ images, title, isLoading }: Props) {
         <img
           src={current.url}
           alt={`${title}, photo ${index + 1} of ${count}`}
-          className="size-full object-cover"
+          className={cn(
+            "size-full object-cover transition duration-300",
+            discreetLocked && "scale-105 blur-xl brightness-75 select-none",
+          )}
         />
+
+        {discreetLocked ? (
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-background/45 p-6 text-center backdrop-blur-sm">
+            <span className="flex size-11 items-center justify-center rounded-full bg-background/90 text-primary shadow-sm">
+              <EyeOff className="size-5" />
+            </span>
+            <p className="mt-3 font-display text-base font-semibold text-foreground">
+              Discreet / Off-Market Listing
+            </p>
+            <p className="mt-1 max-w-sm text-xs text-muted-foreground">
+              Exterior photos and exact postcode are protected. Accept the 1-click digital NDA below
+              to reveal full imagery.
+            </p>
+          </div>
+        ) : null}
 
         {count > 1 ? (
           <>
@@ -67,14 +86,16 @@ export function PropertyGallery({ images, title, isLoading }: Props) {
           </>
         ) : null}
 
-        <Button variant="outline" size="icon"
-          type="button"
-          onClick={() => setFullscreen(true)}
-          aria-label="View photo full screen"
-          className="absolute right-3 top-3 rounded-md bg-background/90 p-2 text-foreground shadow-sm transition hover:bg-background"
-        >
-          <Maximize2 className="size-4" />
-        </Button>
+        {!discreetLocked ? (
+          <Button variant="outline" size="icon"
+            type="button"
+            onClick={() => setFullscreen(true)}
+            aria-label="View photo full screen"
+            className="absolute right-3 top-3 rounded-md bg-background/90 p-2 text-foreground shadow-sm transition hover:bg-background"
+          >
+            <Maximize2 className="size-4" />
+          </Button>
+        ) : null}
 
         <span className="absolute bottom-3 right-3 rounded-md bg-foreground/80 px-2 py-1 text-xs font-semibold text-background">
           {index + 1} / {count}
