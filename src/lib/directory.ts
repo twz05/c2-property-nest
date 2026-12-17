@@ -72,7 +72,14 @@ export const providersQuery = (filters: DirectoryFilters = {}) =>
 
       const { data, error } = await query;
       if (error) throw error;
-      return data as ProviderRow[];
+      const rows = (data ?? []) as ProviderRow[];
+      return rows.sort((a, b) => {
+        const fpDiff = Number(Boolean(b.is_founding_partner)) - Number(Boolean(a.is_founding_partner));
+        if (fpDiff !== 0) return fpDiff;
+        const featDiff = Number(Boolean(b.featured)) - Number(Boolean(a.featured));
+        if (featDiff !== 0) return featDiff;
+        return a.company_name.localeCompare(b.company_name);
+      });
     },
   });
 

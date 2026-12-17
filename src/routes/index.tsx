@@ -107,7 +107,7 @@ function Home() {
           <div className="border-y border-border py-6"><p>Properties couldn't be loaded right now.</p><Button variant="homeTeal" className="mt-3" onClick={() => properties.refetch()}>Try again</Button></div>
         ) : topProperties.length ? (
           <>
-            {properties.data && properties.data.length < 20 ? <p className="mb-6 border-l-2 border-home-gold pl-4 text-sm text-muted-foreground">We're a new marketplace, with properties being added regularly. Check back for new opportunities.</p> : null}
+            {properties.data && properties.data.length < 20 ? <p className="mb-6 border-l-2 border-home-gold pl-4 text-sm text-muted-foreground">Curated C2 children&apos;s home opportunities across the UK.</p> : null}
             <div className="home-listings grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {topProperties.map(property => <ListingCard key={property.id} property={property} />)}
             </div>

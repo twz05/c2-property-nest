@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Building2, Search } from "lucide-react";
+import { Award, Building2, Search } from "lucide-react";
 import { useState } from "react";
 import { AdvertSlot } from "@/components/site/advert-slot";
 import { EmptyState } from "@/components/site/empty-state";
@@ -28,7 +28,16 @@ const description =
   "Find specialist solicitors, planning consultants, architects, surveyors, brokers and compliance advisers who work with UK children's home and supported-living property.";
 
 export const Route = createFileRoute("/services/")({
-  staticData: { sitemap: false },
+  staticData: { sitemap: true },
+  validateSearch: (raw: Record<string, unknown>): { category?: ServiceCategory | undefined } => {
+    const cat = raw["category"];
+    return {
+      category:
+        typeof cat === "string" && cat in serviceCategoryLabels
+          ? (cat as ServiceCategory)
+          : undefined,
+    };
+  },
   head: () => ({
     meta: [
       { title },
@@ -43,8 +52,9 @@ export const Route = createFileRoute("/services/")({
 });
 
 function DirectoryPage() {
+  const search = Route.useSearch();
   const [q, setQ] = useState("");
-  const [category, setCategory] = useState<ServiceCategory | "all">("all");
+  const [category, setCategory] = useState<ServiceCategory | "all">(search.category ?? "all");
   const [region, setRegion] = useState<string>("all");
 
   const providers = useQuery(
@@ -146,7 +156,14 @@ function DirectoryPage() {
                       {serviceCategoryLabels[p.category]}
                     </p>
                   </div>
-                  {p.featured ? <Badge className="ml-auto">Featured</Badge> : null}
+                  <div className="ml-auto flex shrink-0 flex-wrap items-center gap-1.5">
+                    {p.is_founding_partner ? (
+                      <Badge className="gap-1 bg-amber-600 text-white hover:bg-amber-700">
+                        <Award className="size-3" /> Founding Partner
+                      </Badge>
+                    ) : null}
+                    {p.featured ? <Badge variant="secondary">Featured</Badge> : null}
+                  </div>
                 </div>
                 {p.tagline ? (
                   <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{p.tagline}</p>

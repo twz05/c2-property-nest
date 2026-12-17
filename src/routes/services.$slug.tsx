@@ -1,6 +1,6 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { Building2, Globe, Mail, Phone } from "lucide-react";
+import { Award, Building2, Globe, Mail, Phone } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { AdvertSlot } from "@/components/site/advert-slot";
@@ -15,7 +15,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { providerBySlugQuery, serviceCategoryLabels } from "@/lib/directory";
 
 export const Route = createFileRoute("/services/$slug")({
-  staticData: { sitemap: false },
+  staticData: { sitemap: true },
   head: ({ params }) => {
     const name = params.slug.replace(/-/g, " ");
     const title = `${name}: professional services | ${site.brand.name}`;
@@ -108,7 +108,14 @@ function ProviderPage() {
             {p.tagline ? `, ${p.tagline}` : ""}
           </p>
         </div>
-        {p.featured ? <Badge className="mt-2">Featured</Badge> : null}
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          {p.is_founding_partner ? (
+            <Badge className="gap-1 bg-amber-600 text-white hover:bg-amber-700">
+              <Award className="size-3.5" /> Founding Partner
+            </Badge>
+          ) : null}
+          {p.featured ? <Badge variant="secondary">Featured</Badge> : null}
+        </div>
       </header>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
