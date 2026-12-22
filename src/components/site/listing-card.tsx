@@ -1,8 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Bath, BedDouble, ImageOff, MapPin, Users } from "lucide-react";
+import { ArrowUpRight, Bath, BedDouble, CalendarCheck2, ImageOff, MapPin, Users } from "lucide-react";
 import { StatusBadge } from "@/components/site/status-badge";
 import { useAuth } from "@/hooks/use-auth";
+import { formatLastConfirmed, getAvailabilityStatus } from "@/lib/availability";
 import { priceLabel, type PropertyRow } from "@/lib/properties";
 import { propertyImagesQuery } from "@/lib/property-images";
 
@@ -41,8 +42,13 @@ export function ListingCard({ property }: { property: PropertyRow }) {
               {photoCount} photos
             </span>
           ) : null}
-          <div className="absolute left-3 top-3 flex gap-2">
+          <div className="absolute left-3 top-3 flex flex-wrap gap-2">
             <StatusBadge status={property.c2_status} className="bg-background/95" />
+            {getAvailabilityStatus(property) === "under_offer" ? (
+              <span className="inline-flex items-center rounded-md border border-amber-500/40 bg-amber-100/95 px-2 py-1 text-[11px] font-semibold text-amber-900">
+                Under offer
+              </span>
+            ) : null}
             {property.featured ? (
               <span className="inline-flex items-center rounded-md border border-primary/25 bg-primary px-2 py-1 text-[11px] font-semibold text-primary-foreground">
                 Featured
@@ -78,7 +84,11 @@ export function ListingCard({ property }: { property: PropertyRow }) {
               </span>
             ) : null}
           </dl>
-          <p className="mt-4 flex items-center justify-between border-t border-border pt-3 text-sm font-semibold text-primary">View property <ArrowUpRight className="size-3.5" aria-hidden="true" /></p>
+          <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
+            <CalendarCheck2 className="size-3.5 shrink-0 text-primary" />
+            {formatLastConfirmed(property)}
+          </p>
+          <p className="mt-3 flex items-center justify-between border-t border-border pt-3 text-sm font-semibold text-primary">View property <ArrowUpRight className="size-3.5" aria-hidden="true" /></p>
         </div>
       </Link>
     </article>

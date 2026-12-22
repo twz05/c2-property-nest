@@ -372,6 +372,11 @@ export type Database = {
       properties: {
         Row: {
           annex: boolean
+          availability_confirmed_at?: string | null
+          availability_confirmed_source?: string | null
+          availability_flag_reason?: string | null
+          availability_reminder_sent_at?: string | null
+          availability_status?: "available" | "under_offer" | "let_or_sold" | "unconfirmed"
           bathrooms: number
           bedrooms: number
           c2_status: Database["public"]["Enums"]["c2_status"]
@@ -383,6 +388,7 @@ export type Database = {
           epc_available: boolean
           expires_at: string | null
           featured: boolean
+          first_published_at?: string | null
           floor_area_sqft: number | null
           floorplan_available: boolean
           garden: boolean
@@ -413,6 +419,11 @@ export type Database = {
         }
         Insert: {
           annex?: boolean
+          availability_confirmed_at?: string | null
+          availability_confirmed_source?: string | null
+          availability_flag_reason?: string | null
+          availability_reminder_sent_at?: string | null
+          availability_status?: "available" | "under_offer" | "let_or_sold" | "unconfirmed"
           bathrooms?: number
           bedrooms?: number
           c2_status: Database["public"]["Enums"]["c2_status"]
@@ -424,6 +435,7 @@ export type Database = {
           epc_available?: boolean
           expires_at?: string | null
           featured?: boolean
+          first_published_at?: string | null
           floor_area_sqft?: number | null
           floorplan_available?: boolean
           garden?: boolean
@@ -454,6 +466,11 @@ export type Database = {
         }
         Update: {
           annex?: boolean
+          availability_confirmed_at?: string | null
+          availability_confirmed_source?: string | null
+          availability_flag_reason?: string | null
+          availability_reminder_sent_at?: string | null
+          availability_status?: "available" | "under_offer" | "let_or_sold" | "unconfirmed"
           bathrooms?: number
           bedrooms?: number
           c2_status?: Database["public"]["Enums"]["c2_status"]
@@ -465,6 +482,7 @@ export type Database = {
           epc_available?: boolean
           expires_at?: string | null
           featured?: boolean
+          first_published_at?: string | null
           floor_area_sqft?: number | null
           floorplan_available?: boolean
           garden?: boolean

@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   Building2,
@@ -19,6 +19,13 @@ import { site } from "@/config/site";
 import { useMembership } from "@/hooks/use-membership";
 import { supabase } from "@/integrations/supabase/client";
 import { getStripeEnvironment } from "@/lib/stripe";
+import {
+  availabilityLabels,
+  buildAvailabilityTransition,
+  formatLastConfirmed,
+  getAvailabilityStatus,
+  type AvailabilityAction,
+} from "@/lib/availability";
 import { foundingStatusQuery } from "@/lib/founding";
 import { priceLabel } from "@/lib/properties";
 import { createPortalSession } from "@/utils/payments.functions";
@@ -42,6 +49,29 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 function Dashboard() {
   const { user } = Route.useRouteContext();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
+
+  const updateAvailability = useMutation({
+    mutationFn: async ({ id, action }: { id: string; action: AvailabilityAction }) => {
+      const patch = buildAvailabilityTransition(action, "owner_dashboard");
+      const { error } = await supabase.from("properties").update(patch).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: (_d, vars) => {
+      const labels: Record<AvailabilityAction, string> = {
+        confirm_available: "Availability confirmed — listing is active in search.",
+        mark_under_offer: "Listing marked under offer.",
+        mark_let_or_sold: "Listing marked let / sold and removed from active search.",
+        flag_unconfirmed: "Listing marked unconfirmed.",
+        withdraw: "Listing withdrawn from active search (record & enquiries retained).",
+      };
+      toast.success(labels[vars.action]);
+      void queryClient.invalidateQueries({ queryKey: ["my-listings", user.id] });
+      void queryClient.invalidateQueries({ queryKey: ["properties"] });
+      void queryClient.invalidateQueries({ queryKey: ["admin-listings"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
 
   const founding = useQuery(foundingStatusQuery());
 
@@ -307,6 +337,68 @@ function Dashboard() {
                     <p className="mt-3 rounded-md bg-secondary p-2 text-xs">
                       <span className="font-semibold">From the review team:</span> {p.review_note}
                     </p>
+                  ) : null}
+
+                  {p.status === "published" ? (
+                    <div className="mt-3 border-t border-border pt-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-semibold">
+                          Availability: {availabilityLabels[getAvailabilityStatus(p)]}
+                        </span>
+                        <span className="text-muted-foreground">{formatLastConfirmed(p)}</span>
+                      </div>
+                      {p.availability_flag_reason ? (
+                        <p className="mt-2 rounded-md border border-amber-500/40 bg-amber-50/70 p-2 text-xs text-amber-900 dark:bg-amber-950/20 dark:text-amber-300">
+                          <span className="font-semibold">Review requested:</span>{" "}
+                          {p.availability_flag_reason}
+                        </p>
+                      ) : null}
+                      <div className="mt-2.5 flex flex-wrap gap-2">
+                        <Button
+                          type="button"
+                          size="sm"
+                          disabled={updateAvailability.isPending}
+                          onClick={() =>
+                            updateAvailability.mutate({ id: p.id, action: "confirm_available" })
+                          }
+                        >
+                          Confirm available
+                        </Button>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          disabled={updateAvailability.isPending}
+                          onClick={() =>
+                            updateAvailability.mutate({ id: p.id, action: "mark_under_offer" })
+                          }
+                        >
+                          Under offer
+                        </Button>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          disabled={updateAvailability.isPending}
+                          onClick={() =>
+                            updateAvailability.mutate({ id: p.id, action: "mark_let_or_sold" })
+                          }
+                        >
+                          Let / Sold
+                        </Button>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="ghost"
+                          disabled={updateAvailability.isPending}
+                          onClick={() =>
+                            updateAvailability.mutate({ id: p.id, action: "withdraw" })
+                          }
+                        >
+                          Withdraw
+                        </Button>
+                      </div>
+                    </div>
                   ) : null}
                 </li>
               ))}
