@@ -1,6 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
+import { isActivePublicListing } from "@/lib/availability";
 
 export type PropertyRow = Database["public"]["Tables"]["properties"]["Row"];
 export type TransactionType = Database["public"]["Enums"]["transaction_type"];
@@ -103,7 +104,7 @@ async function fetchProperties(filters: PropertyFilters) {
 
   const { data, error } = await query;
   if (error) throw error;
-  return data ?? [];
+  return (data ?? []).filter((row) => isActivePublicListing(row));
 }
 
 export const propertiesQuery = (filters: PropertyFilters = {}) =>

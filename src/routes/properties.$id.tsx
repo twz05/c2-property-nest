@@ -1,6 +1,6 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Bath, BedDouble, MapPin, Ruler, Users } from "lucide-react";
+import { Bath, BedDouble, CalendarCheck2, MapPin, Ruler, Users } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { AdvertSlot } from "@/components/site/advert-slot";
@@ -16,6 +16,12 @@ import { site } from "@/config/site";
 import { useAuth } from "@/hooks/use-auth";
 import { useMembership } from "@/hooks/use-membership";
 import { supabase } from "@/integrations/supabase/client";
+import {
+  availabilityLabels,
+  canAcceptFreshEnquiry,
+  formatLastConfirmed,
+  getAvailabilityStatus,
+} from "@/lib/availability";
 import { gbp, priceLabel, propertyBySlugQuery } from "@/lib/properties";
 import { propertyImagesQuery } from "@/lib/property-images";
 
@@ -137,7 +143,9 @@ function PropertyDetail() {
 
   const isOwner = Boolean(user && property.owner_id && property.owner_id === user.id);
   const unlocked = membership.canViewFullDetails || isOwner;
-  const canEnquire = membership.canEnquire && !membership.loading;
+  const availability = getAvailabilityStatus(property);
+  const enquiriesOpen = canAcceptFreshEnquiry(property);
+  const canEnquire = enquiriesOpen && membership.canEnquire && !membership.loading;
 
   const annualRent = property.rent_pcm ? Number(property.rent_pcm) * 12 : null;
   const grossYield =
@@ -160,7 +168,23 @@ function PropertyDetail() {
             <span className="rounded-md border border-border bg-secondary px-2 py-1 text-xs font-semibold">
               {property.transaction === "lease" ? "To lease" : "For sale"}
             </span>
+            <span
+              className={`rounded-md border px-2 py-1 text-xs font-semibold ${
+                availability === "available"
+                  ? "border-emerald-500/30 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300"
+                  : availability === "under_offer"
+                    ? "border-amber-500/40 bg-amber-50 text-amber-800 dark:bg-amber-950/30 dark:text-amber-300"
+                    : "border-destructive/40 bg-destructive/10 text-destructive"
+              }`}
+            >
+              {availabilityLabels[availability]}
+            </span>
           </div>
+
+          <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
+            <CalendarCheck2 className="size-3.5 text-primary" />
+            {formatLastConfirmed(property)}
+          </p>
 
           <h1 className="mt-3 break-words font-display text-2xl font-semibold sm:text-3xl">
             {property.title}
@@ -268,6 +292,22 @@ function PropertyDetail() {
             <div className="panel p-5 text-sm text-muted-foreground">
               This is your listing. Enquiries from members arrive in your Messages inbox.
             </div>
+          ) : !enquiriesOpen ? (
+            <div className="panel p-5 text-sm">
+              <p className="font-display text-base font-semibold">
+                {availability === "let_or_sold"
+                  ? "This property is no longer available"
+                  : "Availability is currently unconfirmed"}
+              </p>
+              <p className="mt-2 text-muted-foreground">
+                {availability === "let_or_sold"
+                  ? "This listing has been marked let/sold or withdrawn, so fresh enquiries are closed."
+                  : "We are waiting for the owner to confirm current availability before opening fresh enquiries."}
+              </p>
+              <Button asChild variant="outline" size="sm" className="mt-4">
+                <Link to="/properties">Browse active properties</Link>
+              </Button>
+            </div>
           ) : canEnquire ? (
             <EnquiryForm propertyId={property.id} />
           ) : (
@@ -282,7 +322,11 @@ function PropertyDetail() {
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-border bg-background p-3 lg:hidden">
-        {canEnquire && !isOwner ? (
+        {!enquiriesOpen ? (
+          <Button asChild variant="outline" className="flex-1 min-h-11">
+            <Link to="/properties">Browse active properties</Link>
+          </Button>
+        ) : canEnquire && !isOwner ? (
           <Button asChild className="flex-1 min-h-11">
             <a href="#enquire">Enquire</a>
           </Button>

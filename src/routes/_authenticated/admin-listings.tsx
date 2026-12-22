@@ -17,6 +17,16 @@ import { Textarea } from "@/components/ui/textarea";
 import { site } from "@/config/site";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
+import {
+  availabilityLabels,
+  buildAvailabilityTransition,
+  countMonthlyFirstPublished,
+  evaluateStaleness,
+  formatLastConfirmed,
+  getAvailabilityStatus,
+  isStaleOrConflicting,
+  type AvailabilityAction,
+} from "@/lib/availability";
 import { c2StatusLabels, gbp, type PropertyRow } from "@/lib/properties";
 import { propertyImagesQuery } from "@/lib/property-images";
 import { cn } from "@/lib/utils";
@@ -35,8 +45,9 @@ const STATUS_LABELS: Record<ListingStatus, string> = {
   expired: "Expired",
 };
 
-const TABS: { key: ListingStatus | "all"; label: string }[] = [
+const TABS: { key: ListingStatus | "all" | "stale_conflicting"; label: string }[] = [
   { key: "all", label: "All listings" },
+  { key: "stale_conflicting", label: "Stale / conflicting" },
   { key: "published", label: "Live listings" },
   { key: "pending", label: "Awaiting review" },
   { key: "changes_requested", label: "Changes requested" },
@@ -79,7 +90,7 @@ function ListingAdminPage() {
   const queryClient = useQueryClient();
   const [openId, setOpenId] = useState<string | null>(null);
   const [note, setNote] = useState("");
-  const [tab, setTab] = useState<ListingStatus | "all">("all");
+  const [tab, setTab] = useState<ListingStatus | "all" | "stale_conflicting">("all");
   const [search, setSearch] = useState("");
 
   const isAdmin = useQuery({
@@ -204,14 +215,73 @@ function ListingAdminPage() {
     onError: (e: Error) => toast.error(e.message),
   });
 
+  const updateAvailability = useMutation({
+    mutationFn: async ({
+      id,
+      action,
+      flagReason,
+    }: {
+      id: string;
+      action: AvailabilityAction;
+      flagReason?: string;
+    }) => {
+      const source = action === "flag_unconfirmed" ? "admin_flag" : "admin_review";
+      const patch = buildAvailabilityTransition(action, source, new Date(), flagReason);
+      const { error } = await supabase.from("properties").update(patch).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: (_d, vars) => {
+      toast.success(
+        vars.action === "flag_unconfirmed"
+          ? "Flagged for owner availability review (removed from active search)"
+          : vars.action === "confirm_available"
+            ? "Availability confirmed — active in search"
+            : vars.action === "withdraw"
+              ? "Listing withdrawn (record & enquiries retained)"
+              : "Availability status updated",
+      );
+      void queryClient.invalidateQueries({ queryKey: ["admin-listings"] });
+      void queryClient.invalidateQueries({ queryKey: ["properties"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
   const all = useMemo(() => listings.data ?? [], [listings.data]);
+
+  const now = useMemo(() => new Date(), []);
+  const monthlyFirstPublished = useMemo(
+    () => countMonthlyFirstPublished(all, now.getUTCFullYear(), now.getUTCMonth() + 1),
+    [all, now],
+  );
+  const staleConflictingCount = useMemo(
+    () => all.filter((l) => isStaleOrConflicting(l, now)).length,
+    [all, now],
+  );
+  const confirmedRecentlyCount = useMemo(
+    () =>
+      all.filter(
+        (l) => l.status === "published" && evaluateStaleness(l, now) === "fresh",
+      ).length,
+    [all, now],
+  );
+  const unconfirmedCount = useMemo(
+    () =>
+      all.filter(
+        (l) => l.status === "published" && getAvailabilityStatus(l) === "unconfirmed",
+      ).length,
+    [all, now],
+  );
 
   const ownerOf = (l: PropertyRow) => (l.owner_id ? owners.data?.[l.owner_id] : null);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return all.filter((l) => {
-      if (tab !== "all" && l.status !== tab) return false;
+      if (tab === "stale_conflicting") {
+        if (!isStaleOrConflicting(l, now)) return false;
+      } else if (tab !== "all" && l.status !== tab) {
+        return false;
+      }
       if (!q) return true;
       const owner = l.owner_id ? owners.data?.[l.owner_id] : null;
       const haystack = [
@@ -280,9 +350,41 @@ function ListingAdminPage() {
         </div>
       </div>
 
+      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="panel p-4">
+          <p className="text-xs text-muted-foreground">New this month (first published)</p>
+          <p className="mt-1 font-display text-2xl font-bold tabular-nums">
+            {monthlyFirstPublished}
+          </p>
+        </div>
+        <div className="panel p-4">
+          <p className="text-xs text-muted-foreground">Stale / conflicting</p>
+          <p className="mt-1 font-display text-2xl font-bold tabular-nums text-amber-600">
+            {staleConflictingCount}
+          </p>
+        </div>
+        <div className="panel p-4">
+          <p className="text-xs text-muted-foreground">Unconfirmed (hidden)</p>
+          <p className="mt-1 font-display text-2xl font-bold tabular-nums text-destructive">
+            {unconfirmedCount}
+          </p>
+        </div>
+        <div className="panel p-4">
+          <p className="text-xs text-muted-foreground">Confirmed in last 30d</p>
+          <p className="mt-1 font-display text-2xl font-bold tabular-nums text-emerald-600">
+            {confirmedRecentlyCount}
+          </p>
+        </div>
+      </div>
+
       <div className="mt-6 flex flex-wrap items-center gap-2">
         {TABS.map((t) => {
-          const count = t.key === "all" ? all.length : all.filter((l) => l.status === t.key).length;
+          const count =
+            t.key === "all"
+              ? all.length
+              : t.key === "stale_conflicting"
+                ? staleConflictingCount
+                : all.filter((l) => l.status === t.key).length;
           return (
             <Button variant="outline" size="sm"
               key={t.key}
@@ -333,6 +435,9 @@ function ListingAdminPage() {
                       <span className="rounded-md border border-border bg-secondary px-2 py-0.5 text-[11px] font-semibold">
                         {STATUS_LABELS[l.status]}
                       </span>
+                      <span className="rounded-md border border-border bg-card px-2 py-0.5 text-[11px] font-semibold">
+                        {availabilityLabels[getAvailabilityStatus(l)]}
+                      </span>
                       {l.featured ? (
                         <span className="rounded-md bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
                           Featured
@@ -342,6 +447,83 @@ function ListingAdminPage() {
                         <Mail className="size-3" /> {rows.length} enquir
                         {rows.length === 1 ? "y" : "ies"}
                       </span>
+                    </div>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {formatLastConfirmed(l)}
+                      {l.availability_confirmed_source
+                        ? ` · source: ${l.availability_confirmed_source.replaceAll("_", " ")}`
+                        : ""}
+                      {l.first_published_at ? ` · first published ${when(l.first_published_at)}` : ""}
+                    </p>
+                    {l.availability_flag_reason ? (
+                      <p className="mt-1 text-xs font-medium text-amber-700 dark:text-amber-400">
+                        Flag: {l.availability_flag_reason}
+                      </p>
+                    ) : null}
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        className="h-7 px-2 text-xs"
+                        disabled={updateAvailability.isPending}
+                        onClick={() =>
+                          updateAvailability.mutate({ id: l.id, action: "confirm_available" })
+                        }
+                      >
+                        Confirm available
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        className="h-7 px-2 text-xs"
+                        disabled={updateAvailability.isPending}
+                        onClick={() =>
+                          updateAvailability.mutate({ id: l.id, action: "mark_under_offer" })
+                        }
+                      >
+                        Under offer
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        className="h-7 px-2 text-xs"
+                        disabled={updateAvailability.isPending}
+                        onClick={() =>
+                          updateAvailability.mutate({ id: l.id, action: "mark_let_or_sold" })
+                        }
+                      >
+                        Let / Sold
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        className="h-7 px-2 text-xs text-amber-700"
+                        disabled={updateAvailability.isPending}
+                        onClick={() =>
+                          updateAvailability.mutate({
+                            id: l.id,
+                            action: "flag_unconfirmed",
+                            flagReason:
+                              "Conflicting external portal availability — owner review requested",
+                          })
+                        }
+                      >
+                        Flag for review
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        className="h-7 px-2 text-xs"
+                        disabled={updateAvailability.isPending}
+                        onClick={() => updateAvailability.mutate({ id: l.id, action: "withdraw" })}
+                      >
+                        Withdraw
+                      </Button>
                     </div>
                     <p className="mt-1 text-sm text-muted-foreground">
                       {l.town}
