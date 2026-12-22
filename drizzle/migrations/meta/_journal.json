@@ -22,6 +22,13 @@
       "when": 1797974093642,
       "tag": "0002_tighten_newsletter_and_listing_photo_rules",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797975987628,
+      "tag": "0003_allow_direct_published_property_photo_reads",
+      "breakpoints": true
     }
   ]
 }
