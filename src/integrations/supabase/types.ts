@@ -30,6 +30,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           body?: string | null
@@ -67,21 +68,22 @@ export type Database = {
           ai_summary: string | null
           created_at: string
           id: string
-          inputs: Json
+          inputs: NonNullable<Json>
           name: string
           property_id: string | null
-          results: Json
+          results: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ai_summary?: string | null
           created_at?: string
           id?: string
-          inputs?: Json
+          inputs?: NonNullable<Json>
           name?: string
           property_id?: string | null
-          results?: Json
+          results?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
@@ -89,10 +91,10 @@ export type Database = {
           ai_summary?: string | null
           created_at?: string
           id?: string
-          inputs?: Json
+          inputs?: NonNullable<Json>
           name?: string
           property_id?: string | null
-          results?: Json
+          results?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -121,6 +123,7 @@ export type Database = {
           sender_id: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -166,6 +169,7 @@ export type Database = {
           property_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -203,6 +207,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -251,6 +256,7 @@ export type Database = {
           sender_id: string | null
           sender_name: string | null
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -291,6 +297,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -333,6 +340,7 @@ export type Database = {
           updated_at: string
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           account_type?: Database["public"]["Enums"]["account_type"]
           admin_notes?: string | null
@@ -411,6 +419,7 @@ export type Database = {
           updated_at: string
           vacant_possession: boolean
         }
+        ComputedFields: never
         Insert: {
           annex?: boolean
           bathrooms?: number
@@ -505,6 +514,7 @@ export type Database = {
           sort_order: number
           storage_path: string
         }
+        ComputedFields: never
         Insert: {
           alt?: string | null
           created_at?: string
@@ -551,6 +561,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           areas?: string | null
           bedrooms_min?: number | null
@@ -599,6 +610,7 @@ export type Database = {
           sender_id: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -651,6 +663,7 @@ export type Database = {
           updated_at: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: Database["public"]["Enums"]["service_category"]
           company_name: string
@@ -707,6 +720,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancel_at_period_end?: boolean
           created_at?: string
@@ -745,6 +759,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -763,7 +778,7 @@ export type Database = {
     }
     Functions: {
       admin_list_members: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           account_type: Database["public"]["Enums"]["account_type"]
           admin_notes: string
@@ -783,7 +798,7 @@ export type Database = {
         }[]
       }
       admin_listing_owners: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           email: string
           id: string
@@ -793,7 +808,7 @@ export type Database = {
         Args: { _enquiry_id: string; _user_id: string }
         Returns: boolean
       }
-      founding_slots_used: { Args: never; Returns: number }
+      founding_slots_used: { Args: Record<PropertyKey, never>; Returns: number }
       has_active_subscription: {
         Args: { check_env?: string; user_uuid: string }
         Returns: boolean

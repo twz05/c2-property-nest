@@ -1,6 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
+import { signPublishedImages } from "./property-images.functions";
 
 export type PropertyImageRow = Database["public"]["Tables"]["property_images"]["Row"];
 
@@ -22,11 +23,23 @@ export async function resolveImageUrls(rows: PropertyImageRow[]): Promise<Galler
   const signed = new Map<string, string>();
 
   if (needSigning.length > 0) {
-    const { data } = await supabase.storage
-      .from(PROPERTY_IMAGE_BUCKET)
-      .createSignedUrls(needSigning, 60 * 60);
-    for (const item of data ?? []) {
-      if (item.signedUrl && item.path) signed.set(item.path, item.signedUrl);
+    // Photos of published listings are signed on the server, which checks the listing is live.
+    try {
+      const published = await signPublishedImages({ data: { paths: needSigning } });
+      for (const [path, url] of Object.entries(published)) signed.set(path, url);
+    } catch {
+      // fall through to the owner route below
+    }
+
+    // Anything left belongs to a listing that is not live: only its owner or an admin may sign it.
+    const remaining = needSigning.filter((path) => !signed.has(path));
+    if (remaining.length > 0) {
+      const { data } = await supabase.storage
+        .from(PROPERTY_IMAGE_BUCKET)
+        .createSignedUrls(remaining, 60 * 60);
+      for (const item of data ?? []) {
+        if (item.signedUrl && item.path) signed.set(item.path, item.signedUrl);
+      }
     }
   }
 
