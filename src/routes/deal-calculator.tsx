@@ -173,10 +173,10 @@ function DealCalculatorPage() {
               <Stat label="Cash required" value={gbp(results.cashIn)} />
               <Stat label="Gross yield" value={`${results.grossYield.toFixed(2)}%`} highlight />
               <Stat label="Net yield" value={`${results.netYield.toFixed(2)}%`} highlight />
-              <Stat label="Cash-on-cash" value={`${results.cashOnCash.toFixed(2)}%`} />
+              <Stat label="Cash on cash" value={`${results.cashOnCash.toFixed(2)}%`} />
               <Stat label="DSCR" value={results.dscr.toFixed(2)} />
               <Stat label="Monthly cashflow" value={gbp(results.monthlyCashflow)} />
-              <Stat label="Break-even rent" value={`${gbp(results.breakEvenRentPcm)} pcm`} />
+              <Stat label="Break even rent" value={`${gbp(results.breakEvenRentPcm)} pcm`} />
             </dl>
             <p className="mt-4 text-xs text-muted-foreground">
               Indicative only. Not financial, tax, planning or regulatory advice.
@@ -237,7 +237,7 @@ function DealCalculatorPage() {
           ) : (
             <UpgradeGate
               title="AI deal interpretation is a Pro Insights feature"
-              body="Upgrade to Pro Insights for a written analysis of every appraisal, risk flags and next-step checks alongside the calculator."
+              body="Upgrade to Pro Insights for a written analysis of every appraisal, risk flags and next step checks alongside the calculator."
               cta="Upgrade to Pro Insights"
             />
           )}

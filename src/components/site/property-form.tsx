@@ -33,7 +33,7 @@ const slugify = (value: string) =>
 
 export const booleanFields = [
   ["staff_accommodation", "Staff sleeping accommodation"],
-  ["annex", "Annex / self-contained space"],
+  ["annex", "Annex / self contained space"],
   ["parking", "Parking"],
   ["garden", "Garden"],
   ["vacant_possession", "Vacant possession"],
@@ -272,7 +272,7 @@ export function PropertyForm({
             id="title"
             required
             maxLength={120}
-            placeholder="Six-bedroom detached home with C2 consent"
+            placeholder="Six bedroom detached home with C2 consent"
             value={form.title}
             onChange={(e) => set("title", e.target.value)}
             className="mt-1.5"
@@ -319,7 +319,7 @@ export function PropertyForm({
               <SelectContent>
                 {propertyTypes.map((t) => (
                   <SelectItem key={t} value={t} className="capitalize">
-                    {t}
+                    {t.replaceAll("-", " ")}
                   </SelectItem>
                 ))}
               </SelectContent>

@@ -8,18 +8,20 @@ import { site } from "@/config/site";
  * independent legal review before relying on it commercially.
  */
 export const legal = {
+  connection:
+    "We only connect people. We connect buyers and tenants with sellers, landlords and agents. We do not have care providers or professional service providers of our own. All advertisers and professionals are independent. You make your own checks and agree any transaction directly with them.",
   positioning:
-    "C2 Property Connect is an advertising and connection platform only. We do not act as estate agents, deal sourcers, brokers or financial advisers and do not participate in or receive commission from transactions completed between users. All information is supplied by third-party advertisers and users must conduct their own due diligence.",
+    "C2 Property Connect is an advertising and connection platform only. We do not have care providers or professional service providers of our own. We do not act as estate agents, deal sourcers, brokers or financial advisers and do not participate in or receive commission from transactions completed between users. All information is supplied by independent advertisers and users must conduct their own due diligence.",
   short:
     "Advertising and connection platform only. We are not estate agents, sourcers, brokers or financial advisers and take no commission from transactions.",
   listing:
-    "This listing is advertiser-supplied. C2 Property Connect does not verify or guarantee price, planning status, use class, provider arrangements, rental income, lease terms or condition. Enquiries go directly to the advertiser and all checks are your responsibility.",
+    "This listing is supplied by the advertiser. C2 Property Connect does not verify or guarantee price, planning status, use class, provider arrangements, rental income, lease terms or condition. Enquiries go directly to the advertiser and all checks are your responsibility.",
   enquiry:
     "Your enquiry is sent directly to the advertiser. C2 Property Connect does not negotiate, represent either party or take any fee from a resulting transaction.",
   checkout:
     "You are paying C2 Property Connect for advertising or platform membership only. No part of this payment relates to a property transaction and no commission is taken from any deal agreed between users.",
   calculator:
-    "The C2 Property Connect AI Deal Calculator provides calculations, estimates and general informational analysis based on information and assumptions supplied by users and third-party advertisers. It does not constitute financial, investment, mortgage, tax, legal, planning, valuation or other professional advice. C2 Property Connect does not verify or guarantee property information, provider arrangements, rental income, planning status, finance availability, costs, returns or future performance unless explicitly stated otherwise. Users must conduct their own due diligence and obtain appropriate independent professional advice before making any property or investment decision.",
+    "The C2 Property Connect AI Deal Calculator provides calculations, estimates and general informational analysis based on information and assumptions supplied by users and third party advertisers. It does not constitute financial, investment, mortgage, tax, legal, planning, valuation or other professional advice. C2 Property Connect does not verify or guarantee property information, provider arrangements, rental income, planning status, finance availability, costs, returns or future performance unless explicitly stated otherwise. Users must conduct their own due diligence and obtain appropriate independent professional advice before making any property or investment decision.",
   professional:
     "Professional listings are paid advertisements. C2 Property Connect does not vet, endorse, recommend or supervise any listed professional and is not responsible for the services they provide.",
   signup: `By creating an account you confirm you have read and accept our Terms and Conditions and Privacy Policy, and understand that ${site.brand.name} is an advertising platform only.`,
@@ -103,8 +105,8 @@ export const legalDocs: LegalDoc[] = [
         body: [
           "Contract: to operate your account, listings, memberships and enquiries.",
           "Legitimate interests: to secure, improve and analyse the platform and prevent misuse.",
-          "Consent: for non-essential cookies and marketing emails, which you can withdraw at any time.",
-          "Legal obligation: for accounting, tax and fraud-prevention records.",
+          "Consent: for nonessential cookies and marketing emails, which you can withdraw at any time.",
+          "Legal obligation: for accounting, tax and fraud prevention records.",
         ],
       },
       {
@@ -138,7 +140,7 @@ export const legalDocs: LegalDoc[] = [
       {
         heading: "Categories",
         body: [
-          "Necessary: sign-in, security and core functionality. These always run.",
+          "Necessary: sign in, security and core functionality. These always run.",
           "Functional: remembering preferences such as saved filters and layout choices.",
           "Analytics: understanding which pages and listings are used, in aggregate.",
           "Marketing: measuring campaigns and showing relevant advertising.",
@@ -147,7 +149,7 @@ export const legalDocs: LegalDoc[] = [
       {
         heading: "Your control",
         body: [
-          "Non-essential cookies are not set until you consent. You can change your choices at any time using the Cookie preferences link in the footer, or by clearing cookies in your browser.",
+          "Nonessential cookies are not set until you consent. You can change your choices at any time using the Cookie preferences link in the footer, or by clearing cookies in your browser.",
         ],
       },
     ],
@@ -172,11 +174,11 @@ export const legalDocs: LegalDoc[] = [
     title: "Listing Disclaimer",
     intro: reviewNote,
     sections: [
-      { heading: "Advertiser-supplied information", body: [legal.listing] },
+      { heading: "Information supplied by the advertiser", body: [legal.listing] },
       {
         heading: "Planning and regulation",
         body: [
-          "Publication does not confirm C2 suitability, planning permission, lawful use, Ofsted or CQC registration, fire-safety compliance or building-control approval.",
+          "Publication does not confirm C2 suitability, planning permission, lawful use, Ofsted or CQC registration, fire safety compliance or building control approval.",
         ],
       },
     ],

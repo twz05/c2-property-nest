@@ -269,7 +269,7 @@ function AdminPage() {
 function SearchNote() {
   return (
     <p className="mt-4 text-xs text-muted-foreground">
-      Login credentials (passwords, Google sign-in) are stored securely by the authentication
+      Login credentials (passwords, Google sign in) are stored securely by the authentication
       service and are never visible here. Only account details and membership settings.
     </p>
   );

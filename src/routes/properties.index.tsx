@@ -28,7 +28,7 @@ import {
 
 const title = `Search C2 properties | ${site.brand.name}`;
 const description =
-  "Filter C2-approved and C2-potential children's home properties across the UK by location, transaction, status, bedrooms and budget.";
+  "Filter C2 approved and C2 potential children's home properties across the UK by location, transaction, status, bedrooms and budget.";
 
 type Search = PropertyFilters;
 
@@ -134,7 +134,7 @@ function PropertiesPage() {
               onChange={(v) => set({ propertyType: v === "any" ? undefined : v })}
               options={[
                 ["any", "Any type"],
-                ...propertyTypes.map((t) => [t, t] as [string, string]),
+                ...propertyTypes.map((t) => [t, t.replaceAll("-", " ")] as [string, string]),
               ]}
             />
             <Field

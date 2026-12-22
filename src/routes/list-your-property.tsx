@@ -109,7 +109,7 @@ function ListPropertyPage() {
             ? founding.data.open
               ? `${foundingOffer.label}: ${founding.data.remaining} of ${foundingOffer.limit} free listings left`
               : `All ${foundingOffer.limit} free founding listings have been claimed. Listings are now paid.`
-            : "Checking founding-offer availability..."}
+            : "Checking founding offer availability..."}
         </p>
 
         {propertyId ? (
@@ -197,7 +197,7 @@ function ListPropertyPage() {
                           : "bg-secondary text-muted-foreground"
                       }`}
                     >
-                      {recurring ? "Subscription" : "One-off payment"}
+                      {recurring ? "Subscription" : "One off payment"}
                     </span>
                     <h3 className="mt-3 text-sm font-semibold">{p.name}</h3>
                     <p className="mt-2">

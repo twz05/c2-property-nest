@@ -4,6 +4,8 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, House, Scale, Mail, Search } from "lucide-react";
 import { useId, useState } from "react";
 import heroImage from "@/assets/hero-property.jpg";
+import houseVideo from "@/assets/c2-house-loop.mp4.asset.json";
+import { HomeVideo } from "@/components/site/home-video";
 import { AdvertSlot } from "@/components/site/advert-slot";
 import { ListingCard } from "@/components/site/listing-card";
 import { Button } from "@/components/ui/button";
@@ -34,43 +36,64 @@ function Home() {
   const [q, setQ] = useState("");
   const [transaction, setTransaction] = useState("any");
   const [status, setStatus] = useState("any");
+  const [beds, setBeds] = useState("any");
   const [newsletterOpen, setNewsletterOpen] = useState(false);
   const runSearch = (e: React.FormEvent) => {
     e.preventDefault();
     navigate({ to: "/properties", search: {
       ...(q ? { q } : {}), ...(transaction !== "any" ? { transaction } : {}),
       ...(status !== "any" ? { status } : {}),
+      ...(beds !== "any" ? { beds: Number(beds) } : {}),
     } as never });
   };
   return (
     <div className="reference-home">
       <section className="reference-hero relative isolate">
-        <img src={heroImage} alt="Illustrative British residential property, not an advertised listing" width={1920} height={1088} className="absolute inset-0 size-full object-cover" />
+        <img src={heroImage} alt="Illustrative British residential property, not an advertised listing" fetchPriority="high" width={1920} height={1088} className="absolute inset-0 size-full object-cover" />
+        <HomeVideo src={houseVideo.url} poster={heroImage} />
         <div className="reference-hero-shade absolute inset-0" />
-        <div className="home-container relative text-home-light">
-          <p className="home-eyebrow hero-eyebrow">The UK children's home property marketplace</p>
-          <h1>Care property: <em>to buy, to lease,<br className="hidden sm:block" /> to sell, to let</em>.</h1>
-          <p className="hero-description">We connect people looking to buy or lease a children's home property with the owners, landlords and agents looking to sell or let one. We advertise the properties and make the introduction. We have no part in the deal itself.</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Button variant="homeGold" size="lg" asChild><Link to="/properties">Buy or lease a property <ArrowUpRight /></Link></Button>
-            <Button variant="homeGold" size="lg" asChild><Link to="/list-your-property">Sell or let a property</Link></Button>
+        <div className="home-container relative">
+          <p className="home-eyebrow hero-eyebrow">UK property marketplace</p>
+          <h1>Find a property for<br /> a <em>children's home.</em></h1>
+          <p className="hero-description">Buy or lease a property for residential care across the UK.</p>
+          <p className="hero-connection">We only connect people. We have no care providers or professional service providers of our own.</p>
+          <div className="home-search-wrap relative">
+            <form onSubmit={runSearch} className="home-search" aria-label="Specialist property search">
+              <div><Label htmlFor="q">Location</Label><Input id="q" value={q} onChange={e => setQ(e.target.value)} placeholder="City or postcode" /></div>
+              <SelectField label="Transaction" value={transaction} onChange={setTransaction} options={[["any", "Buy or lease"], ["sale", "Buy"], ["lease", "Lease"]]} />
+              <SelectField label="Planning status" value={status} onChange={setStatus} options={[["any", "Any status"], ...Object.entries(c2StatusLabels).map(([v, l]) => [v, l] as [string, string])]} />
+              <SelectField label="Bedrooms" value={beds} onChange={setBeds} options={[["any", "Any"], ["2", "2 or more"], ["3", "3 or more"], ["4", "4 or more"], ["5", "5 or more"]]} />
+              <Button variant="homeTeal" type="submit" size="lg"><Search /> Search</Button>
+            </form>
+            <Link to="/wanted" className="home-text-link home-requirement-link">Can't find the right property? Post a requirement <ArrowRight className="size-4" /></Link>
           </div>
         </div>
       </section>
-      <div className="home-container home-search-wrap relative">
-        <form onSubmit={runSearch} className="home-search" aria-label="Specialist property search">
-          <div><Label htmlFor="q">Location or postcode</Label><Input id="q" value={q} onChange={e => setQ(e.target.value)} placeholder="Town, county or outward postcode" className="mt-2" /></div>
-          <SelectField label="I'm looking to" value={transaction} onChange={setTransaction} options={[["any", "Buy or lease"], ["sale", "Buy"], ["lease", "Lease"]]} />
-          <SelectField label="Use class" value={status} onChange={setStatus} options={[["any", "Any planning status"], ...Object.entries(c2StatusLabels).map(([v, l]) => [v, l] as [string, string])]} />
-          <Button variant="homeGold" type="submit" size="lg">Search <Search /></Button>
-        </form>
-        <Link to="/properties" className="home-text-link mt-3 flex items-center justify-end gap-2">More filters and all listings <ArrowRight className="size-4" /></Link>
-      </div>
+      <section className="home-container home-section home-latest" aria-labelledby="home-properties-heading">
+        <div className="home-section-head">
+          <div><h2 id="home-properties-heading">Latest properties</h2></div>
+          <Link to="/properties" className="home-text-link justify-self-start md:justify-self-end">View all properties <ArrowRight className="size-4" /></Link>
+        </div>
+        {properties.isPending ? (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading properties" role="status">
+            {[0, 1, 2, 3, 4].map(i => <div key={i} className="h-96 animate-pulse rounded-md bg-home-light" />)}
+          </div>
+        ) : properties.isError ? (
+          <div className="border-y border-border py-6"><p>Properties couldn't be loaded right now.</p><Button variant="homeTeal" className="mt-3" onClick={() => properties.refetch()}>Try again</Button></div>
+        ) : topProperties.length ? (
+          <>
+            {properties.data && properties.data.length < 20 ? <p className="mb-6 border-l-2 border-home-gold pl-4 text-sm text-muted-foreground">We're a new marketplace, with properties being added regularly. Check back for new opportunities.</p> : null}
+            <div className="home-listings grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {topProperties.map(property => <ListingCard key={property.id} property={property} compact />)}
+            </div>
+          </>
+        ) : <p className="border-y border-border py-6 text-muted-foreground">New properties will appear here as listings are published.</p>}
+      </section>
       <section className="home-container home-purpose" aria-labelledby="home-purpose-heading">
         <div className="home-purpose-head">
           <p className="home-eyebrow">What this website is</p>
-          <h2 id="home-purpose-heading">Two sides of one market.</h2>
-          <p className="home-purpose-description">C2 Property Connect is a marketplace, not an estate agency. We publish property advertisements and put the two sides in touch. We do not value properties, negotiate prices, hold deposits or take part in any transaction.</p>
+          <h2 id="home-purpose-heading">We make the connection. You make the decision.</h2>
+          <p className="home-purpose-description">{legal.connection}</p>
         </div>
         <div className="home-purpose-grid">
           <div className="home-purpose-side home-purpose-demand">
@@ -93,26 +116,6 @@ function Home() {
           </div>
         </div>
         <p className="home-purpose-note">{legal.short}</p>
-      </section>
-      <section className="home-container home-section" aria-labelledby="home-properties-heading">
-        <div className="home-section-head">
-          <div><p className="home-eyebrow">From the marketplace</p><h2 id="home-properties-heading">Properties to explore.</h2></div>
-          <Link to="/properties" className="home-text-link justify-self-start md:justify-self-end">View all properties <ArrowRight className="size-4" /></Link>
-        </div>
-        {properties.isPending ? (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading properties" role="status">
-            {[0, 1, 2, 3, 4].map(i => <div key={i} className="h-96 animate-pulse rounded-md bg-home-light" />)}
-          </div>
-        ) : properties.isError ? (
-          <div className="border-y border-border py-6"><p>Properties couldn't be loaded right now.</p><Button variant="homeTeal" className="mt-3" onClick={() => properties.refetch()}>Try again</Button></div>
-        ) : topProperties.length ? (
-          <>
-            {properties.data && properties.data.length < 20 ? <p className="mb-6 border-l-2 border-home-gold pl-4 text-sm text-muted-foreground">We're a new marketplace, with properties being added regularly. Check back for new opportunities.</p> : null}
-            <div className="home-listings grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {topProperties.map(property => <ListingCard key={property.id} property={property} />)}
-            </div>
-          </>
-        ) : <p className="border-y border-border py-6 text-muted-foreground">New properties will appear here as listings are published.</p>}
       </section>
       <section className="home-container home-section home-pathways">
         <div className="home-section-head">
@@ -137,9 +140,9 @@ function Home() {
         </div>
       </section>
       <section className="home-container home-section">
-        <div className="home-section-head"><div><p className="home-eyebrow">Beyond the listing</p><h2>Specialist support, all<br className="hidden sm:block" /> in one place.</h2></div><p>Explore practical information and tools for the care-property market. Each resource is designed to support your own research and due diligence.</p></div>
+        <div className="home-section-head"><div><p className="home-eyebrow">Beyond the listing</p><h2>Independent professionals.<br className="hidden sm:block" /> Useful resources.</h2></div><p>The directory contains advertisements from independent professionals, not services provided by C2. Explore information and tools to support your own research and due diligence.</p></div>
         <div className="home-three-grid">
-          <Link to="/services" className="home-support home-support-services"><House className="home-support-icon" /><h3>Professional services</h3><p>Find planning consultants, solicitors, surveyors and care-sector advisers.</p><span className="home-text-link">Explore the directory <ArrowUpRight className="size-4" /></span></Link>
+          <Link to="/services" className="home-support home-support-services"><House className="home-support-icon" /><h3>Professional services</h3><p>Browse advertisements from independent professionals. They are not our providers and we do not deliver their services.</p><span className="home-text-link">Explore the directory <ArrowUpRight className="size-4" /></span></Link>
           <Link to="/guides" className="home-support home-support-resources"><Scale className="home-support-icon" /><h3>Planning resources</h3><p>Read about C2 use class, property considerations and operator requirements.</p><span className="home-text-link">Read the resources <ArrowUpRight className="size-4" /></span></Link>
           <Link to="/deal-calculator" className="home-support home-support-calculator"><ArrowUpRight className="home-support-icon" /><h3>Deal calculator</h3><p>Model purchase costs, finance, rental income and cash flow assumptions.</p><span className="home-text-link">Explore the calculator <ArrowUpRight className="size-4" /></span></Link>
         </div>

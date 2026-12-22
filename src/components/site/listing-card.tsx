@@ -6,7 +6,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { priceLabel, type PropertyRow } from "@/lib/properties";
 import { propertyImagesQuery } from "@/lib/property-images";
 
-export function ListingCard({ property }: { property: PropertyRow }) {
+export function ListingCard({ property, compact = false }: { property: PropertyRow; compact?: boolean }) {
   const images = useQuery(propertyImagesQuery(property.id));
   const { user } = useAuth();
   const cover = property.cover_image_url ?? images.data?.[0]?.url ?? null;
@@ -17,12 +17,12 @@ export function ListingCard({ property }: { property: PropertyRow }) {
     : ({ to: "/auth", search: { next: `/properties/${property.slug}` } } as const);
 
   return (
-    <article className="panel group overflow-hidden transition-colors hover:border-primary">
+    <article className={`panel group overflow-hidden transition-colors hover:border-primary${compact ? " home-listing-card" : ""}`}>
       <Link
         {...linkProps}
         className="block focus-visible:outline-2 focus-visible:outline-ring"
       >
-        <div className="relative aspect-[3/2] bg-secondary">
+        <div className={`relative bg-secondary ${compact ? "aspect-[2/1]" : "aspect-[3/2]"}`}>
           {cover ? (
             <img
               src={cover}
@@ -55,30 +55,30 @@ export function ListingCard({ property }: { property: PropertyRow }) {
           <div className="flex items-baseline justify-between gap-3">
             <p className="font-display text-xl font-semibold tabular-nums">{priceLabel(property)}</p>
             <span className="text-xs font-medium text-muted-foreground">
-              {property.transaction === "lease" ? "To lease" : "For sale"}
+              {property.transaction === "lease" ? "To let" : "For sale"}
             </span>
           </div>
-          <h3 className="mt-3 line-clamp-2 text-base font-semibold leading-snug">{property.title}</h3>
+          {!compact && <h3 className="mt-3 line-clamp-2 text-base font-semibold leading-snug">{property.title}</h3>}
           <p className="mt-2 flex items-center gap-1 text-sm text-muted-foreground">
             <MapPin className="size-3.5" /> {property.town}, {property.outward_postcode}
           </p>
-          {property.summary ? (
+          {!compact && property.summary ? (
             <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{property.summary}</p>
           ) : null}
           <dl className="mt-4 flex flex-wrap gap-5 border-t border-border pt-3 text-xs text-muted-foreground">
             <span className="flex items-center gap-1.5">
               <BedDouble className="size-3.5" /> {property.bedrooms} beds
             </span>
-            <span className="flex items-center gap-1.5">
+            {!compact && <span className="flex items-center gap-1.5">
               <Bath className="size-3.5" /> {property.bathrooms} baths
-            </span>
+            </span>}
             {property.capacity ? (
               <span className="flex items-center gap-1.5">
                 <Users className="size-3.5" /> up to {property.capacity} children
               </span>
             ) : null}
           </dl>
-          <p className="mt-4 flex items-center justify-between border-t border-border pt-3 text-sm font-semibold text-primary">View property <ArrowUpRight className="size-3.5" aria-hidden="true" /></p>
+          {!compact && <p className="mt-4 flex items-center justify-between border-t border-border pt-3 text-sm font-semibold text-primary">View property <ArrowUpRight className="size-3.5" aria-hidden="true" /></p>}
         </div>
       </Link>
     </article>

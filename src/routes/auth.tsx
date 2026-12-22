@@ -116,7 +116,7 @@ function GoogleButton({ next }: { next?: string | undefined }) {
           redirect_uri: next ? window.location.origin + next : window.location.origin,
         });
         if (result.error) {
-          toast.error("Google sign-in failed. Please try again.");
+          toast.error("Google sign in failed. Please try again.");
           setLoading(false);
           return;
         }

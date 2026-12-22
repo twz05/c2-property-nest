@@ -8,7 +8,7 @@ export const site = {
     subtitle: "Specialist C2 Children's Home Properties",
     tagline: "The UK's Specialist Marketplace for Children's Home Properties",
     proposition:
-      "Find C2-approved and C2-suitable properties for sale or lease. Connecting landlords, investors and children's-home operators.",
+      "Find C2 approved and C2 suitable properties for sale or lease. Connecting landlords, investors and children's home operators.",
   },
   contact: {
     email: "contact@c2propertyconnect.co.uk",
@@ -38,7 +38,7 @@ export const site = {
       id: "single",
       name: "Single Listing",
       price: "£20",
-      period: "one-off payment",
+      period: "one off payment",
       features: [
         "One property listing, published after review",
         "Unlimited photos and documents",
@@ -76,12 +76,12 @@ export const site = {
       features: [
         "Instant property alerts",
         "Post full acquisition requirements",
-        "Early-access flag on new listings",
+        "Early access flag on new listings",
         "Enhanced document access",
       ],
     },
   ],
   vatNote: "All prices exclude VAT where applicable.",
   disclaimer:
-    "Listings are advertiser-provided. Publication does not confirm C2 suitability, planning permission or regulatory approval. Carry out your own planning, title, lease, safeguarding, registration, fire, building-control, finance, tax and professional checks.",
+    "Listings are provided by advertisers. Publication does not confirm C2 suitability, planning permission or regulatory approval. Carry out your own planning, title, lease, safeguarding, registration, fire, building control, finance, tax and professional checks.",
 } as const;

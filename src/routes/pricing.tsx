@@ -19,7 +19,7 @@ import { site } from "@/config/site";
 
 const title = `Membership & pricing | ${site.brand.name}`;
 const description =
-  "List one property for £20 as a one-off, or £89.99 a month for unlimited listings. Investor memberships from £29/month. Recurring until cancelled, never any commission.";
+  "List one property for £20 as a one off, or £89.99 a month for unlimited listings. Investor memberships from £29/month. Recurring until cancelled, never any commission.";
 
 export const Route = createFileRoute("/pricing")({
   staticData: { sitemap: false },
@@ -53,7 +53,7 @@ const audiences = [
   {
     id: "professional" as const,
     label: "I'm a professional service",
-    blurb: "Advisers and suppliers to the care-property market.",
+    blurb: "Advisers and suppliers to the care property market.",
   },
 ];
 
@@ -99,7 +99,7 @@ function PricingPage() {
           <Check className="mt-0.5 size-5 shrink-0 text-[color:var(--yield)]" />
           <div>
             <p className="font-display text-base font-semibold">
-              Only one thing is a one-off: a single listing
+              Only one thing is a one off: a single listing
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
               Listing one property costs {formatGbp(20)} as a single payment, nothing recurring. If
@@ -181,7 +181,7 @@ function PricingPage() {
       {audience === "professional" ? (
         <Section
           eyebrow="Professional services"
-          heading="Reach the specialist care-property market"
+          heading="Reach the specialist care property market"
           tiers={professionalTiers}
           interval={interval}
           onCheckout={startCheckout}
@@ -204,7 +204,7 @@ function PricingPage() {
 
       <p className="mt-10 text-xs leading-relaxed text-muted-foreground">
         {site.vatNote} {legal.checkout} All memberships are recurring subscriptions that renew
-        automatically until you cancel; the £20 single listing is a one-off payment only.
+        automatically until you cancel; the £20 single listing is a one off payment only.
       </p>
 
     </div>
@@ -283,7 +283,7 @@ function TierCard({
               : "bg-primary/10 text-primary"
         }`}
       >
-        {free ? "Free forever" : oneOff ? "One-off payment" : "Recurring subscription"}
+        {free ? "Free forever" : oneOff ? "One off payment" : "Recurring subscription"}
       </span>
 
       <h3 className="mt-2 font-display text-lg font-semibold">{tier.name}</h3>

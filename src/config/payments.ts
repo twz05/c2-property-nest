@@ -10,7 +10,7 @@ export function formatGbp(amount: number) {
 
 /** Plain-English billing terms shown everywhere a price appears. */
 export const billingTerms = {
-  oneOff: "One-off payment. Nothing recurring, no card stored for future charges.",
+  oneOff: "One off payment. Nothing recurring, no card stored for future charges.",
   recurring:
     "Recurring subscription. You are charged automatically each billing period until you cancel. Cancel any time from your dashboard.",
 } as const;
@@ -21,7 +21,7 @@ export const listingPackages = [
     priceId: "listing_single_onetime",
     name: "Single Listing",
     price: "£20",
-    period: "one-off payment",
+    period: "one off payment",
     billing: "one-off" as const,
     summary: "Pay once for this one listing. No subscription, no repeat charges.",
     features: [
@@ -93,7 +93,7 @@ export const investorTiers: PlanTier[] = [
       "Browse all live listings",
       "Property images and general location",
       "Asking price or rent",
-      "Bedrooms and service-user places",
+      "Bedrooms and service user places",
       "Basic property type",
     ],
     excluded: [
@@ -143,7 +143,7 @@ export const investorTiers: PlanTier[] = [
       "Deal comparison tools",
       "Investment projections",
       "Priority property alerts",
-      "Advanced saved-search filters",
+      "Advanced saved search filters",
     ],
   },
 ];
@@ -196,7 +196,7 @@ export const professionalTiers: PlanTier[] = [
     id: "professional",
     name: "Professional",
     audience: "professional",
-    tagline: "Advertise your services to the specialist care-property market.",
+    tagline: "Advertise your services to the specialist care property market.",
     monthly: 49,
     yearly: 399,
     monthlyPriceId: "professional_services_monthly",

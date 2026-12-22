@@ -253,7 +253,7 @@ function ServiceProfilePage() {
             id="services"
             value={form.services}
             onChange={(e) => setForm({ ...form, services: e.target.value })}
-            placeholder="Change of use, Appeals, Pre-application advice"
+            placeholder="Change of use, Appeals, Pre application advice"
           />
         </div>
 

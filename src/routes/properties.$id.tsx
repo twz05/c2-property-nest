@@ -206,7 +206,7 @@ function PropertyDetail() {
                 <div className="mt-4">
                   <UpgradeGate
                     compact
-                    title="Full description and documents are members-only"
+                    title="Full description and documents are members only"
                     body="Connect membership unlocks the complete description, planning detail, brochures and downloads on every listing."
                   />
                 </div>
@@ -221,7 +221,7 @@ function PropertyDetail() {
             <ul className="mt-3 grid gap-2 text-base sm:grid-cols-2">
               {[
                 ["Staff sleeping accommodation", property.staff_accommodation],
-                ["Annex / self-contained space", property.annex],
+                ["Annex / self contained space", property.annex],
                 ["Parking", property.parking],
                 ["Garden", property.garden],
                 ["Vacant possession", property.vacant_possession],

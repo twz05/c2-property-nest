@@ -41,7 +41,7 @@ function read(): CookiePreferences | null {
 }
 
 /**
- * UK GDPR consent gate. No non-essential cookie or tracking script should be
+ * UK GDPR consent gate. No nonessential cookie or tracking script should be
  * loaded until the matching category returns true here.
  */
 export function CookieConsent() {
@@ -104,7 +104,7 @@ export function CookieConsent() {
               Accept all
             </Button>
             <Button size="sm" variant="outline" onClick={() => save(allOff)}>
-              Reject non-essential
+              Reject nonessential
             </Button>
             <Button size="sm" variant="ghost" onClick={() => setManaging((v) => !v)}>
               Manage preferences
@@ -114,7 +114,7 @@ export function CookieConsent() {
 
         {managing ? (
           <div className="mt-4 grid gap-3 border-t border-border pt-4 sm:grid-cols-2">
-            <Row label="Necessary" description="Sign-in, security and core features." checked disabled />
+            <Row label="Necessary" description="Sign in, security and core features." checked disabled />
             <Row
               label="Functional"
               description="Remembers preferences such as saved filters."

@@ -10,7 +10,7 @@ import { site } from "@/config/site";
 
 const title = `C2 planning guides | ${site.brand.name}`;
 const description =
-  "Plain-English guides to C2 use class, change of use for children's homes, what rent a children's home can pay, and how operators assess a property.";
+  "Plain English guides to C2 use class, change of use for children's homes, what rent a children's home can pay, and how operators assess a property.";
 
 export const Route = createFileRoute("/guides")({
   staticData: { sitemap: false },
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/guides")({
 const guides = [
   {
     q: "What is C2 use class, and does a children's home always need it?",
-    a: "C2 is the 'residential institutions' use class, covering residential care homes, hospitals and children's homes. A small home for up to six children with carers living as a single household can sometimes fall under C3, but most local authorities expect a change of use application for a staffed rota home. Always take pre-application advice before committing.",
+    a: "C2 is the 'residential institutions' use class, covering residential care homes, hospitals and children's homes. A small home for up to six children with carers living as a single household can sometimes fall under C3, but most local authorities expect a change of use application for a staffed rota home. Always take pre application advice before committing.",
   },
   {
     q: "How do I get C2 consent on an ordinary house?",
@@ -38,11 +38,11 @@ const guides = [
   },
   {
     q: "How much rent can a children's home pay?",
-    a: "Lease levels are driven by placement income, not local residential comparables. Typical UK leases run £3,000 to £10,000 pcm depending on capacity, region and whether the property is consented. A three-child home in the Midlands commonly supports £4,000 to £4,500 pcm on a 10-year FRI lease.",
+    a: "Lease levels are driven by placement income, not local residential comparables. Typical UK leases run £3,000 to £10,000 pcm depending on capacity, region and whether the property is consented. A three child home in the Midlands commonly supports £4,000 to £4,500 pcm on a 10 year FRI lease.",
   },
   {
     q: "What makes a property attractive to an operator?",
-    a: "Detached or end-terrace with limited shared boundaries; four to six bedrooms so children, staff sleep-in and an office all fit; two reception rooms; off-street parking for several vehicles; an enclosed garden; and a settled residential street with good transport links and school access.",
+    a: "Detached or end terrace with limited shared boundaries; four to six bedrooms so children, staff sleeping accommodation and an office all fit; two reception rooms; off street parking for several vehicles; an enclosed garden; and a settled residential street with good transport links and school access.",
   },
   {
     q: "How does Ofsted registration relate to planning?",
@@ -50,7 +50,7 @@ const guides = [
   },
   {
     q: "What returns do C2 investors target?",
-    a: "Gross yields of 12 to 20% are common where a consented property is let to an established operator. The premium reflects the planning risk taken and the specialist tenant base. Model voids, re-letting time and repairing obligations before comparing to standard buy-to-let.",
+    a: "Gross yields of 12 to 20% are common where a consented property is let to an established operator. The premium reflects the planning risk taken and the specialist tenant base. Model voids, time to let again and repairing obligations before comparing to standard buy to let.",
   },
 ];
 
