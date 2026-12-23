@@ -32,7 +32,7 @@ export const Route = createFileRoute("/")({
 function Home() {
   const navigate = useNavigate();
   const properties = useQuery(propertiesQuery({ sort: "newest" }));
-  const topProperties = selectHomeProperties(properties.data ?? []);
+  const availableProperties = selectHomeProperties(properties.data ?? []);
   const [q, setQ] = useState("");
   const [transaction, setTransaction] = useState("any");
   const [status, setStatus] = useState("any");
@@ -71,8 +71,11 @@ function Home() {
       </section>
       <section className="home-container home-section home-latest" aria-labelledby="home-properties-heading">
         <div className="home-section-head">
-          <div><h2 id="home-properties-heading">Latest properties</h2></div>
-          <Link to="/properties" className="home-text-link justify-self-start md:justify-self-end">View all properties <ArrowRight className="size-4" /></Link>
+          <div>
+            <h2 id="home-properties-heading">Latest properties</h2>
+            {!properties.isPending && !properties.isError && availableProperties.length > 0 ? <p className="mt-2 text-sm text-muted-foreground">All {availableProperties.length} available properties are shown below.</p> : null}
+          </div>
+          <Link to="/properties" className="home-text-link justify-self-start md:justify-self-end">Search and filter properties <ArrowRight className="size-4" /></Link>
         </div>
         {properties.isPending ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading properties" role="status">
@@ -80,11 +83,11 @@ function Home() {
           </div>
         ) : properties.isError ? (
           <div className="border-y border-border py-6"><p>Properties couldn't be loaded right now.</p><Button variant="homeTeal" className="mt-3" onClick={() => properties.refetch()}>Try again</Button></div>
-        ) : topProperties.length ? (
+        ) : availableProperties.length ? (
           <>
             {properties.data && properties.data.length < 20 ? <p className="mb-6 border-l-2 border-home-gold pl-4 text-sm text-muted-foreground">We're a new marketplace, with properties being added regularly. Check back for new opportunities.</p> : null}
             <div className="home-listings grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {topProperties.map(property => <ListingCard key={property.id} property={property} compact />)}
+              {availableProperties.map(property => <ListingCard key={property.id} property={property} compact />)}
             </div>
           </>
         ) : <p className="border-y border-border py-6 text-muted-foreground">New properties will appear here as listings are published.</p>}
